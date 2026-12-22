@@ -1,6 +1,6 @@
 # Règles communes des projets Apps-505
 
-> **Version 1.1** : décisions du propriétaire du 2026-12-22 intégrées (protection de `main`, fusion, Dependabot, versions).
+> **Version 1.2** : décisions du propriétaire du 2026-12-22 intégrées (protection de `main`, fusion automatique des PR des agents, Dependabot, versions).
 > Sources : `click2play` (README, ADR, CI), `papayo-reloaded` (AGENTS.md, ADR, CI), préférences enregistrées dans Claude.
 > Légende : ✅ commune aux deux repos · 🟡 dans un seul repo, proposée comme commune · ❓ divergence à arbitrer.
 
@@ -21,12 +21,15 @@ Les projets sont développés par des agents, à la demande du propriétaire, qu
 - ✅ **Questions groupées et numérotées**, chacune avec une option recommandée, pour que le propriétaire puisse répondre « j'accepte toutes les recommandations ».
 - ✅ **Suivi depuis un téléphone.** Une action manuelle demandée au propriétaire est décrite pas à pas, faisable depuis un navigateur mobile, avec un lien direct vers la page concernée.
 - ✅ **Vérifier avant de continuer.** Contrôler que l'étape précédente a réussi (CI, secrets, réglages) avant de commencer la suivante.
-- ✅ **Fusion avec l'accord du propriétaire.** L'agent ouvre la PR et ne la fusionne pas lui-même.
-  - Applications (`click2play`, `papayo-reloaded`) : après un accord explicite du propriétaire **sur cette PR** (« OK pour fusion »), l'agent peut activer la fusion automatique de GitHub, en squash : la PR est fusionnée quand la CI est verte. Accepter un plan ou des recommandations ne vaut pas accord de fusion.
-  - Si l'agent modifie la PR après cet accord, il désactive la fusion automatique et redemande l'accord.
-  - `standards` : fusion manuelle par le propriétaire, car ses règles s'appliquent à tous les projets.
-  - Seule exception à l'accord : les mises à jour de dépendances (section 9).
-- ✅ **Finir par les actions attendues.** Le compte rendu se termine par ce que le propriétaire doit faire, dans l'ordre (par exemple, quelle PR fusionner en premier).
+- ✅ **Fusion automatique des PR des agents** (décision du propriétaire du 2026-12-22, qui remplace l'accord PR par PR).
+  - L'agent active la fusion automatique de GitHub, en squash, dès l'ouverture de sa PR. GitHub la fusionne quand tous les checks exigés par le ruleset de `main` sont verts (§ 8).
+  - Si la PR est déjà verte, GitHub refuse d'activer la fusion automatique : l'agent la fusionne alors lui-même, en squash.
+  - CI rouge : la PR reste ouverte et l'agent la corrige. Il ne contourne jamais le ruleset.
+  - L'ordre des PR qui dépendent les unes des autres est géré par l'agent : il n'active la fusion automatique d'une PR qu'une fois celles dont elle dépend fusionnées.
+  - Le propriétaire peut désactiver la fusion automatique d'une PR pour la relire avant.
+  - S'applique à tous les repos, `standards` compris.
+  - Restent au propriétaire : les PR de Dependabot qui contiennent une version majeure (§ 9), et les actions que les agents ne peuvent pas faire (réglages des repos, étiquettes, secrets).
+- ✅ **Finir par les actions attendues.** Le compte rendu se termine par ce que le propriétaire doit faire, dans l'ordre (par exemple, un réglage à faire dans GitHub).
 - ✅ **Travail en parallèle.** Une session par sujet, chacune avec un périmètre de fichiers distinct, annoncé au départ.
 
 ### Application dans chaque repo
@@ -83,7 +86,7 @@ Les projets sont développés par des agents, à la demande du propriétaire, qu
 
 - ✅ Toute modification de `main` passe par une PR dont la CI est verte.
 - ✅ Fusion en **squash** uniquement : une PR = un commit, avec le titre de la PR comme titre et sa description comme message. Branche supprimée automatiquement après la fusion.
-- ✅ Le format du titre est vérifié par la CI : workflow réutilisable [`titre-pr.yml`](.github/workflows/titre-pr.yml) de ce repo, appelé par chaque repo à l'étiquette `v1` (check « PR / Titre de la PR »).
+- ✅ Le format du titre est vérifié par la CI : workflow réutilisable [`titre-pr.yml`](.github/workflows/titre-pr.yml) de ce repo, appelé par chaque repo sur la branche `main` de ce repo, `@main` (check « PR / Titre de la PR »). Pas d'étiquette de version : les agents ne peuvent pas les déplacer, et `main` est protégée ; une modification fusionnée ici s'applique aussitôt à tous les repos.
 - ✅ Template de PR avec checklist : CI, tests, captures, migration, CHANGELOG, doc/ADR.
 - ✅ Templates d'issues : bug, demande de fonctionnalité.
 - ✅ CI GitHub Actions : ktlint + detekt → build debug → tests et captures → Kover → lint Android → build release (R8) → tests instrumentés.

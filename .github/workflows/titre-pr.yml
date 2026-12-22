@@ -15,7 +15,7 @@ name: Titre de la PR (réutilisable)
 #   jobs:
 #     titre:
 #       name: PR
-#       uses: Apps-505/standards/.github/workflows/titre-pr.yml@v1
+#       uses: Apps-505/standards/.github/workflows/titre-pr.yml@main
 # Le check à exiger dans le ruleset s'appelle alors « PR / Titre de la PR ».
 #
 # Entrée facultative « titre » : pour un appel hors d'un événement pull_request (relance par
