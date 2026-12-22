@@ -38,6 +38,14 @@ jobs:
 
 Le check à exiger dans le ruleset de `main` s'appelle « PR / Titre de la PR ».
 
+Hors d'un événement `pull_request` (relance par `workflow_dispatch` après un commit poussé par un workflow, par exemple), l'appelant fournit le titre de la PR par l'entrée `titre` :
+
+```yaml
+    uses: Apps-505/standards/.github/workflows/titre-pr.yml@v1
+    with:
+      titre: ${{ needs.pr.outputs.titre }}
+```
+
 ## Versions des workflows réutilisables
 
 Les repos appellent une étiquette (`v1`), pas `main` : une modification ici ne change leur CI qu'au moment voulu.
