@@ -8,6 +8,7 @@
 
 - Types de commit `style` et `perf` dans les titres de PR (`titre-pr.yml`).
 - Version du moteur ktlint figée dans le catalogue de versions ; piège « moteur ktlint non figé ».
+- Hook de démarrage des sessions Claude Code dans les repos d'applis : charge `RULES.md`, avertit s'il est inaccessible.
 
 ### Modifié
 
