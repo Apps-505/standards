@@ -1,0 +1,42 @@
+name: Titre de la PR (réutilisable)
+
+# Vérifie que le titre d'une pull request suit Conventional Commits (RULES.md, § 2 et 8).
+# Le titre devient le message du commit de squash : il doit donc être bien formé.
+#
+# Format : type(portée facultative)!: description
+#   - types autorisés : feat, fix, docs, refactor, test, ci, build, chore ;
+#   - portée facultative, entre parenthèses : feat(web): …
+#   - « ! » facultatif avant « : » pour un changement qui casse l'existant : feat!: …
+#
+# Appel depuis un repo (voir README.md) :
+#   on:
+#     pull_request:
+#       types: [opened, edited, synchronize, reopened]
+#   jobs:
+#     titre:
+#       name: PR
+#       uses: Apps-505/standards/.github/workflows/titre-pr.yml@v1
+# Le check à exiger dans le ruleset s'appelle alors « PR / Titre de la PR ».
+on:
+  workflow_call:
+
+permissions: {}
+
+jobs:
+  titre:
+    name: Titre de la PR
+    runs-on: ubuntu-latest
+    steps:
+      - name: Format Conventional Commits
+        env:
+          # Passé par une variable d'environnement : le titre n'est jamais interprété comme du code.
+          TITRE: ${{ github.event.pull_request.title }}
+        run: |
+          types='feat|fix|docs|refactor|test|ci|build|chore'
+          format="^($types)(\([^()[:space:]][^()]*\))?!?: [^[:space:]].*$"
+          if [[ "$TITRE" =~ $format ]]; then
+            echo "Titre conforme : $TITRE"
+          else
+            echo "::error title=Titre de PR non conforme::« $TITRE » ne suit pas le format « type(portée)!: description ». Types autorisés : ${types//|/, }. Exemple : feat(web): ajoute l'export de sauvegarde"
+            exit 1
+          fi
