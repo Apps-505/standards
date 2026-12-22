@@ -2,7 +2,7 @@
 
 Règles **en vigueur** pour tous les repos d'Apps-505 et pour tous les agents (Claude et autres assistants de code). Les projets sont développés par des agents, à la demande du propriétaire, qui ne modifie pas le code lui-même et suit le travail depuis son téléphone.
 
-- Chaque repo a un `AGENTS.md`, qui renvoie à ce fichier et contient seulement les règles propres au projet, et un `CLAUDE.md`, qui importe `AGENTS.md`.
+- Chaque repo a un `AGENTS.md`, qui renvoie à ce fichier et contient seulement les règles propres au projet, et un `CLAUDE.md`, qui importe `AGENTS.md`. Le hook de démarrage `.claude/hooks/regles-communes.sh` charge ce fichier dans chaque session Claude Code (voir le README de ce repo).
 - Les règles propres à un projet sont dans le `AGENTS.md` de son repo. Si une règle d'un projet contredit une règle d'ici, le signaler au propriétaire et lui demander laquelle suivre.
 - Propositions et questions en attente de décision : [`PROPOSITIONS.md`](PROPOSITIONS.md). Elles ne s'appliquent pas.
 - Historique des règles : [`CHANGELOG.md`](CHANGELOG.md).
@@ -124,6 +124,7 @@ Règles **en vigueur** pour tous les repos d'Apps-505 et pour tous les agents (C
 - **Workflow réutilisable appelé sur `@main`** : une modification qui casse les appels existants casse la CI de tous les repos. Rendre d'abord les repos compatibles.
 - **Règles modifiées en parallèle** : une autre session a pu changer ce fichier. Le relire juste avant d'ouvrir ou de fusionner une PR.
 - **Moteur ktlint non figé** : sans `version.set`, le plugin `ktlint-gradle` utilise sa propre version du moteur, pas forcément celle de la ligne de commande. Les deux peuvent alors rendre des verdicts différents (vu dans click2play). Figer la version (§ 5).
+- **Hook des règles communes** : le script `.claude/hooks/regles-communes.sh` est identique dans tous les repos ; une modification se reporte partout. Au-delà de 9 000 octets, il n'injecte que le début de ce fichier, jusqu'à la section 1 : y garder l'essentiel.
 - **PR dépendantes** : deux PR qui modifient les mêmes lignes (CHANGELOG, sommaire des ADR) entrent en conflit après la première fusion. Mettre la seconde à jour avec `main` et résoudre le conflit en gardant les deux entrées.
 
 ---

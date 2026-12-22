@@ -13,6 +13,7 @@ Règles et outils partagés par les projets de l'organisation Apps-505 (`click2p
 | Workflows réutilisables | CI Android, CI web, release | À venir |
 | Configs partagées | `.editorconfig`, detekt, ktlint | À venir |
 | [`generer-cle-debug.yml`](.github/workflows/generer-cle-debug.yml) | Génère la clé de signature de test Android et l'enregistre dans les secrets de l'organisation (à lancer une fois) | Prêt |
+| Hook de démarrage | Charge `RULES.md` dans chaque session Claude Code des repos, avertit s'il est inaccessible | Prêt |
 | Plugin Claude Code | Règles et procédures pour les agents | À venir |
 
 ## Modifier une règle
@@ -47,6 +48,15 @@ Hors d'un événement `pull_request` (relance par `workflow_dispatch` après un 
     with:
       titre: ${{ needs.pr.outputs.titre }}
 ```
+
+## Hook de démarrage des sessions Claude Code
+
+Chaque repo d'appli contient `.claude/hooks/regles-communes.sh`, déclaré dans `.claude/settings.json` (événement `SessionStart`, synchrone). À chaque session, il télécharge `RULES.md` depuis la branche `main` de ce repo :
+
+- fichier chargé : le texte est ajouté au contexte de l'agent ; au-delà de 9 000 octets (Claude Code tronque les sorties de hook vers 10 000 caractères), seuls l'introduction et la liste « À chaque demande » sont ajoutés, et l'agent lit le texte complet dans une copie locale ;
+- fichier inaccessible (délai de 10 secondes) : un message « ⚠️ Règles communes inaccessibles » s'affiche dans la session, et l'agent doit commencer sa réponse par cet avertissement.
+
+Le script est identique dans tous les repos : la version de référence est celle de [papayo-reloaded](https://github.com/Apps-505/papayo-reloaded/blob/main/.claude/hooks/regles-communes.sh). Une modification se reporte dans chaque repo. Les autres assistants de code ne lisent pas ce hook : ils suivent la consigne du `AGENTS.md`.
 
 ## Version des workflows réutilisables
 
