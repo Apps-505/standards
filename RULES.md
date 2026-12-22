@@ -61,6 +61,7 @@ Règles **en vigueur** pour tous les repos d'Apps-505 et tous les agents. Le pro
 
 - PR obligatoire, checks exigés (jobs de la CI et « PR / Titre de la PR »), pas de force-push ni de suppression. Aucune approbation exigée (le propriétaire travaille seul). Un agent ne contourne jamais le ruleset.
 - Titre vérifié par le workflow réutilisable [`titre-pr.yml`](.github/workflows/titre-pr.yml), appelé sur `@main` (pas d'étiquette : les agents ne peuvent pas la déplacer) : toute modification doit rester compatible avec les appels existants.
+- Étapes de CI communes : actions composites de ce repo ([`.github/actions/`](.github/actions/)), appelées sur `@main`. Chaque repo garde ses jobs et leurs noms (ce sont les checks exigés). Une étape commune aux applis va dans une action, pas dans chaque workflow.
 - Jamais de secret dans le dépôt ni dans les échanges.
 
 ### Fusion
@@ -92,6 +93,7 @@ Règles **en vigueur** pour tous les repos d'Apps-505 et tous les agents. Le pro
 - Les agents ne peuvent modifier ni réglages, ni rulesets, ni étiquettes, ni secrets : pas-à-pas pour le propriétaire.
 - Un commit ou une fusion par `GITHUB_TOKEN` ne déclenche aucun workflow, sauf `workflow_dispatch` : relancer les checks ainsi.
 - Fusion automatique sans checks exigés : GitHub fusionne tout de suite. Ne pas l'activer dans un tel repo.
+- Un job déplacé dans un workflow réutilisable change de nom de check (`appelant / appelé`) : rulesets à modifier. Préférer les actions composites.
 - Un check jamais lancé n'est pas proposé dans le ruleset : le faire tourner une fois avant de l'exiger.
 - Une autre session a pu modifier ce fichier : le relire avant d'ouvrir ou de fusionner une PR.
 - Sans `version.set`, le plugin ktlint utilise son propre moteur : verdicts différents de la ligne de commande.
