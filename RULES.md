@@ -15,6 +15,21 @@ Les projets sont développés par des agents, à la demande du propriétaire, qu
 - ✅ Suivre les bonnes pratiques du domaine (Kotlin, Android, Compose Multiplatform, web) et **proposer** celles qui seraient utiles, sans les imposer.
 - 🟡 Un travail n'est terminé que lorsque la CI est verte.
 
+### Déroulement d'une demande
+
+- ✅ **Plan d'abord.** Pour un travail en plusieurs étapes, l'agent propose les étapes et ses recommandations ; le propriétaire valide ; l'agent exécute.
+- ✅ **Questions groupées et numérotées**, chacune avec une option recommandée, pour que le propriétaire puisse répondre « j'accepte toutes les recommandations ».
+- ✅ **Suivi depuis un téléphone.** Une action manuelle demandée au propriétaire est décrite pas à pas, faisable depuis un navigateur mobile, avec un lien direct vers la page concernée.
+- ✅ **Vérifier avant de continuer.** Contrôler que l'étape précédente a réussi (CI, secrets, réglages) avant de commencer la suivante.
+- ✅ **Fusion par le propriétaire.** L'agent ouvre la PR et ne la fusionne pas. Seule exception : la fusion automatique des mises à jour de dépendances (section 9).
+- ✅ **Finir par les actions attendues.** Le compte rendu se termine par ce que le propriétaire doit faire, dans l'ordre (par exemple, quelle PR fusionner en premier).
+- ✅ **Travail en parallèle.** Une session par sujet, chacune avec un périmètre de fichiers distinct, annoncé au départ.
+
+### Application dans chaque repo
+
+- ✅ Chaque repo a un `AGENTS.md`, qui demande de lire ce fichier et contient les règles propres au projet, et un `CLAUDE.md`, qui renvoie vers `AGENTS.md`.
+- ✅ Si une règle du projet contredit une règle commune, l'agent le signale et demande laquelle suivre.
+
 ## 2. Langue
 
 - ✅ Documentation, commentaires, ADR, CHANGELOG, templates GitHub : **en français**.
