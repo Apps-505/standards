@@ -1,0 +1,13 @@
+name: Titre de la PR
+
+# Vérifie le titre des pull requests de ce repo avec le workflow réutilisable du repo lui-même.
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions: {}
+
+jobs:
+  titre:
+    name: PR
+    uses: ./.github/workflows/titre-pr.yml
