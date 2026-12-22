@@ -1,0 +1,119 @@
+name: Générer la clé de signature de test
+
+# À lancer une seule fois, à la main (onglet Actions → ce workflow → Run workflow).
+# Crée une clé de signature de test Android et l'enregistre comme secrets de l'organisation,
+# partagés par les applis : DEBUG_KEYSTORE_BASE64 et DEBUG_KEYSTORE_PASSWORD.
+# La clé n'est jamais affichée ni enregistrée ailleurs que dans ces secrets.
+#
+# Prérequis : un secret ORG_SECRETS_TOKEN dans ce repo, token GitHub à grain fin
+# (propriétaire : Apps-505, permission d'organisation « Secrets » en lecture et écriture).
+# Le supprimer une fois la clé créée.
+#
+# Attention : remplacer une clé existante oblige à désinstaller une fois les versions de test.
+
+on:
+  workflow_dispatch:
+    inputs:
+      remplacer:
+        description: "Remplacer la clé si elle existe déjà (oblige à désinstaller les versions de test)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: generer-cle-debug
+  cancel-in-progress: false
+
+env:
+  ORG: Apps-505
+  # Repos autorisés à lire la clé.
+  REPOS: click2play papayo-reloaded
+
+jobs:
+  generer:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Vérifier le token
+        env:
+          GH_TOKEN: ${{ secrets.ORG_SECRETS_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::Secret ORG_SECRETS_TOKEN absent de ce repo : voir l'en-tête du workflow"
+            exit 1
+          fi
+          gh api "orgs/$ORG/actions/secrets/public-key" --silent \
+            || { echo "::error::Le token ne peut pas lire les secrets de $ORG : vérifier sa permission « Secrets »"; exit 1; }
+
+      - name: Ne pas écraser une clé existante
+        env:
+          GH_TOKEN: ${{ secrets.ORG_SECRETS_TOKEN }}
+          REMPLACER: ${{ inputs.remplacer }}
+        run: |
+          if gh api "orgs/$ORG/actions/secrets/DEBUG_KEYSTORE_BASE64" --silent 2>/dev/null; then
+            if [ "$REMPLACER" != "true" ]; then
+              echo "::error::La clé existe déjà. Relancer avec « Remplacer » coché pour la changer (désinstallation obligatoire)."
+              exit 1
+            fi
+            echo "::warning::La clé existante va être remplacée."
+          fi
+
+      - name: Générer et enregistrer la clé
+        env:
+          GH_TOKEN: ${{ secrets.ORG_SECRETS_TOKEN }}
+        run: |
+          set -euo pipefail
+          pip install --quiet pynacl==1.5.0
+          WORK="$(mktemp -d)"
+          trap 'rm -rf "$WORK"' EXIT
+
+          PASSWORD="$(openssl rand -hex 24)"
+          echo "::add-mask::$PASSWORD"
+
+          keytool -genkeypair -noprompt \
+            -keystore "$WORK/debug.keystore" -storetype PKCS12 \
+            -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Android Debug,O=Apps-505" \
+            -storepass "$PASSWORD" -keypass "$PASSWORD" > /dev/null 2>&1
+
+          base64 -w0 "$WORK/debug.keystore" > "$WORK/keystore.b64"
+          printf '%s' "$PASSWORD" > "$WORK/password.txt"
+
+          REPO_IDS="$(for r in $REPOS; do gh api "repos/$ORG/$r" --jq .id; done | paste -sd, -)"
+          gh api "orgs/$ORG/actions/secrets/public-key" > "$WORK/public-key.json"
+
+          python3 - "$WORK" "$REPO_IDS" <<'PY'
+          import base64, json, os, subprocess, sys
+          from nacl import encoding, public
+
+          work, repo_ids = sys.argv[1], [int(i) for i in sys.argv[2].split(",")]
+          key = json.load(open(f"{work}/public-key.json"))
+          box = public.SealedBox(public.PublicKey(key["key"].encode(), encoding.Base64Encoder()))
+          org = os.environ["ORG"]
+
+          for name, path in [("DEBUG_KEYSTORE_BASE64", "keystore.b64"), ("DEBUG_KEYSTORE_PASSWORD", "password.txt")]:
+              value = open(f"{work}/{path}", "rb").read()
+              body = {
+                  "encrypted_value": base64.b64encode(box.encrypt(value)).decode(),
+                  "key_id": key["key_id"],
+                  "visibility": "selected",
+                  "selected_repository_ids": repo_ids,
+              }
+              subprocess.run(
+                  ["gh", "api", "--method", "PUT", f"orgs/{org}/actions/secrets/{name}", "--input", "-", "--silent"],
+                  input=json.dumps(body).encode(), check=True,
+              )
+              print(f"Secret {name} enregistré.")
+          PY
+
+      - name: Résumé
+        run: |
+          {
+            echo "## Clé de signature de test créée"
+            echo
+            echo "Secrets de l'organisation \`$ORG\` : \`DEBUG_KEYSTORE_BASE64\`, \`DEBUG_KEYSTORE_PASSWORD\`."
+            echo "Repos autorisés : \`$REPOS\`."
+            echo
+            echo "**Supprimer maintenant le token et le secret \`ORG_SECRETS_TOKEN\`.**"
+          } >> "$GITHUB_STEP_SUMMARY"
