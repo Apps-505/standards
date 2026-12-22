@@ -4,7 +4,7 @@ name: Titre de la PR (réutilisable)
 # Le titre devient le message du commit de squash : il doit donc être bien formé.
 #
 # Format : type(portée facultative)!: description
-#   - types autorisés : feat, fix, docs, refactor, test, ci, build, chore ;
+#   - types autorisés : feat, fix, docs, style, refactor, perf, test, ci, build, chore ;
 #   - portée facultative, entre parenthèses : feat(web): …
 #   - « ! » facultatif avant « : » pour un changement qui casse l'existant : feat!: …
 #
@@ -45,7 +45,7 @@ jobs:
             echo "::error title=Titre de PR absent::Aucune PR trouvée pour ce commit : rien à vérifier"
             exit 1
           fi
-          types='feat|fix|docs|refactor|test|ci|build|chore'
+          types='feat|fix|docs|style|refactor|perf|test|ci|build|chore'
           format="^($types)(\([^()[:space:]][^()]*\))?!?: [^[:space:]].*$"
           if [[ "$TITRE" =~ $format ]]; then
             echo "Titre conforme : $TITRE"
