@@ -4,6 +4,11 @@
 
 ## [Non publié]
 
+### Ajouté
+
+- Types de commit `style` et `perf` dans les titres de PR (`titre-pr.yml`).
+- Version du moteur ktlint figée dans le catalogue de versions ; piège « moteur ktlint non figé ».
+
 ### Modifié
 
 - `RULES.md` réorganisé pour les agents : liste « À chaque demande », règles en vigueur seulement, à l'impératif, sans historique ni état en cours ; nouvelle section « Pièges connus ».

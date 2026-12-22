@@ -33,7 +33,7 @@ Règles **en vigueur** pour tous les repos d'Apps-505 et pour tous les agents (C
 
 - Documentation, commentaires, ADR, CHANGELOG, templates GitHub : **en français**.
 - Titres de PR et messages de commit : **Conventional Commits**, description en français. Exemple : `feat(web): ajoute l'export de sauvegarde`.
-  - Types (liste fermée) : `feat`, `fix`, `docs`, `refactor`, `test`, `ci`, `build`, `chore`.
+  - Types (liste fermée) : `feat`, `fix`, `docs`, `style` (mise en forme sans changement de comportement), `refactor`, `perf` (performances), `test`, `ci`, `build`, `chore`.
   - Portée facultative entre parenthèses ; `!` avant `:` pour un changement qui casse l'existant (`feat!: …`).
 
 ## 3. Stack et versions
@@ -53,6 +53,7 @@ Règles **en vigueur** pour tous les repos d'Apps-505 et pour tous les agents (C
 
 - **ktlint** (plugin `org.jlleitschuh.gradle.ktlint`) et **detekt**, configuré dans `config/detekt/detekt.yml`. Les deux bloquent la CI.
 - `.editorconfig` commun ; style ktlint **`android_studio`** (`ktlint_code_style = android_studio`).
+- Version du moteur ktlint **figée** dans le catalogue de versions (`ktlint = "x.y.z"`, passée au plugin par `version.set(libs.versions.ktlint)`), comme celle de detekt : un même code donne toujours le même verdict.
 
 ## 6. Tests
 
@@ -122,6 +123,7 @@ Règles **en vigueur** pour tous les repos d'Apps-505 et pour tous les agents (C
 - **Un check exigé qui n'a jamais tourné** n'est pas proposé dans les réglages du ruleset : le faire tourner une fois sur une PR avant de l'exiger.
 - **Workflow réutilisable appelé sur `@main`** : une modification qui casse les appels existants casse la CI de tous les repos. Rendre d'abord les repos compatibles.
 - **Règles modifiées en parallèle** : une autre session a pu changer ce fichier. Le relire juste avant d'ouvrir ou de fusionner une PR.
+- **Moteur ktlint non figé** : sans `version.set`, le plugin `ktlint-gradle` utilise sa propre version du moteur, pas forcément celle de la ligne de commande. Les deux peuvent alors rendre des verdicts différents (vu dans click2play). Figer la version (§ 5).
 - **PR dépendantes** : deux PR qui modifient les mêmes lignes (CHANGELOG, sommaire des ADR) entrent en conflit après la première fusion. Mettre la seconde à jour avec `main` et résoudre le conflit en gardant les deux entrées.
 
 ---
