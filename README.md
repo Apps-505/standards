@@ -58,6 +58,17 @@ Chaque repo d'appli contient `.claude/hooks/regles-communes.sh`, déclaré dans 
 
 Le script est identique dans tous les repos : la version de référence est celle de [papayo-reloaded](https://github.com/Apps-505/papayo-reloaded/blob/main/.claude/hooks/regles-communes.sh). Une modification se reporte dans chaque repo. Les autres assistants de code ne lisent pas ce hook : ils suivent la consigne du `AGENTS.md`.
 
+## Détails techniques
+
+Précisions sur les règles de [`RULES.md`](RULES.md), à consulter quand on touche au sujet. Les décisions et leurs raisons sont dans les ADR de chaque repo (papayo-reloaded : ADR 0016 à 0019).
+
+- **Ruleset de `main`** : la branche n'a pas à être à jour avec `main` avant la fusion. Les administrateurs peuvent contourner la règle, uniquement depuis une PR.
+- **Templates** : template de PR avec checklist (CI, tests, captures, migration, CHANGELOG, doc/ADR) ; templates d'issues bug et demande de fonctionnalité.
+- **CI Android** : ktlint + detekt → build debug → tests et captures → Kover → lint Android → build release (R8) → tests instrumentés.
+- **Dependabot** : une PR qui contient au moins une version majeure attend le propriétaire en entier ; les versions sont lues dans les métadonnées de Dependabot, ou dans la description de la PR pour les PR groupées. Après une fusion automatique, la CI (et la mise en ligne de test) est relancée sur `main` par `workflow_dispatch`.
+- **Numéro de version** : `versionCode` = `git rev-list --count HEAD`, calculé par la CI avec `fetch-depth: 0` et passé à Gradle ; 1 en compilation locale.
+- **ktlint** : version du moteur dans le catalogue (`ktlint = "x.y.z"`), passée au plugin par `version.set(libs.versions.ktlint)`.
+
 ## Version des workflows réutilisables
 
 Les repos appellent la branche `main` de ce repo (`@main`), sans étiquette de version : les agents ne peuvent pas déplacer une étiquette, et `main` est protégée (PR et CI verte obligatoires).

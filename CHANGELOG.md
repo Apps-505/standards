@@ -12,6 +12,7 @@
 
 ### Modifié
 
+- `RULES.md` raccourci (12 200 → 6 800 octets ; numéros de sections inchangés) pour que le hook de démarrage l'injecte en entier : répétitions supprimées, détails techniques déplacés dans le README, section « Spécifique à un projet » retirée (déjà dans les `AGENTS.md`). Aucune règle retirée.
 - `RULES.md` réorganisé pour les agents : liste « À chaque demande », règles en vigueur seulement, à l'impératif, sans historique ni état en cours ; nouvelle section « Pièges connus ».
 - Propositions et questions ouvertes déplacées dans `PROPOSITIONS.md` ; historique dans ce fichier.
 - Rendues communes, car déjà appliquées partout : s'arrêter et demander quand un point apparaît en cours de route ; reporter une réponse du propriétaire dans la doc ; travail terminé quand la CI est verte et la PR fusionnée.
