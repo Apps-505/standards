@@ -1,0 +1,21 @@
+# Propositions en attente de décision
+
+Ces points **ne s'appliquent pas** tant que le propriétaire ne les a pas tranchés. Une proposition acceptée passe dans [`RULES.md`](RULES.md) ; une proposition refusée est retirée d'ici. Les deux sont notées dans [`CHANGELOG.md`](CHANGELOG.md).
+
+## Règles d'un seul projet, à généraliser ?
+
+Elles s'appliquent dans le projet cité (voir son `AGENTS.md`), pas encore dans les autres.
+
+- Textes de l'application en français et en anglais (`values/` et `values-fr/`) : papayo-reloaded.
+- Règles métier dans un module `domain` en Kotlin pur (fonctions pures, testées) : papayo-reloaded.
+- Seuil de couverture Kover de 90 % sur `domain` : papayo-reloaded. Quel seuil commun ?
+- Test de fumée (Playwright) pour la version web : papayo-reloaded.
+- Une sauvegarde faite par une version publiée doit toujours rester importable (fichiers de référence testés) : papayo-reloaded.
+- `docs/REGLES.md` : règles fonctionnelles, qui font foi en cas d'écart avec le code : papayo-reloaded.
+- Modèle d'ADR commun (`docs/adr/template.md`) : click2play.
+
+## Questions ouvertes
+
+- Les deux fichiers `detekt.yml` sont différents : les fusionner en une configuration commune ?
+- Figer les versions des outils d'analyse, pour qu'un même code donne toujours le même verdict ?
+- Remplacer Dependabot par Renovate (preset partagé entre les repos) ?
