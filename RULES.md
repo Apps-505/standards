@@ -21,7 +21,11 @@ Les projets sont développés par des agents, à la demande du propriétaire, qu
 - ✅ **Questions groupées et numérotées**, chacune avec une option recommandée, pour que le propriétaire puisse répondre « j'accepte toutes les recommandations ».
 - ✅ **Suivi depuis un téléphone.** Une action manuelle demandée au propriétaire est décrite pas à pas, faisable depuis un navigateur mobile, avec un lien direct vers la page concernée.
 - ✅ **Vérifier avant de continuer.** Contrôler que l'étape précédente a réussi (CI, secrets, réglages) avant de commencer la suivante.
-- ✅ **Fusion par le propriétaire.** L'agent ouvre la PR et ne la fusionne pas. Seule exception : la fusion automatique des mises à jour de dépendances (section 9).
+- ✅ **Fusion avec l'accord du propriétaire.** L'agent ouvre la PR et ne la fusionne pas lui-même.
+  - Applications (`click2play`, `papayo-reloaded`) : après un accord explicite du propriétaire **sur cette PR** (« OK pour fusion »), l'agent peut activer la fusion automatique de GitHub, en squash : la PR est fusionnée quand la CI est verte. Accepter un plan ou des recommandations ne vaut pas accord de fusion.
+  - Si l'agent modifie la PR après cet accord, il désactive la fusion automatique et redemande l'accord.
+  - `standards` : fusion manuelle par le propriétaire, car ses règles s'appliquent à tous les projets.
+  - Seule exception à l'accord : les mises à jour de dépendances (section 9).
 - ✅ **Finir par les actions attendues.** Le compte rendu se termine par ce que le propriétaire doit faire, dans l'ordre (par exemple, quelle PR fusionner en premier).
 - ✅ **Travail en parallèle.** Une session par sujet, chacune avec un périmètre de fichiers distinct, annoncé au départ.
 
