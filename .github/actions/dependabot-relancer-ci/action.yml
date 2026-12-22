@@ -1,0 +1,57 @@
+name: Relancer la CI après la fusion d'une PR de Dependabot
+description: >
+  Une PR fusionnée automatiquement l'est par le jeton intégré de GitHub, ce qui ne déclenche pas les
+  workflows sur main. Cette action les relance (workflow_dispatch, autorisé pour ce jeton), une seule
+  fois par fusion. À appeler depuis un workflow déclenché par workflow_run (completed) sur les
+  workflows exigés d'une PR, avec la condition : succès, événement pull_request, auteur dependabot[bot].
+  Permissions du job : actions: write, contents: read, pull-requests: read.
+
+inputs:
+  token:
+    description: secrets.GITHUB_TOKEN
+    required: true
+  workflows:
+    description: Fichiers des workflows à relancer sur main, séparés par des espaces (le premier sert à repérer une relance déjà faite)
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Relancer la CI sur main
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+        GH_REPO: ${{ github.repository }}
+        WORKFLOWS: ${{ inputs.workflows }}
+        BRANCHE: ${{ github.event.workflow_run.head_branch }}
+        HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+      run: |
+        # D'autres checks tournent encore : la fusion attendra leur fin, et le dernier relancera la CI.
+        EN_COURS=$(gh api "repos/$GH_REPO/commits/$HEAD_SHA/check-runs?per_page=100" \
+          --jq '[.check_runs[] | select(.status != "completed")] | length')
+        if [ "$EN_COURS" -gt 0 ]; then
+          echo "$EN_COURS check(s) encore en cours sur la PR : rien à faire."
+          exit 0
+        fi
+        # GitHub fusionne quelques secondes après le dernier check : attendre jusqu'à 3 minutes.
+        for i in $(seq 18); do
+          FUSION=$(gh pr list --head "$BRANCHE" --state merged --json headRefOid,mergeCommit \
+            --jq ".[] | select(.headRefOid == \"$HEAD_SHA\") | .mergeCommit.oid")
+          [ -n "$FUSION" ] && break
+          sleep 10
+        done
+        if [ -z "$FUSION" ]; then
+          echo "PR non fusionnée (version majeure, ou check rouge) : rien à relancer."
+          exit 0
+        fi
+        # Une seule relance par fusion, même si deux workflows finissent en même temps.
+        read -r -a LISTE <<< "$WORKFLOWS"
+        DEJA=$(gh run list --workflow "${LISTE[0]}" --event workflow_dispatch --commit "$FUSION" --json databaseId --jq length)
+        if [ "$DEJA" -gt 0 ]; then
+          echo "CI déjà relancée pour $FUSION."
+          exit 0
+        fi
+        for workflow in "${LISTE[@]}"; do
+          gh workflow run "$workflow" --ref main
+        done
+        echo "Relancés sur main (fusion $FUSION) : ${LISTE[*]}." >> "$GITHUB_STEP_SUMMARY"

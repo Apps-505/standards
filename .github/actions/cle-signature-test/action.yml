@@ -1,0 +1,37 @@
+name: Clé de signature de test
+description: >
+  Décode la clé de test fixe (secrets de l'organisation DEBUG_KEYSTORE_*) et exporte
+  DEBUG_KEYSTORE_PATH et DEBUG_KEYSTORE_PASSWORD pour Gradle : l'APK s'installe par-dessus
+  la version précédente. Obligatoire hors pull request ; sur une PR sans secret (Dependabot),
+  l'APK est signé avec une clé jetable.
+
+inputs:
+  keystore-base64:
+    description: secrets.DEBUG_KEYSTORE_BASE64
+    required: false
+    default: ''
+  mot-de-passe:
+    description: secrets.DEBUG_KEYSTORE_PASSWORD
+    required: false
+    default: ''
+
+runs:
+  using: composite
+  steps:
+    - name: Clé de signature de test
+      shell: bash
+      env:
+        KEYSTORE: ${{ inputs.keystore-base64 }}
+        MOT_DE_PASSE: ${{ inputs.mot-de-passe }}
+        EVENEMENT: ${{ github.event_name }}
+      run: |
+        if [ -n "$KEYSTORE" ]; then
+          echo "$KEYSTORE" | base64 --decode > "$RUNNER_TEMP/debug.keystore"
+          echo "DEBUG_KEYSTORE_PATH=$RUNNER_TEMP/debug.keystore" >> "$GITHUB_ENV"
+          echo "DEBUG_KEYSTORE_PASSWORD=$MOT_DE_PASSE" >> "$GITHUB_ENV"
+        elif [ "$EVENEMENT" = pull_request ]; then
+          echo "::notice::Secret DEBUG_KEYSTORE_BASE64 absent : APK signé avec une clé jetable, non installable par-dessus"
+        else
+          echo "::error::Secret DEBUG_KEYSTORE_BASE64 absent : l'APK ne pourrait pas s'installer par-dessus la version précédente"
+          exit 1
+        fi

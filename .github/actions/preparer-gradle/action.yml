@@ -1,0 +1,40 @@
+name: Préparer Java et Gradle
+description: >
+  Installe le JDK (Temurin) et Gradle avec cache, et augmente les nouvelles tentatives de
+  téléchargement de Gradle (Maven Central répond parfois 429 « Too Many Requests »).
+  À appeler après actions/checkout.
+
+inputs:
+  java-version:
+    description: Version du JDK
+    default: '17'
+  tentatives:
+    description: Nombre de nouvelles tentatives de Gradle après une erreur réseau temporaire
+    default: '8'
+  delai-initial:
+    description: Délai avant la première nouvelle tentative, en millisecondes (doublé à chaque essai)
+    default: '2000'
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-java@v6
+      with:
+        distribution: temurin
+        java-version: ${{ inputs.java-version }}
+
+    - uses: gradle/actions/setup-gradle@v6
+
+    # Réglages réseau de Gradle (propriétés org.gradle.internal.repository.*), valables pour tout le job.
+    - name: Nouvelles tentatives de téléchargement
+      shell: bash
+      env:
+        TENTATIVES: ${{ inputs.tentatives }}
+        DELAI: ${{ inputs.delai-initial }}
+      run: |
+        PROPS="${GRADLE_USER_HOME:-$HOME/.gradle}/gradle.properties"
+        mkdir -p "$(dirname "$PROPS")"
+        {
+          echo "systemProp.org.gradle.internal.repository.max.retries=$TENTATIVES"
+          echo "systemProp.org.gradle.internal.repository.initial.backoff=$DELAI"
+        } >> "$PROPS"

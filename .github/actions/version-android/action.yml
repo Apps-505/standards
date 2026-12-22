@@ -1,0 +1,34 @@
+name: Version Android
+description: >
+  Calcule la version de l'appli (RULES.md, § 10) et l'exporte dans l'environnement du job :
+  VERSION_CODE = nombre de commits (toujours croissant, main n'étant jamais réécrite) ;
+  VERSION_NAME = étiquette sans le « v » pour une release, vide sinon.
+  Exige actions/checkout avec fetch-depth: 0.
+
+outputs:
+  version-code:
+    description: Nombre de commits de la branche
+    value: ${{ steps.version.outputs.code }}
+  version-name:
+    description: Étiquette sans le « v » (vide hors étiquette)
+    value: ${{ steps.version.outputs.name }}
+
+runs:
+  using: composite
+  steps:
+    - name: Version
+      id: version
+      shell: bash
+      run: |
+        if [ "$(git rev-parse --is-shallow-repository)" = true ]; then
+          echo "::error::Historique incomplet : appeler actions/checkout avec fetch-depth: 0 (versionCode = nombre de commits)"
+          exit 1
+        fi
+        CODE=$(git rev-list --count HEAD)
+        NAME=""
+        if [ "$GITHUB_REF_TYPE" = tag ]; then NAME="${GITHUB_REF_NAME#v}"; fi
+        echo "VERSION_CODE=$CODE" >> "$GITHUB_ENV"
+        echo "VERSION_NAME=$NAME" >> "$GITHUB_ENV"
+        echo "code=$CODE" >> "$GITHUB_OUTPUT"
+        echo "name=$NAME" >> "$GITHUB_OUTPUT"
+        echo "versionCode $CODE${NAME:+, versionName $NAME}"

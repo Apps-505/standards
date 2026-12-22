@@ -10,7 +10,8 @@ Règles et outils partagés par les projets de l'organisation Apps-505 (`click2p
 | [`PROPOSITIONS.md`](PROPOSITIONS.md) | Propositions et questions en attente de décision du propriétaire | En cours |
 | [`CHANGELOG.md`](CHANGELOG.md) | Historique des règles | À jour |
 | [`titre-pr.yml`](.github/workflows/titre-pr.yml) | Workflow réutilisable : vérifie le titre des PR (Conventional Commits) | Prêt |
-| Workflows réutilisables | CI Android, CI web, release | À venir |
+| [Actions de CI partagées](#actions-de-ci-partagées) | Étapes communes des CI des applis : préparation, version, clé de test, émulateur, Dependabot | Prêt |
+| Release commune, « Screenshot references » partagé | Décidés le 2026-12-22 (voir CHANGELOG) | À venir |
 | Configs partagées | `.editorconfig`, detekt, ktlint | À venir |
 | [`generer-cle-debug.yml`](.github/workflows/generer-cle-debug.yml) | Génère la clé de signature de test Android et l'enregistre dans les secrets de l'organisation (à lancer une fois) | Prêt |
 | Hook de démarrage | Charge `RULES.md` dans chaque session Claude Code des repos, avertit s'il est inaccessible | Prêt |
@@ -47,6 +48,44 @@ Hors d'un événement `pull_request` (relance par `workflow_dispatch` après un 
     uses: Apps-505/standards/.github/workflows/titre-pr.yml@main
     with:
       titre: ${{ needs.pr.outputs.titre }}
+```
+
+## Actions de CI partagées
+
+Étapes communes des CI des applis, sous forme d'**actions composites** : chaque repo garde ses propres jobs, donc les noms des checks exigés par son ruleset ne changent pas. Elles sont appelées sur `@main` : une modification doit rester compatible avec les appels existants.
+
+| Action | Rôle | Prérequis |
+|---|---|---|
+| [`preparer-gradle`](.github/actions/preparer-gradle/action.yml) | JDK 17 (Temurin), Gradle avec cache, nouvelles tentatives de téléchargement (erreurs 429 de Maven Central) | après `actions/checkout` |
+| [`version-android`](.github/actions/version-android/action.yml) | `VERSION_CODE` = nombre de commits, `VERSION_NAME` = étiquette sans le « v » | `fetch-depth: 0` |
+| [`cle-signature-test`](.github/actions/cle-signature-test/action.yml) | Décode la clé de test et exporte `DEBUG_KEYSTORE_PATH` et `DEBUG_KEYSTORE_PASSWORD` | secrets `DEBUG_KEYSTORE_*` en entrée |
+| [`tests-emulateur`](.github/actions/tests-emulateur/action.yml) | Tests instrumentés sur émulateur API 31, avec cache de l'émulateur | après `preparer-gradle` |
+| [`dependabot-fusion-auto`](.github/actions/dependabot-fusion-auto/action.yml) | Fusion automatique des PR de Dependabot sans version majeure | job limité à `dependabot[bot]` ; `contents: write`, `pull-requests: write` |
+| [`dependabot-relancer-ci`](.github/actions/dependabot-relancer-ci/action.yml) | Relance la CI sur `main` après une fusion automatique | workflow `workflow_run` ; `actions: write` |
+
+Exemple de job de build :
+
+```yaml
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: Apps-505/standards/.github/actions/preparer-gradle@main
+      - uses: Apps-505/standards/.github/actions/version-android@main
+      - uses: Apps-505/standards/.github/actions/cle-signature-test@main
+        with:
+          keystore-base64: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
+          mot-de-passe: ${{ secrets.DEBUG_KEYSTORE_PASSWORD }}
+      - run: ./gradlew assembleDebug -PappVersionCode="$VERSION_CODE"
+```
+
+Job de tests instrumentés :
+
+```yaml
+    steps:
+      - uses: actions/checkout@v7
+      - uses: Apps-505/standards/.github/actions/preparer-gradle@main
+      - uses: Apps-505/standards/.github/actions/tests-emulateur@main
 ```
 
 ## Hook de démarrage des sessions Claude Code
