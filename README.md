@@ -6,7 +6,9 @@ Règles et outils partagés par les projets de l'organisation Apps-505 (`click2p
 
 | Élément | Rôle | État |
 |---|---|---|
-| [`RULES.md`](RULES.md) | Règles communes : façon de travailler, code, tests, Git, publication | En cours |
+| [`RULES.md`](RULES.md) | Règles communes en vigueur, pour les agents : façon de travailler, code, tests, Git, publication, pièges connus | En vigueur |
+| [`PROPOSITIONS.md`](PROPOSITIONS.md) | Propositions et questions en attente de décision du propriétaire | En cours |
+| [`CHANGELOG.md`](CHANGELOG.md) | Historique des règles | À jour |
 | [`titre-pr.yml`](.github/workflows/titre-pr.yml) | Workflow réutilisable : vérifie le titre des PR (Conventional Commits) | Prêt |
 | Workflows réutilisables | CI Android, CI web, release | À venir |
 | Configs partagées | `.editorconfig`, detekt, ktlint | À venir |

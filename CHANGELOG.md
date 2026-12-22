@@ -1,0 +1,29 @@
+# Historique des règles
+
+Évolutions de [`RULES.md`](RULES.md) et des outils de ce repo. Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
+
+## [Non publié]
+
+### Modifié
+
+- `RULES.md` réorganisé pour les agents : liste « À chaque demande », règles en vigueur seulement, à l'impératif, sans historique ni état en cours ; nouvelle section « Pièges connus ».
+- Propositions et questions ouvertes déplacées dans `PROPOSITIONS.md` ; historique dans ce fichier.
+- Rendues communes, car déjà appliquées partout : s'arrêter et demander quand un point apparaît en cours de route ; reporter une réponse du propriétaire dans la doc ; travail terminé quand la CI est verte et la PR fusionnée.
+
+## Version 1.2 (2026-12-22)
+
+- Fusion automatique des PR des agents, `standards` compris, au lieu de l'accord du propriétaire PR par PR.
+- Workflows réutilisables appelés sur `@main` au lieu de l'étiquette `v1`.
+- Entrée facultative `titre` du workflow `titre-pr.yml`.
+
+## Version 1.1 (2026-12-22)
+
+- Protection de `main` par un ruleset, fusion en squash uniquement, vérification du titre des PR (workflow réutilisable `titre-pr.yml`).
+- Dependabot : PR groupées, fusion automatique des seules mineures et correctifs, CI relancée après la fusion.
+- `versionCode` = nombre de commits, `versionName` = étiquette de la release.
+- Habitudes de travail avec les agents : plan d'abord, questions numérotées, suivi depuis un téléphone.
+
+## Version 1 (2026-12-22)
+
+- Règles communes issues de click2play et papayo-reloaded, avec les décisions du propriétaire.
+- Workflow de génération de la clé de signature de test.
