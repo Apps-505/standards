@@ -7,7 +7,7 @@ Règles et outils partagés par les projets de l'organisation Apps-505 (`click2p
 | Élément | Rôle | État |
 |---|---|---|
 | [`RULES.md`](RULES.md) | Règles communes : façon de travailler, code, tests, Git, publication | En cours |
-| [`titre-pr.yml`](.github/workflows/titre-pr.yml) | Workflow réutilisable : vérifie le titre des PR (Conventional Commits) | Prêt (`v1`) |
+| [`titre-pr.yml`](.github/workflows/titre-pr.yml) | Workflow réutilisable : vérifie le titre des PR (Conventional Commits) | Prêt |
 | Workflows réutilisables | CI Android, CI web, release | À venir |
 | Configs partagées | `.editorconfig`, detekt, ktlint | À venir |
 | [`generer-cle-debug.yml`](.github/workflows/generer-cle-debug.yml) | Génère la clé de signature de test Android et l'enregistre dans les secrets de l'organisation (à lancer une fois) | Prêt |
@@ -33,7 +33,7 @@ permissions: {}
 jobs:
   titre:
     name: PR
-    uses: Apps-505/standards/.github/workflows/titre-pr.yml@v1
+    uses: Apps-505/standards/.github/workflows/titre-pr.yml@main
 ```
 
 Le check à exiger dans le ruleset de `main` s'appelle « PR / Titre de la PR ».
@@ -41,14 +41,14 @@ Le check à exiger dans le ruleset de `main` s'appelle « PR / Titre de la PR »
 Hors d'un événement `pull_request` (relance par `workflow_dispatch` après un commit poussé par un workflow, par exemple), l'appelant fournit le titre de la PR par l'entrée `titre` :
 
 ```yaml
-    uses: Apps-505/standards/.github/workflows/titre-pr.yml@v1
+    uses: Apps-505/standards/.github/workflows/titre-pr.yml@main
     with:
       titre: ${{ needs.pr.outputs.titre }}
 ```
 
-## Versions des workflows réutilisables
+## Version des workflows réutilisables
 
-Les repos appellent une étiquette (`v1`), pas `main` : une modification ici ne change leur CI qu'au moment voulu.
+Les repos appellent la branche `main` de ce repo (`@main`), sans étiquette de version : les agents ne peuvent pas déplacer une étiquette, et `main` est protégée (PR et CI verte obligatoires).
 
-- Correctif ou ajout compatible : fusionner, puis déplacer l'étiquette `v1` sur le nouveau commit.
-- Changement qui casse l'existant (nouveau format exigé, par exemple) : nouvelle étiquette `v2`, puis mise à jour des repos un par un.
+- Une modification fusionnée ici s'applique aussitôt à tous les repos : elle doit rester compatible avec les appels existants (entrée facultative plutôt qu'obligatoire, par exemple).
+- Un changement qui casse l'existant se fait en deux temps : d'abord rendre les repos compatibles, puis changer le workflow ici.
