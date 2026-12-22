@@ -17,8 +17,17 @@ name: Titre de la PR (réutilisable)
 #       name: PR
 #       uses: Apps-505/standards/.github/workflows/titre-pr.yml@v1
 # Le check à exiger dans le ruleset s'appelle alors « PR / Titre de la PR ».
+#
+# Entrée facultative « titre » : pour un appel hors d'un événement pull_request (relance par
+# workflow_dispatch, par exemple), l'appelant fournit le titre de la PR. Voir README.md.
 on:
   workflow_call:
+    inputs:
+      titre:
+        description: Titre à vérifier ; par défaut, celui de la PR de l'événement
+        type: string
+        required: false
+        default: ''
 
 permissions: {}
 
@@ -30,8 +39,12 @@ jobs:
       - name: Format Conventional Commits
         env:
           # Passé par une variable d'environnement : le titre n'est jamais interprété comme du code.
-          TITRE: ${{ github.event.pull_request.title }}
+          TITRE: ${{ inputs.titre || github.event.pull_request.title }}
         run: |
+          if [ -z "$TITRE" ]; then
+            echo "::error title=Titre de PR absent::Aucune PR trouvée pour ce commit : rien à vérifier"
+            exit 1
+          fi
           types='feat|fix|docs|refactor|test|ci|build|chore'
           format="^($types)(\([^()[:space:]][^()]*\))?!?: [^[:space:]].*$"
           if [[ "$TITRE" =~ $format ]]; then
