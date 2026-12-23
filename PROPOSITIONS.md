@@ -6,7 +6,6 @@ Ces points **ne s'appliquent pas** tant que le propriétaire ne les a pas tranch
 
 Elles s'appliquent dans le projet cité (voir son `AGENTS.md`), pas encore dans les autres.
 
-- Textes de l'application en français et en anglais (`values/` et `values-fr/`) : papayo-reloaded.
 - Règles métier dans un module `domain` en Kotlin pur (fonctions pures, testées) : papayo-reloaded.
 - Seuil de couverture Kover de 90 % sur `domain` : papayo-reloaded. Quel seuil commun ?
 - Test de fumée (Playwright) pour la version web : papayo-reloaded.
@@ -17,6 +16,7 @@ Elles s'appliquent dans le projet cité (voir son `AGENTS.md`), pas encore dans 
 
 ## Questions ouvertes
 
+- Rendre bloquants les avertissements du compilateur Kotlin (`allWarningsAsErrors`) ? Le lint Android l'est déjà. Risque : une mise à jour de Dependabot échoue pour une simple dépréciation. Mesure du 2026-12-23 : 8 avertissements dans click2play (résultats de `runCatching` ignorés), 23 dans papayo-reloaded, dont 21 dans les tests ; à corriger avant.
 - Remplacer les copies de `configs/` par un plugin Gradle de conventions publié et versionné (style, analyse, versions) ? Utile à partir de trois ou quatre applis ; demande un dépôt de paquets.
 - Passer à ktlint 2.0 (stable) puis à detekt 2.0 (encore en alpha au 2026-12-23) ?
 - Figer les versions des outils d'analyse, pour qu'un même code donne toujours le même verdict ?
