@@ -210,7 +210,7 @@ Précisions sur les règles de [`regles/`](regles/), à consulter quand on touch
 - **CI Android** : ktlint + detekt → build debug → tests et captures → Kover → lint Android → build release (R8) → tests instrumentés.
 - **Dependabot** : une PR qui contient au moins une version majeure attend le propriétaire en entier ; les versions sont lues dans les métadonnées de Dependabot, ou dans la description de la PR pour les PR groupées. Après une fusion automatique, la CI (et la mise en ligne de test) est relancée sur `main` par `workflow_dispatch`.
 - **Numéro de version** : `versionCode` = `git rev-list --count HEAD`, calculé par la CI avec `fetch-depth: 0` et passé à Gradle ; 1 en compilation locale.
-- **ktlint** : version du moteur dans le catalogue (`ktlint = "x.y.z"`), passée au plugin par `version.set(libs.versions.ktlint)`.
+- **ktlint** : version du moteur dans le catalogue (`ktlint = "x.y.z"`), passée au plugin par `version.set(libs.versions.ktlint)`. Même version dans toutes les applis, 2.0.0 depuis le 2026-12-23 (plugin ktlint-gradle 15 ou plus).
 
 ## Version des workflows réutilisables
 
