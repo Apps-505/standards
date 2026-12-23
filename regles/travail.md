@@ -4,6 +4,10 @@
 
 ## 1. Façon de travailler
 
+- **Procédures d'abord** : avant de répondre à une demande, la comparer aux [procédures](#procédures) ci-dessous, d'après le résultat attendu et non les mots employés.
+  - Assez proche, même pour une partie de la demande : commencer la réponse par « Procédure suivie : `<nom>` », lire son fichier et la dérouler en entier.
+  - Doute entre deux procédures, ou sur l'intention : demander.
+  - Simple question sur le sujet : répondre, puis proposer la procédure.
 - **Ne rien déduire** : relever les ambiguïtés (valeurs par défaut, cas vides ou limites, existant, données enregistrées, Android et web).
 - **Questions avant d'implémenter**, groupées et numérotées, avec options et une recommandée, pour que le propriétaire puisse répondre « j'accepte toutes les recommandations ». Ne jamais choisir une règle fonctionnelle à sa place.
 - Point apparu en cours de route : s'arrêter et demander.
@@ -14,6 +18,17 @@
 - N'accepter que les licences expressément autorisées par le propriétaire.
 - Une session par sujet, avec un périmètre de fichiers annoncé au départ.
 - Travail terminé = CI verte et PR fusionnée.
+
+### Procédures
+
+Fichiers `.claude/skills/<nom>/SKILL.md` de chaque appli (référence : [`copies/`](../copies/.claude/skills/)). Le propriétaire peut aussi taper `/<nom>`.
+
+| Procédure | Demande |
+|---|---|
+| `preparer-version` | Préparer ou publier une version |
+| `captures-reference` | Affichage modifié, tests d'écran à mettre à jour, PR bloquée après le commit du robot |
+| `migration-room` | Nouvelle donnée à enregistrer, table ou colonne modifiée |
+| `synchroniser-standards` | Fichier commun à modifier ou à remettre à jour dans les applis |
 
 ## 2. Langue
 

@@ -14,10 +14,10 @@ Règles et outils partagés par les projets de l'organisation Apps-505 (`click2p
 | [Actions de CI partagées](#actions-de-ci-partagées) | Étapes communes des CI des applis : préparation, version, clé de test, émulateur, Dependabot | Prêt |
 | [`release-android.yml`](#release-commune) | Workflow réutilisable : compile les APK et les joint à la Release GitHub | Prêt |
 | [`captures-reference.yml`](#captures-de-référence) | Workflow réutilisable : enregistre et committe les captures des tests d'écran et les schémas Room | Prêt |
-| [`configs/`](#configurations-communes) | `.editorconfig` (ktlint) et `detekt.yml` communs aux applis | Prêt |
+| [`configs/`](#fichiers-communs) | `.editorconfig` (ktlint) et `detekt.yml` communs aux applis | Prêt |
 | [`generer-cle-debug.yml`](.github/workflows/generer-cle-debug.yml) | Génère la clé de signature de test Android et l'enregistre dans les secrets de l'organisation (à lancer une fois) | Prêt |
 | Hook de démarrage | Charge `RULES.md` et `regles/travail.md` dans chaque session Claude Code des repos, avertit s'il est inaccessible | Prêt |
-| Plugin Claude Code | Règles et procédures pour les agents | À venir |
+| [`copies/`](#fichiers-communs) | Fichiers identiques dans toutes les applis : hook de démarrage, procédures pour les agents, modèles de PR, d'évolution et d'ADR | Prêt |
 
 ## Modifier une règle
 
@@ -65,7 +65,8 @@ Hors d'un événement `pull_request` (relance par `workflow_dispatch`, par exemp
 | [`cle-signature-test`](.github/actions/cle-signature-test/action.yml) | Décode la clé de test et exporte `DEBUG_KEYSTORE_PATH` et `DEBUG_KEYSTORE_PASSWORD` | secrets `DEBUG_KEYSTORE_*` en entrée |
 | [`tests-emulateur`](.github/actions/tests-emulateur/action.yml) | Tests instrumentés sur émulateur API 31, avec cache de l'émulateur | après `preparer-gradle` |
 | [`verifier-schema-room`](.github/actions/verifier-schema-room/action.yml) | Échoue si le schéma Room n'est pas enregistré, ou si un schéma déjà sur `main` est modifié | après une compilation ; `fetch-depth: 0` |
-| [`verifier-configs`](.github/actions/verifier-configs/action.yml) | Échoue si `.editorconfig` ou `detekt.yml` diffère de la référence ([`configs/`](configs/)) | après `actions/checkout` |
+| [`verifier-copies`](.github/actions/verifier-copies/action.yml) | Échoue si un [fichier commun](#fichiers-communs) est absent ou diffère de sa référence ([`copies/`](copies/), [`configs/`](configs/)) | après `actions/checkout` |
+| [`verifier-configs`](.github/actions/verifier-configs/action.yml) | Ancienne version, limitée à `configs/` : retirée quand les applis appellent `verifier-copies` | après `actions/checkout` |
 | [`dependabot-fusion-auto`](.github/actions/dependabot-fusion-auto/action.yml) | Fusion automatique des PR de Dependabot sans version majeure | job limité à `dependabot[bot]` ; `contents: write`, `pull-requests: write` |
 | [`dependabot-relancer-ci`](.github/actions/dependabot-relancer-ci/action.yml) | Relance la CI sur `main` après une fusion automatique | workflow `workflow_run` ; `actions: write` |
 
@@ -136,25 +137,38 @@ Les notes de version ne sont pas modifiées par le workflow. Hors publication (e
 
 Avant la première version d'une appli : créer la clé de publication et la sauvegarder ([`regles/publication.md`](regles/publication.md)).
 
-1. Demander à un agent de **préparer la version X.Y.Z** : il ouvre une PR qui renomme « Non publié » en `## [X.Y.Z]` dans le CHANGELOG et met le `versionName` de `gradle.properties` à X.Y.Z. Attendre sa fusion.
+1. Demander à un agent de **préparer la version X.Y.Z** (procédure `preparer-version`) : il ouvre une PR qui renomme « Non publié » en `## [X.Y.Z]` dans le CHANGELOG et met le `versionName` de `gradle.properties` à X.Y.Z. Attendre sa fusion.
 2. Ouvrir la page des Releases du repo (ex. `https://github.com/Apps-505/click2play/releases/new`).
 3. **Choose a tag** : taper `vX.Y.Z`, puis **Create new tag: vX.Y.Z on publish** (branche cible : `main`).
 4. **Generate release notes**, relire le titre et les notes.
 5. Pour une version d'essai, cocher **Set as a pre-release** (papayo-reloaded : pas de mise en production web).
 6. **Publish release**. Les APK apparaissent dans la Release quelques minutes plus tard ; en cas d'échec, la description commence par « ⚠️ APK non joints ».
 
-## Configurations communes
+## Fichiers communs
 
-Les fichiers de [`configs/`](configs/) font référence ; chaque appli en garde une copie exacte, que l'éditeur et Gradle lisent directement :
+Chaque appli garde une copie exacte des fichiers de référence, là où l'éditeur, Gradle, GitHub et Claude Code les lisent :
 
 | Référence | Copie dans l'appli |
 |---|---|
 | [`configs/.editorconfig`](configs/.editorconfig) | `.editorconfig` |
 | [`configs/detekt.yml`](configs/detekt.yml) | `config/detekt/detekt.yml` |
+| Tout fichier de [`copies/`](copies/) | Même chemin, sans `copies/` |
 
-La CI des applis appelle l'action [`verifier-configs`](.github/actions/verifier-configs/action.yml), qui échoue si une copie diffère.
+`copies/` contient le hook de démarrage et les réglages Claude Code, les [procédures](#procédures-pour-les-agents), le modèle de PR, le formulaire d'évolution et le modèle d'ADR. Le formulaire de bug reste propre à chaque appli, avec les mêmes premières questions : ce qui se passe, étapes, comportement attendu, version, appareil.
 
-Changer un réglage : mesurer d'abord son effet sur chaque appli et corriger le code concerné, fusionner la PR de ce repo, puis aussitôt une PR par appli avec la copie à jour. Entre les deux, les PR des applis sont rouges.
+La CI des applis appelle l'action [`verifier-copies`](.github/actions/verifier-copies/action.yml), qui échoue si une copie manque, diffère, ou a perdu son droit d'exécution. Son script sert aussi à mettre les copies à jour, depuis la racine de l'appli :
+
+```bash
+../standards/.github/actions/verifier-copies/copies.sh --copier
+```
+
+Changer un fichier commun : procédure [`synchroniser-standards`](copies/.claude/skills/synchroniser-standards/SKILL.md). La PR de ce repo d'abord, puis aussitôt une PR par appli ; entre les deux, les PR des applis sont rouges. Un nouveau fichier dans `copies/` est vérifié sans modifier l'action.
+
+## Procédures pour les agents
+
+Fichiers [`copies/.claude/skills/<nom>/SKILL.md`](copies/.claude/skills/), au format des *skills* de Claude Code : préparer une version, mettre à jour les captures, migrer la base, synchroniser les fichiers communs. Claude Code les charge dans les repos d'applis ; l'agent compare chaque demande à ces procédures, annonce celle qu'il suit et la déroule ([`regles/travail.md`](regles/travail.md), § 1). Le propriétaire peut aussi taper leur nom, par exemple `/preparer-version`.
+
+Nouvelle procédure : créer son dossier dans `copies/.claude/skills/`, l'ajouter au tableau de `regles/travail.md`, puis synchroniser les applis. Ce sont des copies et non un plugin, car les sessions cloud de Claude Code n'ajoutent pas les catalogues de plugins déclarés par un repo.
 
 ## Captures de référence
 
@@ -199,14 +213,14 @@ Chaque repo d'appli contient `.claude/hooks/regles-communes.sh`, déclaré dans 
 - tous les fichiers `regles/*.md` cités dans `RULES.md` sont copiés dans un dossier local, indiqué à l'agent, qui lit ceux dont il a besoin ;
 - `RULES.md` ou `regles/travail.md` inaccessible (délai de 8 secondes par téléchargement) : un message « ⚠️ Règles communes inaccessibles » s'affiche dans la session, et l'agent doit commencer sa réponse par cet avertissement. Un autre fichier manquant est signalé à l'agent.
 
-Le script est identique dans tous les repos : la version de référence est celle de [papayo-reloaded](https://github.com/Apps-505/papayo-reloaded/blob/main/.claude/hooks/regles-communes.sh). Une modification se reporte dans chaque repo. Les autres assistants de code ne lisent pas ce hook : ils suivent la consigne du `AGENTS.md`.
+Le script de référence est dans [`copies/`](copies/.claude/hooks/regles-communes.sh) (voir [Fichiers communs](#fichiers-communs)). Les autres assistants de code ne lisent pas ce hook : ils suivent la consigne du `AGENTS.md`.
 
 ## Détails techniques
 
 Précisions sur les règles de [`regles/`](regles/), à consulter quand on touche au sujet. Les décisions et leurs raisons sont dans les ADR de chaque repo (papayo-reloaded : ADR 0016 à 0019).
 
 - **Ruleset de `main`** : la branche n'a pas à être à jour avec `main` avant la fusion. Les administrateurs peuvent contourner la règle, uniquement depuis une PR.
-- **Templates** : template de PR avec checklist (CI, tests, captures, migration, CHANGELOG, doc/ADR) ; templates d'issues bug et demande de fonctionnalité.
+- **Modèles GitHub** : modèle de PR et formulaire d'évolution communs ([`copies/.github/`](copies/.github/)) ; formulaire de bug propre à chaque appli.
 - **CI Android** : ktlint + detekt → build debug → tests et captures → Kover → lint Android → build release (R8) → tests instrumentés.
 - **Dependabot** : une PR qui contient au moins une version majeure attend le propriétaire en entier ; les versions sont lues dans les métadonnées de Dependabot, ou dans la description de la PR pour les PR groupées. Après une fusion automatique, la CI (et la mise en ligne de test) est relancée sur `main` par `workflow_dispatch`.
 - **Numéro de version** : `versionCode` = `git rev-list --count HEAD`, calculé par la CI avec `fetch-depth: 0` et passé à Gradle ; 1 en compilation locale.

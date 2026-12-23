@@ -11,7 +11,7 @@
 
 - Architecture en couches ; logique métier hors des écrans. Un ViewModel n'accède aux données que par des interfaces de dépôts.
 - Dispatchers de coroutines injectés par Koin ; `Dispatchers.*` seulement dans les modules Koin et les tests.
-- Décision structurante : un **ADR** dans `docs/adr/`. Jamais réécrit : un nouvel ADR le remplace ou le complète.
+- Décision structurante : un **ADR** dans `docs/adr/`. Modèle : `docs/adr/template.md`. Jamais réécrit : un nouvel ADR le remplace ou le complète.
 
 ## 5. Qualité du code
 
@@ -21,13 +21,13 @@
 ## 6. Tests
 
 - Tests unitaires pour toute règle nouvelle ou modifiée. Câblage Koin vérifié par un test (`verify()`).
-- Captures **Roborazzi** pour tout écran nouveau ou modifié ; références mises à jour volontairement par le workflow « Captures de référence », lancé sur la branche de la PR ; chaque image vérifiée, puis un commit d'agent (vide au besoin) lance la CI et débloque la PR.
+- Captures **Roborazzi** pour tout écran nouveau ou modifié ; références mises à jour volontairement par le workflow « Captures de référence », lancé sur la branche de la PR ; chaque image vérifiée, puis un commit d'agent (vide au besoin) lance la CI et débloque la PR (procédure `captures-reference`).
 - Tests instrumentés (émulateur au `minSdk`) pour la base. Couverture : Kover.
 - Compiler et tester avant d'envoyer le code ; ce qui ne peut pas tourner localement (émulateur) reste à la CI.
 
 ## 7. Données
 
-- Changement de schéma Room : version incrémentée, migration explicite et testée, jamais `fallbackToDestructiveMigration`. Schémas exportés et committés ; un schéma publié ne change jamais.
+- Changement de schéma Room : version incrémentée, migration explicite et testée, jamais `fallbackToDestructiveMigration`. Schémas exportés et committés ; un schéma publié ne change jamais. Procédure `migration-room`.
 
 ## Pièges
 

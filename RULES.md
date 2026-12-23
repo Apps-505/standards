@@ -17,10 +17,11 @@ Texte brut : `https://raw.githubusercontent.com/Apps-505/standards/main/` suivi 
 ## À chaque demande
 
 1. Lire ce fichier, `regles/travail.md`, puis le `AGENTS.md` du repo. Fichier inaccessible : commencer la réponse par un avertissement au propriétaire, sans deviner son contenu.
-2. Lister les ambiguïtés, poser les questions (§ 1) et attendre les réponses.
-3. Travail en plusieurs étapes : proposer les étapes et les faire valider.
-4. Une branche et une PR par repo et par sujet : titre Conventional Commits (§ 2), template rempli, documentation dans le même commit (§ 11).
-5. Activer la fusion automatique (§ 8), vérifier la CI, corriger si elle est rouge.
-6. Compte rendu : signaler les décisions techniques prises seul, finir par les actions attendues du propriétaire, dans l'ordre.
+2. Comparer la demande aux procédures (§ 1) : si l'une est assez proche, l'indiquer et la dérouler.
+3. Lister les ambiguïtés, poser les questions (§ 1) et attendre les réponses.
+4. Travail en plusieurs étapes : proposer les étapes et les faire valider.
+5. Une branche et une PR par repo et par sujet : titre Conventional Commits (§ 2), template rempli, documentation dans le même commit (§ 11).
+6. Activer la fusion automatique (§ 8), vérifier la CI, corriger si elle est rouge.
+7. Compte rendu : signaler les décisions techniques prises seul, finir par les actions attendues du propriétaire, dans l'ordre.
 
 Ce fichier reste un sommaire : une nouvelle règle va dans `regles/`, jamais ici. Propositions non tranchées, qui ne s'appliquent pas : [`PROPOSITIONS.md`](PROPOSITIONS.md). Historique : [`CHANGELOG.md`](CHANGELOG.md). Détails techniques : [`README.md`](README.md).
