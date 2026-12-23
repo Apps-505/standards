@@ -82,7 +82,7 @@ Règles **en vigueur** pour tous les repos d'Apps-505 et tous les agents. Le pro
 ## 10. Versions et publication
 
 - SemVer. `versionCode` = nombre de commits (CI) ; `versionName` = étiquette `vX.Y.Z` à la release, sinon `gradle.properties`.
-- Publier : un agent prépare la version (PR qui renomme « Non publié » en `## [X.Y.Z]` dans le CHANGELOG), puis le propriétaire publie une Release GitHub `vX.Y.Z`. Le workflow réutilisable [`release-android.yml`](.github/workflows/release-android.yml) vérifie et joint les APK (`<appli>-X.Y.Z.apk`, plus `-release` si la clé existe). Procédure : README.
+- Publier : un agent prépare la version (PR : « Non publié » renommé en `## [X.Y.Z]` dans le CHANGELOG, `versionName` de `gradle.properties` à X.Y.Z), puis le propriétaire publie une Release GitHub `vX.Y.Z`. Le workflow réutilisable [`release-android.yml`](.github/workflows/release-android.yml) vérifie et joint les APK (`<appli>-X.Y.Z.apk`, plus `-release` si la clé existe). Procédure : README.
 - Clé de test : secrets de l'organisation, jamais dans le dépôt (repos publics). Clé de release (`RELEASE_KEYSTORE_*`) à créer et sauvegarder avant Google Play.
 
 ## 11. Documentation (même commit que le code)
