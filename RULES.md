@@ -44,7 +44,7 @@ Règles **en vigueur** pour tous les repos d'Apps-505 et tous les agents. Le pro
 
 ## 5. Qualité du code
 
-- ktlint (style `android_studio`, moteur figé dans le catalogue) et detekt (`config/detekt/detekt.yml`) bloquent la CI.
+- ktlint (style `android_studio`, moteur figé dans le catalogue) et detekt bloquent la CI. `.editorconfig` et `config/detekt/detekt.yml` sont des copies exactes de [`configs/`](configs/), vérifiées par la CI ; besoin propre à une appli : `@Suppress` au plus près, avec sa raison.
 
 ## 6. Tests
 
