@@ -18,6 +18,6 @@ Elles s'appliquent dans le projet cité (voir son `AGENTS.md`), pas encore dans 
 
 - Rendre bloquants les avertissements du compilateur Kotlin (`allWarningsAsErrors`) ? Le lint Android l'est déjà. Risque : une mise à jour de Dependabot échoue pour une simple dépréciation. Mesure du 2026-12-23 : 8 avertissements dans click2play (résultats de `runCatching` ignorés), 23 dans papayo-reloaded, dont 21 dans les tests ; à corriger avant.
 - Remplacer les copies de `configs/` par un plugin Gradle de conventions publié et versionné (style, analyse, versions) ? Utile à partir de trois ou quatre applis ; demande un dépôt de paquets.
-- Passer à ktlint 2.0 (stable) puis à detekt 2.0 (encore en alpha au 2026-12-23) ?
+- Passer à detekt 2.0 quand il sera stable (encore en alpha au 2026-12-23) ?
 - Figer les versions des outils d'analyse, pour qu'un même code donne toujours le même verdict ?
 - Remplacer Dependabot par Renovate (preset partagé entre les repos) ?
