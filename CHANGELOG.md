@@ -21,6 +21,7 @@
 
 ### Modifié
 
+- `RULES.md` réduit à un sommaire (8 800 → 2 000 octets environ) ; règles réparties par sujet dans `regles/`, lues selon le travail. Numéros de sections inchangés, « Pièges connus » (§ 12) répartis dans les fichiers concernés, aucune règle retirée. Décision du propriétaire du 2026-12-23.
 - Clé de publication à créer avant la première version publiée, et non plus avant Google Play ; sauvegarde à deux endroits sûrs. Décision du propriétaire du 2026-12-23.
 - `RULES.md` raccourci (12 200 → 6 800 octets ; numéros de sections inchangés) pour que le hook de démarrage l'injecte en entier : répétitions supprimées, détails techniques déplacés dans le README, section « Spécifique à un projet » retirée (déjà dans les `AGENTS.md`). Aucune règle retirée.
 - `RULES.md` réorganisé pour les agents : liste « À chaque demande », règles en vigueur seulement, à l'impératif, sans historique ni état en cours ; nouvelle section « Pièges connus ».
