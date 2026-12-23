@@ -13,6 +13,8 @@
 - Workflow réutilisable `captures-reference.yml` (« Captures de référence », anciennement « Screenshot references » dans papayo-reloaded), ajouté à click2play : enregistre les captures et les schémas Room, commente la PR avec les images avant et après, refuse la branche principale ; après son commit, un agent vérifie les images et pousse un commit pour lancer la CI (la relance par `workflow_dispatch`, qui ne débloquait pas la PR, est retirée). Action `verifier-schema-room`, appelée par la CI des applis : schéma enregistré, et aucun schéma déjà publié modifié. Décisions du propriétaire du 2026-12-23.
 - Règles issues d'une session papayo-reloaded, décisions du propriétaire du 2026-12-23 : compiler et tester avant d'envoyer le code ; n'accepter que les licences expressément autorisées ; machines GitHub Actions standard uniquement.
 - Proposition : test de fumée web aussi dans WebKit.
+- Règles déjà suivies par les deux applis, rendues communes : identifiants en anglais, textes en français et en anglais, avertissements du lint Android bloquants, câblage Koin testé, données lues par les ViewModels à travers des interfaces de dépôts. Nouvelle règle : dispatchers de coroutines injectés. Décisions du propriétaire du 2026-12-23.
+- Question ouverte : avertissements du compilateur Kotlin bloquants.
 - Types de commit `style` et `perf` dans les titres de PR (`titre-pr.yml`).
 - Version du moteur ktlint figée dans le catalogue de versions ; piège « moteur ktlint non figé ».
 - Hook de démarrage des sessions Claude Code dans les repos d'applis : charge `RULES.md`, avertit s'il est inaccessible.
