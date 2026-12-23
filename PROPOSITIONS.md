@@ -12,7 +12,6 @@ Elles s'appliquent dans le projet cité (voir son `AGENTS.md`), pas encore dans 
 - Lancer aussi ce test dans WebKit (moteur de Safari), en plus de Chrome : pas encore en place. À décider une fois corrigée l'ouverture de la base de papayo-reloaded, constatée peu fiable dans WebKit sous Linux (non confirmé sur iPhone).
 - Une sauvegarde faite par une version publiée doit toujours rester importable (fichiers de référence testés) : papayo-reloaded.
 - `docs/REGLES.md` : règles fonctionnelles, qui font foi en cas d'écart avec le code : papayo-reloaded.
-- Modèle d'ADR commun (`docs/adr/template.md`) : click2play.
 
 ## Questions ouvertes
 

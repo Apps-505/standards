@@ -1,0 +1,12 @@
+name: Vérifier les fichiers communs
+description: >
+  Échoue si un fichier commun de l'appli (hook et procédures Claude Code, modèles GitHub, modèle d'ADR,
+  .editorconfig, detekt.yml) est absent ou diffère de la référence du repo standards (dossiers copies/ et
+  configs/). À appeler après actions/checkout.
+
+runs:
+  using: composite
+  steps:
+    - name: Fichiers communs
+      shell: bash
+      run: '"$GITHUB_ACTION_PATH/copies.sh"'
