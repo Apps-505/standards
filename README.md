@@ -6,7 +6,8 @@ Règles et outils partagés par les projets de l'organisation Apps-505 (`click2p
 
 | Élément | Rôle | État |
 |---|---|---|
-| [`RULES.md`](RULES.md) | Règles communes en vigueur, pour les agents : façon de travailler, code, tests, Git, publication, pièges connus | En vigueur |
+| [`RULES.md`](RULES.md) | Sommaire des règles communes : quoi lire selon le travail, étapes de chaque demande | En vigueur |
+| [`regles/`](regles/) | Règles communes en vigueur, un fichier par sujet : façon de travailler, code, Git et PR, CI, publication | En vigueur |
 | [`PROPOSITIONS.md`](PROPOSITIONS.md) | Propositions et questions en attente de décision du propriétaire | En cours |
 | [`CHANGELOG.md`](CHANGELOG.md) | Historique des règles | À jour |
 | [`titre-pr.yml`](.github/workflows/titre-pr.yml) | Workflow réutilisable : vérifie le titre des PR (Conventional Commits) | Prêt |
@@ -15,12 +16,14 @@ Règles et outils partagés par les projets de l'organisation Apps-505 (`click2p
 | [`captures-reference.yml`](#captures-de-référence) | Workflow réutilisable : enregistre et committe les captures des tests d'écran et les schémas Room | Prêt |
 | [`configs/`](#configurations-communes) | `.editorconfig` (ktlint) et `detekt.yml` communs aux applis | Prêt |
 | [`generer-cle-debug.yml`](.github/workflows/generer-cle-debug.yml) | Génère la clé de signature de test Android et l'enregistre dans les secrets de l'organisation (à lancer une fois) | Prêt |
-| Hook de démarrage | Charge `RULES.md` dans chaque session Claude Code des repos, avertit s'il est inaccessible | Prêt |
+| Hook de démarrage | Charge `RULES.md` et `regles/travail.md` dans chaque session Claude Code des repos, avertit s'il est inaccessible | Prêt |
 | Plugin Claude Code | Règles et procédures pour les agents | À venir |
 
 ## Modifier une règle
 
 Toute modification passe par une pull request dans ce repo. Une règle propre à un seul projet reste dans le repo de ce projet.
+
+`RULES.md` reste un sommaire court : une règle va dans le fichier de `regles/` qui traite son sujet. Nouveau sujet : créer le fichier et l'ajouter au tableau de `RULES.md` ; le hook le trouve là, sans modification. Les numéros de sections (§) ne changent pas : des workflows, des configurations et des ADR les citent.
 
 ## Vérifier le titre des PR
 
@@ -131,7 +134,7 @@ Les notes de version ne sont pas modifiées par le workflow. Hors publication (e
 
 ### Publier une version (depuis un téléphone)
 
-Avant la première version d'une appli : créer la clé de publication et la sauvegarder (`RULES.md`, § 10).
+Avant la première version d'une appli : créer la clé de publication et la sauvegarder ([`regles/publication.md`](regles/publication.md)).
 
 1. Demander à un agent de **préparer la version X.Y.Z** : il ouvre une PR qui renomme « Non publié » en `## [X.Y.Z]` dans le CHANGELOG et met le `versionName` de `gradle.properties` à X.Y.Z. Attendre sa fusion.
 2. Ouvrir la page des Releases du repo (ex. `https://github.com/Apps-505/click2play/releases/new`).
@@ -190,16 +193,17 @@ Les images du commentaire viennent de `raw.githubusercontent.com` : le repo doit
 
 ## Hook de démarrage des sessions Claude Code
 
-Chaque repo d'appli contient `.claude/hooks/regles-communes.sh`, déclaré dans `.claude/settings.json` (événement `SessionStart`, synchrone). À chaque session, il télécharge `RULES.md` depuis la branche `main` de ce repo :
+Chaque repo d'appli contient `.claude/hooks/regles-communes.sh`, déclaré dans `.claude/settings.json` (événement `SessionStart`, synchrone). À chaque session, il télécharge les règles depuis la branche `main` de ce repo :
 
-- fichier chargé : le texte est ajouté au contexte de l'agent ; au-delà de 9 000 octets (Claude Code tronque les sorties de hook vers 10 000 caractères), seuls l'introduction et la liste « À chaque demande » sont ajoutés, et l'agent lit le texte complet dans une copie locale ;
-- fichier inaccessible (délai de 10 secondes) : un message « ⚠️ Règles communes inaccessibles » s'affiche dans la session, et l'agent doit commencer sa réponse par cet avertissement.
+- `RULES.md` et `regles/travail.md` sont ajoutés au contexte de l'agent. Au-delà de 9 000 octets à eux deux (Claude Code tronque les sorties de hook vers 10 000 caractères), seul `RULES.md` est ajouté ;
+- tous les fichiers `regles/*.md` cités dans `RULES.md` sont copiés dans un dossier local, indiqué à l'agent, qui lit ceux dont il a besoin ;
+- `RULES.md` ou `regles/travail.md` inaccessible (délai de 8 secondes par téléchargement) : un message « ⚠️ Règles communes inaccessibles » s'affiche dans la session, et l'agent doit commencer sa réponse par cet avertissement. Un autre fichier manquant est signalé à l'agent.
 
 Le script est identique dans tous les repos : la version de référence est celle de [papayo-reloaded](https://github.com/Apps-505/papayo-reloaded/blob/main/.claude/hooks/regles-communes.sh). Une modification se reporte dans chaque repo. Les autres assistants de code ne lisent pas ce hook : ils suivent la consigne du `AGENTS.md`.
 
 ## Détails techniques
 
-Précisions sur les règles de [`RULES.md`](RULES.md), à consulter quand on touche au sujet. Les décisions et leurs raisons sont dans les ADR de chaque repo (papayo-reloaded : ADR 0016 à 0019).
+Précisions sur les règles de [`regles/`](regles/), à consulter quand on touche au sujet. Les décisions et leurs raisons sont dans les ADR de chaque repo (papayo-reloaded : ADR 0016 à 0019).
 
 - **Ruleset de `main`** : la branche n'a pas à être à jour avec `main` avant la fusion. Les administrateurs peuvent contourner la règle, uniquement depuis une PR.
 - **Templates** : template de PR avec checklist (CI, tests, captures, migration, CHANGELOG, doc/ADR) ; templates d'issues bug et demande de fonctionnalité.
