@@ -1,0 +1,28 @@
+name: Portée de la CI
+description: >
+  Dit ce que la CI doit vérifier sur une PR, d'après les fichiers modifiés et .github/portee-ci.txt de l'appli
+  (voir README.md, « CI allégée sur les PR »). Hors PR, tout est à vérifier.
+  À appeler après actions/checkout avec fetch-depth: 2 (commit de fusion de la PR et son premier parent).
+
+outputs:
+  code:
+    description: « false » si la PR ne contient que de la documentation - ni compilation, ni test
+    value: ${{ steps.portee.outputs.code }}
+  base:
+    description: « false » si rien ne touche la base de données - pas de tests sur émulateur
+    value: ${{ steps.portee.outputs.base }}
+
+runs:
+  using: composite
+  steps:
+    - name: Fichiers modifiés
+      id: portee
+      shell: bash
+      run: |
+        "$GITHUB_ACTION_PATH/portee.sh" --essai
+        if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+          git -c core.quotePath=false diff --name-only --no-renames HEAD^1 HEAD > "$RUNNER_TEMP/portee-fichiers.txt"
+        else
+          : > "$RUNNER_TEMP/portee-fichiers.txt" # hors PR : tout vérifier
+        fi
+        "$GITHUB_ACTION_PATH/portee.sh" < "$RUNNER_TEMP/portee-fichiers.txt" | tee -a "$GITHUB_OUTPUT" "$GITHUB_STEP_SUMMARY"

@@ -66,6 +66,7 @@ Hors d'un événement `pull_request` (relance par `workflow_dispatch`, par exemp
 | [`tests-emulateur`](.github/actions/tests-emulateur/action.yml) | Tests instrumentés sur émulateur API 31, avec cache de l'émulateur | après `preparer-gradle` |
 | [`verifier-schema-room`](.github/actions/verifier-schema-room/action.yml) | Échoue si le schéma Room n'est pas enregistré, ou si un schéma déjà sur `main` est modifié | après une compilation ; `fetch-depth: 0` |
 | [`verifier-copies`](.github/actions/verifier-copies/action.yml) | Échoue si un [fichier commun](#fichiers-communs) est absent ou diffère de sa référence ([`copies/`](copies/), [`configs/`](configs/)) | après `actions/checkout` |
+| [`portee-ci`](#ci-allégée-sur-les-pr) | Dit ce qu'une PR oblige à vérifier : `code` (compilation et tests), `base` (émulateur) | `fetch-depth: 2` ; `.github/portee-ci.txt` dans l'appli |
 | [`dependabot-fusion-auto`](.github/actions/dependabot-fusion-auto/action.yml) | Fusion automatique des PR de Dependabot sans version majeure | job limité à `dependabot[bot]` ; `contents: write`, `pull-requests: write` |
 | [`dependabot-relancer-ci`](.github/actions/dependabot-relancer-ci/action.yml) | Relance la CI sur `main` après une fusion automatique | workflow `workflow_run` ; `actions: write` |
 
@@ -93,6 +94,41 @@ Job de tests instrumentés :
       - uses: Apps-505/standards/.github/actions/preparer-gradle@main
       - uses: Apps-505/standards/.github/actions/tests-emulateur@main
 ```
+
+### CI allégée sur les PR
+
+Un premier job appelle l'action [`portee-ci`](.github/actions/portee-ci/action.yml), qui classe les fichiers modifiés ; les autres jobs en dépendent :
+
+```yaml
+  portee:
+    name: Portée
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      code: ${{ steps.portee.outputs.code }}
+      base: ${{ steps.portee.outputs.base }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+      - uses: Apps-505/standards/.github/actions/portee-ci@main
+        id: portee
+
+  build:
+    needs: portee
+    if: ${{ !cancelled() && needs.portee.outputs.code != 'false' }}   # émulateur : outputs.base
+```
+
+| Fichiers modifiés | Compilation et tests | Émulateur |
+|---|---|---|
+| Documentation seule (`*.md` à la racine, `docs/`, formulaires d'issues) | non | non |
+| [Fichiers communs](#fichiers-communs) de `copies/` | oui, pour les comparer à leur référence | non |
+| Chemins `sans-base` de l'appli | oui | non |
+| Tout le reste, même nouveau | oui | oui |
+
+- Chaque appli liste ses chemins dans `.github/portee-ci.txt` (`documentation`, `sans-base`), avec des lignes `exemple` vérifiées à chaque passage. Format : en-tête de [`portee.sh`](.github/actions/portee-ci/portee.sh). Essai, depuis la racine de l'appli : `../standards/.github/actions/portee-ci/portee.sh --essai`.
+- Hors PR (`main`, publication, à la demande), tout est vérifié.
+- Un job sauté par une condition compte comme réussi pour le ruleset, contrairement à un workflow filtré par `paths`, qui bloque la PR. Garder `!= 'false'` : si le tri échoue, les jobs tournent.
 
 ## Release commune
 

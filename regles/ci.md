@@ -7,6 +7,7 @@
 - Titre vérifié par le workflow réutilisable [`titre-pr.yml`](../.github/workflows/titre-pr.yml), appelé sur `@main` (pas d'étiquette : les agents ne peuvent pas la déplacer) : toute modification doit rester compatible avec les appels existants.
 - Étapes de CI communes : actions composites de ce repo ([`.github/actions/`](../.github/actions/)), appelées sur `@main`. Chaque repo garde ses jobs et leurs noms (ce sont les checks exigés). Une étape commune aux applis va dans une action, pas dans chaque workflow.
 - Fichiers communs (hook, procédures, modèles GitHub et d'ADR, `.editorconfig`, `detekt.yml`) : références dans [`copies/`](../copies/) et [`configs/`](../configs/), copies exactes dans les applis, vérifiées par la CI. Ne jamais modifier une copie : procédure `synchroniser-standards`.
+- Sur une PR, la CI ne lance que l'utile (action `portee-ci`) ; sur `main`, tout est vérifié. Dans le doute, on teste : un chemin n'est ajouté à `.github/portee-ci.txt` que s'il est sans effet sur la base, avec un exemple.
 - Machines GitHub Actions standard uniquement (`ubuntu-latest`) : les plus grosses sont payantes.
 
 ## 9. Dépendances
