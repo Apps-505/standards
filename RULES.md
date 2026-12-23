@@ -48,7 +48,7 @@ Règles **en vigueur** pour tous les repos d'Apps-505 et tous les agents. Le pro
 ## 6. Tests
 
 - Tests unitaires pour toute règle nouvelle ou modifiée.
-- Captures **Roborazzi** pour tout écran nouveau ou modifié ; références mises à jour volontairement, chaque image vérifiée.
+- Captures **Roborazzi** pour tout écran nouveau ou modifié ; références mises à jour volontairement par le workflow « Captures de référence », lancé sur la branche de la PR ; chaque image vérifiée.
 - Tests instrumentés (émulateur au `minSdk`) pour la base. Couverture : Kover.
 
 ## 7. Données

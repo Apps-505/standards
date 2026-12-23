@@ -1,0 +1,33 @@
+name: Vérifier le schéma Room
+description: >
+  Échoue si le schéma Room exporté à la compilation n'est pas enregistré dans le dépôt, ou si la
+  branche modifie ou supprime un schéma déjà présent sur la branche principale (RULES.md, § 7).
+  À appeler après une compilation. Exige actions/checkout avec fetch-depth: 0.
+
+inputs:
+  dossier:
+    description: Dossier des schémas exportés (ex. app/schemas)
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Schéma Room enregistré
+      shell: bash
+      env:
+        DOSSIER: ${{ inputs.dossier }}
+        PRINCIPALE: ${{ github.event.repository.default_branch }}
+      run: |
+        BASE=$(git merge-base HEAD "origin/$PRINCIPALE")
+        CHANGES=$(git diff --name-only --no-renames --diff-filter=MD "$BASE" -- "$DOSSIER")
+        if [ -n "$CHANGES" ]; then
+          echo "::error::Schéma Room déjà publié modifié ou supprimé : incrémenter la version de la base et ajouter une migration"
+          echo "$CHANGES"
+          git diff "$BASE" -- "$DOSSIER"
+          exit 1
+        fi
+        if [ -n "$(git status --porcelain -- "$DOSSIER")" ]; then
+          echo "::error::Schéma Room absent du dépôt ou périmé : lancer le workflow « Captures de référence » sur la branche"
+          git status --porcelain -- "$DOSSIER"
+          exit 1
+        fi

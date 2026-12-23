@@ -8,7 +8,7 @@
 
 - Actions composites de CI partagées par les applis (`.github/actions/`) : préparation Java et Gradle (avec nouvelles tentatives de téléchargement), version Android, clé de signature de test, tests sur émulateur (cache de l'émulateur et disque réduit), fusion automatique des PR de Dependabot et relance de la CI après leur fusion. Décisions du propriétaire du 2026-12-22.
 - Workflow réutilisable `release-android.yml` : déclenché par la publication d'une Release GitHub (faisable depuis un téléphone) ; contrôle de l'étiquette `vX.Y.Z` et de la section du CHANGELOG ; vérifications ; APK `<appli>-X.Y.Z.apk`, et `-release` seulement si la clé de publication existe ; avertissement dans la Release en cas d'échec ; essai à blanc hors publication. Procédure de publication dans le README. Décisions du propriétaire du 2026-12-23.
-- Décidé, à mettre en place dans une PR suivante : workflow partagé « Screenshot references », ajouté à click2play.
+- Workflow réutilisable `captures-reference.yml` (« Captures de référence », anciennement « Screenshot references » dans papayo-reloaded), ajouté à click2play : enregistre les captures et les schémas Room, relance les checks, commente la PR avec les images avant et après, refuse la branche principale. Action `verifier-schema-room`, appelée par la CI des applis : schéma enregistré, et aucun schéma déjà publié modifié. Décisions du propriétaire du 2026-12-23.
 - Types de commit `style` et `perf` dans les titres de PR (`titre-pr.yml`).
 - Version du moteur ktlint figée dans le catalogue de versions ; piège « moteur ktlint non figé ».
 - Hook de démarrage des sessions Claude Code dans les repos d'applis : charge `RULES.md`, avertit s'il est inaccessible.
