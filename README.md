@@ -129,6 +129,8 @@ Les notes de version ne sont pas modifiées par le workflow. Hors publication (e
 
 ### Publier une version (depuis un téléphone)
 
+Avant la première version d'une appli : créer la clé de publication et la sauvegarder (`RULES.md`, § 10).
+
 1. Demander à un agent de **préparer la version X.Y.Z** : il ouvre une PR qui renomme « Non publié » en `## [X.Y.Z]` dans le CHANGELOG et met le `versionName` de `gradle.properties` à X.Y.Z. Attendre sa fusion.
 2. Ouvrir la page des Releases du repo (ex. `https://github.com/Apps-505/click2play/releases/new`).
 3. **Choose a tag** : taper `vX.Y.Z`, puis **Create new tag: vX.Y.Z on publish** (branche cible : `main`).
