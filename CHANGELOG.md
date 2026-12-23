@@ -6,6 +6,7 @@
 
 ### Ajouté
 
+- Règle : documentation technique maintenue à jour en même temps que les évolutions (`RULES.md` § 11). Décision du propriétaire du 2026-12-23.
 - Actions composites de CI partagées par les applis (`.github/actions/`) : préparation Java et Gradle (avec nouvelles tentatives de téléchargement), version Android, clé de signature de test, tests sur émulateur (cache de l'émulateur et disque réduit), fusion automatique des PR de Dependabot et relance de la CI après leur fusion. Décisions du propriétaire du 2026-12-22.
 - Workflow réutilisable `release-android.yml` : déclenché par la publication d'une Release GitHub (faisable depuis un téléphone) ; contrôle de l'étiquette `vX.Y.Z` et de la section du CHANGELOG ; vérifications ; APK `<appli>-X.Y.Z.apk`, et `-release` seulement si la clé de publication existe ; avertissement dans la Release en cas d'échec ; essai à blanc hors publication. Procédure de publication dans le README. Décisions du propriétaire du 2026-12-23.
 - Configurations communes `configs/.editorconfig` et `configs/detekt.yml`, copiées dans chaque appli et comparées par la CI (action `verifier-configs`). detekt : limites strictes, écrans Compose exemptés des limites de longueur, de complexité et de paramètres. Décisions du propriétaire du 2026-12-23.
