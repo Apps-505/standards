@@ -12,7 +12,7 @@ Règles et outils partagés par les projets de l'organisation Apps-505 (`click2p
 | [`titre-pr.yml`](.github/workflows/titre-pr.yml) | Workflow réutilisable : vérifie le titre des PR (Conventional Commits) | Prêt |
 | [Actions de CI partagées](#actions-de-ci-partagées) | Étapes communes des CI des applis : préparation, version, clé de test, émulateur, Dependabot | Prêt |
 | [`release-android.yml`](#release-commune) | Workflow réutilisable : compile les APK et les joint à la Release GitHub | Prêt |
-| « Screenshot references » partagé | Décidé le 2026-12-22 (voir CHANGELOG) | À venir |
+| [`captures-reference.yml`](#captures-de-référence) | Workflow réutilisable : enregistre et committe les captures des tests d'écran et les schémas Room | Prêt |
 | Configs partagées | `.editorconfig`, detekt, ktlint | À venir |
 | [`generer-cle-debug.yml`](.github/workflows/generer-cle-debug.yml) | Génère la clé de signature de test Android et l'enregistre dans les secrets de l'organisation (à lancer une fois) | Prêt |
 | Hook de démarrage | Charge `RULES.md` dans chaque session Claude Code des repos, avertit s'il est inaccessible | Prêt |
@@ -43,7 +43,7 @@ jobs:
 
 Le check à exiger dans le ruleset de `main` s'appelle « PR / Titre de la PR ».
 
-Hors d'un événement `pull_request` (relance par `workflow_dispatch` après un commit poussé par un workflow, par exemple), l'appelant fournit le titre de la PR par l'entrée `titre` :
+Hors d'un événement `pull_request` (relance par `workflow_dispatch`, par exemple), l'appelant fournit le titre de la PR par l'entrée `titre` :
 
 ```yaml
     uses: Apps-505/standards/.github/workflows/titre-pr.yml@main
@@ -61,6 +61,7 @@ Hors d'un événement `pull_request` (relance par `workflow_dispatch` après un 
 | [`version-android`](.github/actions/version-android/action.yml) | `VERSION_CODE` = nombre de commits, `VERSION_NAME` = étiquette sans le « v » | `fetch-depth: 0` |
 | [`cle-signature-test`](.github/actions/cle-signature-test/action.yml) | Décode la clé de test et exporte `DEBUG_KEYSTORE_PATH` et `DEBUG_KEYSTORE_PASSWORD` | secrets `DEBUG_KEYSTORE_*` en entrée |
 | [`tests-emulateur`](.github/actions/tests-emulateur/action.yml) | Tests instrumentés sur émulateur API 31, avec cache de l'émulateur | après `preparer-gradle` |
+| [`verifier-schema-room`](.github/actions/verifier-schema-room/action.yml) | Échoue si le schéma Room n'est pas enregistré, ou si un schéma déjà sur `main` est modifié | après une compilation ; `fetch-depth: 0` |
 | [`dependabot-fusion-auto`](.github/actions/dependabot-fusion-auto/action.yml) | Fusion automatique des PR de Dependabot sans version majeure | job limité à `dependabot[bot]` ; `contents: write`, `pull-requests: write` |
 | [`dependabot-relancer-ci`](.github/actions/dependabot-relancer-ci/action.yml) | Relance la CI sur `main` après une fusion automatique | workflow `workflow_run` ; `actions: write` |
 
@@ -137,6 +138,41 @@ Avant la première version d'une appli : créer la clé de publication et la sau
 4. **Generate release notes**, relire le titre et les notes.
 5. Pour une version d'essai, cocher **Set as a pre-release** (papayo-reloaded : pas de mise en production web).
 6. **Publish release**. Les APK apparaissent dans la Release quelques minutes plus tard ; en cas d'échec, la description commence par « ⚠️ APK non joints ».
+
+## Captures de référence
+
+Chaque appli a un `.github/workflows/screenshots.yml` qui appelle le workflow réutilisable [`captures-reference.yml`](.github/workflows/captures-reference.yml) :
+
+```yaml
+name: Captures de référence
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  captures:
+    name: Captures
+    uses: Apps-505/standards/.github/workflows/captures-reference.yml@main
+    with:
+      taches: :app:recordRoborazziDebug
+      captures: app/src/test/screenshots
+      schemas: app/schemas
+```
+
+À lancer sur la **branche de la PR**, après une modification volontaire de l'interface ou du schéma Room : onglet *Actions* → *Captures de référence* → *Run workflow* → choisir la branche. Le workflow :
+
+1. refuse la branche principale ;
+2. enregistre les captures et les schémas, et refuse de modifier un schéma déjà sur `main` ;
+3. pousse un commit sur la branche si quelque chose a changé ;
+4. commente la PR avec les images qui diffèrent de `main`, avant et après : un seul commentaire, mis à jour à chaque passage. **Chaque image est à vérifier.**
+
+Ensuite, **un agent vérifie les images puis pousse un commit** sur la branche (`git commit --allow-empty` s'il n'y a rien à corriger) : il lance la CI et débloque la PR. Sur le commit du robot, GitHub laisse les checks en attente d'approbation, et une relance par `workflow_dispatch` ne débloque pas la PR même si elle est verte. La fusion automatique ne peut donc pas partir avant la vérification des images.
+
+Les images du commentaire viennent de `raw.githubusercontent.com` : le repo doit être public.
 
 ## Hook de démarrage des sessions Claude Code
 

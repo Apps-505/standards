@@ -1,0 +1,134 @@
+name: Captures de référence (commun)
+
+# Workflow réutilisable : enregistre les captures de référence des tests d'écran (Roborazzi), et les autres
+# fichiers générés (schéma Room, verrou npm), puis les committe sur la branche choisie.
+# Appelé par le screenshots.yml de chaque appli (voir README.md, « Captures de référence »).
+#
+# Il commente la PR avec les images avant/après. Sur un commit poussé avec le jeton intégré, GitHub laisse les
+# checks de la PR en attente d'approbation : la PR ne peut pas fusionner tant qu'un agent, après avoir vérifié
+# les images, n'a pas poussé un commit (vide au besoin), qui lance la CI.
+# L'appelant donne contents: write et pull-requests: write.
+on:
+  workflow_call:
+    inputs:
+      taches:
+        description: Tâches Gradle qui enregistrent les captures et les autres fichiers générés
+        type: string
+        required: true
+      captures:
+        description: Dossier des captures de référence
+        type: string
+        required: true
+      schemas:
+        description: Dossier des schémas Room exportés
+        type: string
+        required: true
+      autres:
+        description: Autres chemins générés à committer, séparés par des espaces
+        type: string
+        default: ''
+
+jobs:
+  enregistrer:
+    name: Enregistrer
+    runs-on: ubuntu-latest
+    concurrency:
+      group: captures-reference-${{ github.ref }}
+    env:
+      PRINCIPALE: ${{ github.event.repository.default_branch }}
+      CAPTURES: ${{ inputs.captures }}
+      SCHEMAS: ${{ inputs.schemas }}
+    steps:
+      - name: Branche choisie
+        run: |
+          if [ "$GITHUB_REF_TYPE" != branch ] || [ "$GITHUB_REF_NAME" = "$PRINCIPALE" ]; then
+            echo "::error::Ne pas lancer sur « $GITHUB_REF_NAME » : dans « Run workflow », choisir la branche de la PR"
+            exit 1
+          fi
+
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # comparaison avec la branche principale
+
+      - uses: Apps-505/standards/.github/actions/preparer-gradle@main
+
+      - name: Enregistrer
+        env:
+          TACHES: ${{ inputs.taches }}
+        run: |
+          read -r -a LISTE <<< "$TACHES"
+          ./gradlew "${LISTE[@]}"
+
+      - name: Committer
+        env:
+          AUTRES: ${{ inputs.autres }}
+        run: |
+          BASE=$(git merge-base HEAD "origin/$PRINCIPALE")
+          echo "BASE=$BASE" >> "$GITHUB_ENV"
+          # Un schéma déjà sur la branche principale ne change jamais : seule une nouvelle version s'ajoute.
+          if [ -n "$(git diff --name-only --no-renames --diff-filter=MD "$BASE" -- "$SCHEMAS")" ]; then
+            echo "::error::Schéma Room existant modifié : incrémenter la version de la base au lieu de le changer"
+            git diff "$BASE" -- "$SCHEMAS"
+            exit 1
+          fi
+          read -r -a LISTE <<< "$AUTRES"
+          git add -- "$CAPTURES" "$SCHEMAS" "${LISTE[@]}"
+          if git diff --cached --quiet; then
+            echo "Fichiers déjà à jour : aucun commit." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git commit -m "test: met à jour les captures de référence et les fichiers générés"
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+          echo "Commit poussé : après vérification des images, un agent pousse un commit (vide au besoin) pour lancer la CI." >> "$GITHUB_STEP_SUMMARY"
+
+      # Images qui diffèrent de la branche principale : un seul commentaire par PR, mis à jour à chaque passage.
+      - name: Images avant et après
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - > "$RUNNER_TEMP/commentaire.md" <<'PY'
+          import os, subprocess
+          from urllib.parse import quote
+
+          def git(*args):
+              return subprocess.run(["git", *args], check=True, capture_output=True, text=True).stdout
+
+          base, tete = os.environ["BASE"], git("rev-parse", "HEAD").strip()
+          brut = f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}"
+          champs = git("diff", "--name-status", "--no-renames", "-z", base, tete, "--", os.environ["CAPTURES"]).split("\0")
+          images = [(s, c) for s, c in zip(champs[::2], champs[1::2]) if c.endswith(".png")]
+
+          def image(commit, chemin):
+              return f'<img src="{brut}/{commit}/{quote(chemin)}" width="300">'
+
+          print("<!-- captures-reference -->")
+          print("### Captures de référence")
+          print()
+          if not images:
+              print(f"Aucune différence avec `{os.environ['PRINCIPALE']}`.")
+          else:
+              print(f"{len(images)} image(s) différente(s) de `{os.environ['PRINCIPALE']}`, à vérifier une par une.")
+              print("\nLa PR reste bloquée après le commit du robot : une fois les images vérifiées, un agent pousse un commit"
+                    " (vide au besoin) pour lancer la CI.")
+          for statut, chemin in images[:100]:
+              avant = "*(nouvelle)*" if statut == "A" else image(base, chemin)
+              apres = "*(supprimée)*" if statut == "D" else image(tete, chemin)
+              print(f"\n**{os.path.basename(chemin)}**\n\n| Avant | Après |\n|---|---|\n| {avant} | {apres} |")
+          if len(images) > 100:
+              print(f"\n{len(images) - 100} autre(s) image(s) : voir les fichiers modifiés de la PR.")
+          PY
+          cat "$RUNNER_TEMP/commentaire.md" >> "$GITHUB_STEP_SUMMARY"
+          PR=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&head=$GITHUB_REPOSITORY_OWNER:$GITHUB_REF_NAME" --jq '.[0].number // ""')
+          if [ -z "$PR" ]; then
+            echo "Aucune PR ouverte pour cette branche : images dans le résumé de l'exécution seulement."
+            exit 0
+          fi
+          ID=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$PR/comments" \
+            --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- captures-reference -->"))) | .id' | head -1)
+          if [ -n "$ID" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$ID" -F body=@"$RUNNER_TEMP/commentaire.md" --silent
+          elif grep -q '<img' "$RUNNER_TEMP/commentaire.md"; then
+            gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -F body=@"$RUNNER_TEMP/commentaire.md" --silent
+          fi

@@ -49,7 +49,7 @@ Règles **en vigueur** pour tous les repos d'Apps-505 et tous les agents. Le pro
 ## 6. Tests
 
 - Tests unitaires pour toute règle nouvelle ou modifiée.
-- Captures **Roborazzi** pour tout écran nouveau ou modifié ; références mises à jour volontairement, chaque image vérifiée.
+- Captures **Roborazzi** pour tout écran nouveau ou modifié ; références mises à jour volontairement par le workflow « Captures de référence », lancé sur la branche de la PR ; chaque image vérifiée, puis un commit d'agent (vide au besoin) lance la CI et débloque la PR.
 - Tests instrumentés (émulateur au `minSdk`) pour la base. Couverture : Kover.
 - Compiler et tester avant d'envoyer le code ; ce qui ne peut pas tourner localement (émulateur) reste à la CI.
 
@@ -95,7 +95,7 @@ Règles **en vigueur** pour tous les repos d'Apps-505 et tous les agents. Le pro
 ## 12. Pièges connus
 
 - Les agents ne peuvent modifier ni réglages, ni rulesets, ni étiquettes, ni secrets : pas-à-pas pour le propriétaire.
-- Un commit ou une fusion par `GITHUB_TOKEN` ne déclenche aucun workflow, sauf `workflow_dispatch` : relancer les checks ainsi.
+- Une fusion par `GITHUB_TOKEN` ne déclenche aucun workflow sur `main` : relancer par `workflow_dispatch`. Un commit par `GITHUB_TOKEN` sur une PR la bloque (checks en attente d'approbation), même après une relance verte : pousser un commit d'agent.
 - Fusion automatique sans checks exigés : GitHub fusionne tout de suite. Ne pas l'activer dans un tel repo.
 - Un job déplacé dans un workflow réutilisable change de nom de check (`appelant / appelé`) : rulesets à modifier. Préférer les actions composites.
 - Un check jamais lancé n'est pas proposé dans le ruleset : le faire tourner une fois avant de l'exiger.
