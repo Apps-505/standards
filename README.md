@@ -11,7 +11,8 @@ Règles et outils partagés par les projets de l'organisation Apps-505 (`click2p
 | [`CHANGELOG.md`](CHANGELOG.md) | Historique des règles | À jour |
 | [`titre-pr.yml`](.github/workflows/titre-pr.yml) | Workflow réutilisable : vérifie le titre des PR (Conventional Commits) | Prêt |
 | [Actions de CI partagées](#actions-de-ci-partagées) | Étapes communes des CI des applis : préparation, version, clé de test, émulateur, Dependabot | Prêt |
-| Release commune, « Screenshot references » partagé | Décidés le 2026-12-22 (voir CHANGELOG) | À venir |
+| [`release-android.yml`](#release-commune) | Workflow réutilisable : compile les APK et les joint à la Release GitHub | Prêt |
+| « Screenshot references » partagé | Décidé le 2026-12-22 (voir CHANGELOG) | À venir |
 | Configs partagées | `.editorconfig`, detekt, ktlint | À venir |
 | [`generer-cle-debug.yml`](.github/workflows/generer-cle-debug.yml) | Génère la clé de signature de test Android et l'enregistre dans les secrets de l'organisation (à lancer une fois) | Prêt |
 | Hook de démarrage | Charge `RULES.md` dans chaque session Claude Code des repos, avertit s'il est inaccessible | Prêt |
@@ -87,6 +88,53 @@ Job de tests instrumentés :
       - uses: Apps-505/standards/.github/actions/preparer-gradle@main
       - uses: Apps-505/standards/.github/actions/tests-emulateur@main
 ```
+
+## Release commune
+
+Chaque appli a un `.github/workflows/release.yml` qui appelle le workflow réutilisable [`release-android.yml`](.github/workflows/release-android.yml) :
+
+```yaml
+name: Release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:        # essai à blanc, à la demande
+  pull_request:             # essai à blanc quand ce fichier change
+    paths: [.github/workflows/release.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    uses: Apps-505/standards/.github/workflows/release-android.yml@main
+    with:
+      appli: click2play
+      verifications: ktlintCheck detekt verifyRoborazziDebug lintDebug
+      propriete-version-name: appVersionName
+      propriete-version-code: appVersionCode
+    secrets: inherit
+```
+
+À la publication d'une Release, le workflow :
+
+1. refuse une étiquette qui n'a pas la forme `vX.Y.Z`, ou un `CHANGELOG.md` sans section `## [X.Y.Z]` ;
+2. lance les vérifications (tâches Gradle données par l'appli) ;
+3. compile l'APK de test (clé de test), et l'APK release si les secrets `RELEASE_KEYSTORE_*` existent (non signé, il ne s'installerait pas) ;
+4. les joint à la Release : `<appli>-X.Y.Z.apk` et `<appli>-X.Y.Z-release.apk` ;
+5. en cas d'échec, ajoute en tête de la description « ⚠️ APK non joints » avec le lien vers l'exécution ; la ligne disparaît quand une relance réussit.
+
+Les notes de version ne sont pas modifiées par le workflow. Hors publication (essai à blanc), les APK sont dans les artefacts de l'exécution.
+
+### Publier une version (depuis un téléphone)
+
+1. Demander à un agent de **préparer la version X.Y.Z** : il ouvre une PR qui renomme « Non publié » en `## [X.Y.Z]` dans le CHANGELOG. Attendre sa fusion.
+2. Ouvrir la page des Releases du repo (ex. `https://github.com/Apps-505/click2play/releases/new`).
+3. **Choose a tag** : taper `vX.Y.Z`, puis **Create new tag: vX.Y.Z on publish** (branche cible : `main`).
+4. **Generate release notes**, relire le titre et les notes.
+5. Pour une version d'essai, cocher **Set as a pre-release** (papayo-reloaded : pas de mise en production web).
+6. **Publish release**. Les APK apparaissent dans la Release quelques minutes plus tard ; en cas d'échec, la description commence par « ⚠️ APK non joints ».
 
 ## Hook de démarrage des sessions Claude Code
 
