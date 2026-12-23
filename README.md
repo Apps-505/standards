@@ -66,7 +66,6 @@ Hors d'un événement `pull_request` (relance par `workflow_dispatch`, par exemp
 | [`tests-emulateur`](.github/actions/tests-emulateur/action.yml) | Tests instrumentés sur émulateur API 31, avec cache de l'émulateur | après `preparer-gradle` |
 | [`verifier-schema-room`](.github/actions/verifier-schema-room/action.yml) | Échoue si le schéma Room n'est pas enregistré, ou si un schéma déjà sur `main` est modifié | après une compilation ; `fetch-depth: 0` |
 | [`verifier-copies`](.github/actions/verifier-copies/action.yml) | Échoue si un [fichier commun](#fichiers-communs) est absent ou diffère de sa référence ([`copies/`](copies/), [`configs/`](configs/)) | après `actions/checkout` |
-| [`verifier-configs`](.github/actions/verifier-configs/action.yml) | Ancienne version, limitée à `configs/` : retirée quand les applis appellent `verifier-copies` | après `actions/checkout` |
 | [`dependabot-fusion-auto`](.github/actions/dependabot-fusion-auto/action.yml) | Fusion automatique des PR de Dependabot sans version majeure | job limité à `dependabot[bot]` ; `contents: write`, `pull-requests: write` |
 | [`dependabot-relancer-ci`](.github/actions/dependabot-relancer-ci/action.yml) | Relance la CI sur `main` après une fusion automatique | workflow `workflow_run` ; `actions: write` |
 
