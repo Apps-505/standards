@@ -4,9 +4,10 @@ name: Captures de référence (commun)
 # fichiers générés (schéma Room, verrou npm), puis les committe sur la branche choisie.
 # Appelé par le screenshots.yml de chaque appli (voir README.md, « Captures de référence »).
 #
-# Un commit poussé avec le jeton intégré de GitHub ne déclenche aucun workflow : après son commit, ce
-# workflow relance lui-même les checks exigés par le ruleset. Il commente aussi la PR avec les images avant/après.
-# L'appelant donne actions: write, contents: write et pull-requests: write.
+# Il commente la PR avec les images avant/après. Sur un commit poussé avec le jeton intégré, GitHub laisse les
+# checks de la PR en attente d'approbation : la PR ne peut pas fusionner tant qu'un agent, après avoir vérifié
+# les images, n'a pas poussé un commit (vide au besoin), qui lance la CI.
+# L'appelant donne contents: write et pull-requests: write.
 on:
   workflow_call:
     inputs:
@@ -26,10 +27,6 @@ on:
         description: Autres chemins générés à committer, séparés par des espaces
         type: string
         default: ''
-      checks:
-        description: Fichiers des workflows à relancer après le commit, séparés par des espaces
-        type: string
-        required: true
 
 jobs:
   enregistrer:
@@ -84,19 +81,7 @@ jobs:
           git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
           git commit -m "test: met à jour les captures de référence et les fichiers générés"
           git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
-          echo "POUSSE=true" >> "$GITHUB_ENV"
-
-      - name: Relancer les checks
-        if: env.POUSSE == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          CHECKS: ${{ inputs.checks }}
-        run: |
-          read -r -a LISTE <<< "$CHECKS"
-          for workflow in "${LISTE[@]}"; do
-            gh workflow run "$workflow" --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"
-          done
-          echo "Checks relancés sur $GITHUB_REF_NAME : ${LISTE[*]}." >> "$GITHUB_STEP_SUMMARY"
+          echo "Commit poussé : après vérification des images, un agent pousse un commit (vide au besoin) pour lancer la CI." >> "$GITHUB_STEP_SUMMARY"
 
       # Images qui diffèrent de la branche principale : un seul commentaire par PR, mis à jour à chaque passage.
       - name: Images avant et après
@@ -125,6 +110,8 @@ jobs:
               print(f"Aucune différence avec `{os.environ['PRINCIPALE']}`.")
           else:
               print(f"{len(images)} image(s) différente(s) de `{os.environ['PRINCIPALE']}`, à vérifier une par une.")
+              print("\nLa PR reste bloquée après le commit du robot : une fois les images vérifiées, un agent pousse un commit"
+                    " (vide au besoin) pour lancer la CI.")
           for statut, chemin in images[:100]:
               avant = "*(nouvelle)*" if statut == "A" else image(base, chemin)
               apres = "*(supprimée)*" if statut == "D" else image(tete, chemin)

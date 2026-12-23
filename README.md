@@ -43,7 +43,7 @@ jobs:
 
 Le check à exiger dans le ruleset de `main` s'appelle « PR / Titre de la PR ».
 
-Hors d'un événement `pull_request` (relance par `workflow_dispatch` après un commit poussé par un workflow, par exemple), l'appelant fournit le titre de la PR par l'entrée `titre` :
+Hors d'un événement `pull_request` (relance par `workflow_dispatch`, par exemple), l'appelant fournit le titre de la PR par l'entrée `titre` :
 
 ```yaml
     uses: Apps-505/standards/.github/workflows/titre-pr.yml@main
@@ -130,6 +130,8 @@ Les notes de version ne sont pas modifiées par le workflow. Hors publication (e
 
 ### Publier une version (depuis un téléphone)
 
+Avant la première version d'une appli : créer la clé de publication et la sauvegarder (`RULES.md`, § 10).
+
 1. Demander à un agent de **préparer la version X.Y.Z** : il ouvre une PR qui renomme « Non publié » en `## [X.Y.Z]` dans le CHANGELOG et met le `versionName` de `gradle.properties` à X.Y.Z. Attendre sa fusion.
 2. Ouvrir la page des Releases du repo (ex. `https://github.com/Apps-505/click2play/releases/new`).
 3. **Choose a tag** : taper `vX.Y.Z`, puis **Create new tag: vX.Y.Z on publish** (branche cible : `main`).
@@ -148,7 +150,6 @@ on:
   workflow_dispatch:
 
 permissions:
-  actions: write
   contents: write
   pull-requests: write
 
@@ -160,17 +161,18 @@ jobs:
       taches: :app:recordRoborazziDebug
       captures: app/src/test/screenshots
       schemas: app/schemas
-      checks: ci.yml titre-pr.yml
 ```
 
 À lancer sur la **branche de la PR**, après une modification volontaire de l'interface ou du schéma Room : onglet *Actions* → *Captures de référence* → *Run workflow* → choisir la branche. Le workflow :
 
 1. refuse la branche principale ;
 2. enregistre les captures et les schémas, et refuse de modifier un schéma déjà sur `main` ;
-3. pousse un commit sur la branche si quelque chose a changé, puis relance les checks exigés (un commit poussé par un workflow ne les déclenche pas) ;
+3. pousse un commit sur la branche si quelque chose a changé ;
 4. commente la PR avec les images qui diffèrent de `main`, avant et après : un seul commentaire, mis à jour à chaque passage. **Chaque image est à vérifier.**
 
-Chaque workflow de `checks` doit accepter `workflow_dispatch`, `titre-pr.yml` compris (voir « Vérifier le titre des PR »). Les images du commentaire viennent de `raw.githubusercontent.com` : le repo doit être public.
+Ensuite, **un agent vérifie les images puis pousse un commit** sur la branche (`git commit --allow-empty` s'il n'y a rien à corriger) : il lance la CI et débloque la PR. Sur le commit du robot, GitHub laisse les checks en attente d'approbation, et une relance par `workflow_dispatch` ne débloque pas la PR même si elle est verte. La fusion automatique ne peut donc pas partir avant la vérification des images.
+
+Les images du commentaire viennent de `raw.githubusercontent.com` : le repo doit être public.
 
 ## Hook de démarrage des sessions Claude Code
 

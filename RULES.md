@@ -23,6 +23,7 @@ Règles **en vigueur** pour tous les repos d'Apps-505 et tous les agents. Le pro
 - **Proposer** les bonnes pratiques utiles, sans les imposer.
 - Action manuelle demandée au propriétaire : pas-à-pas faisable sur navigateur mobile, avec lien direct.
 - Vérifier que l'étape précédente a réussi (CI, secrets, réglages) avant la suivante.
+- N'accepter que les licences expressément autorisées par le propriétaire.
 - Une session par sujet, avec un périmètre de fichiers annoncé au départ.
 - Travail terminé = CI verte et PR fusionnée.
 
@@ -48,8 +49,9 @@ Règles **en vigueur** pour tous les repos d'Apps-505 et tous les agents. Le pro
 ## 6. Tests
 
 - Tests unitaires pour toute règle nouvelle ou modifiée.
-- Captures **Roborazzi** pour tout écran nouveau ou modifié ; références mises à jour volontairement par le workflow « Captures de référence », lancé sur la branche de la PR ; chaque image vérifiée.
+- Captures **Roborazzi** pour tout écran nouveau ou modifié ; références mises à jour volontairement par le workflow « Captures de référence », lancé sur la branche de la PR ; chaque image vérifiée, puis un commit d'agent (vide au besoin) lance la CI et débloque la PR.
 - Tests instrumentés (émulateur au `minSdk`) pour la base. Couverture : Kover.
+- Compiler et tester avant d'envoyer le code ; ce qui ne peut pas tourner localement (émulateur) reste à la CI.
 
 ## 7. Données
 
@@ -62,6 +64,7 @@ Règles **en vigueur** pour tous les repos d'Apps-505 et tous les agents. Le pro
 - PR obligatoire, checks exigés (jobs de la CI et « PR / Titre de la PR »), pas de force-push ni de suppression. Aucune approbation exigée (le propriétaire travaille seul). Un agent ne contourne jamais le ruleset.
 - Titre vérifié par le workflow réutilisable [`titre-pr.yml`](.github/workflows/titre-pr.yml), appelé sur `@main` (pas d'étiquette : les agents ne peuvent pas la déplacer) : toute modification doit rester compatible avec les appels existants.
 - Étapes de CI communes : actions composites de ce repo ([`.github/actions/`](.github/actions/)), appelées sur `@main`. Chaque repo garde ses jobs et leurs noms (ce sont les checks exigés). Une étape commune aux applis va dans une action, pas dans chaque workflow.
+- Machines GitHub Actions standard uniquement (`ubuntu-latest`) : les plus grosses sont payantes.
 - Jamais de secret dans le dépôt ni dans les échanges.
 
 ### Fusion
@@ -83,7 +86,7 @@ Règles **en vigueur** pour tous les repos d'Apps-505 et tous les agents. Le pro
 
 - SemVer. `versionCode` = nombre de commits (CI) ; `versionName` = étiquette `vX.Y.Z` à la release, sinon `gradle.properties`.
 - Publier : un agent prépare la version (PR : « Non publié » renommé en `## [X.Y.Z]` dans le CHANGELOG, `versionName` de `gradle.properties` à X.Y.Z), puis le propriétaire publie une Release GitHub `vX.Y.Z`. Le workflow réutilisable [`release-android.yml`](.github/workflows/release-android.yml) vérifie et joint les APK (`<appli>-X.Y.Z.apk`, plus `-release` si la clé existe). Procédure : README.
-- Clé de test : secrets de l'organisation, jamais dans le dépôt (repos publics). Clé de release (`RELEASE_KEYSTORE_*`) à créer et sauvegarder avant Google Play.
+- Clé de test : secrets de l'organisation, jamais dans le dépôt (repos publics). Clé de release (`RELEASE_KEYSTORE_*`) à créer avant la première version publiée et à sauvegarder à deux endroits sûrs : en changer ensuite oblige à désinstaller l'appli.
 
 ## 11. Documentation (même commit que le code)
 
@@ -92,7 +95,7 @@ Règles **en vigueur** pour tous les repos d'Apps-505 et tous les agents. Le pro
 ## 12. Pièges connus
 
 - Les agents ne peuvent modifier ni réglages, ni rulesets, ni étiquettes, ni secrets : pas-à-pas pour le propriétaire.
-- Un commit ou une fusion par `GITHUB_TOKEN` ne déclenche aucun workflow, sauf `workflow_dispatch` : relancer les checks ainsi.
+- Une fusion par `GITHUB_TOKEN` ne déclenche aucun workflow sur `main` : relancer par `workflow_dispatch`. Un commit par `GITHUB_TOKEN` sur une PR la bloque (checks en attente d'approbation), même après une relance verte : pousser un commit d'agent.
 - Fusion automatique sans checks exigés : GitHub fusionne tout de suite. Ne pas l'activer dans un tel repo.
 - Un job déplacé dans un workflow réutilisable change de nom de check (`appelant / appelé`) : rulesets à modifier. Préférer les actions composites.
 - Un check jamais lancé n'est pas proposé dans le ruleset : le faire tourner une fois avant de l'exiger.
