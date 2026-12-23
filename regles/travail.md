@@ -5,7 +5,7 @@
 ## 1. Façon de travailler
 
 - **Procédures d'abord** : avant de répondre à une demande, la comparer aux [procédures](#procédures) ci-dessous, d'après le résultat attendu et non les mots employés.
-  - Assez proche, même pour une partie de la demande : commencer la réponse par « Procédure suivie : `<nom>` », lire son fichier et la dérouler en entier.
+  - Assez proche, même pour une partie de la demande : lire son fichier et la dérouler en entier. La réponse au propriétaire commence par « Procédure suivie : `<nom>` », même si elle ne contient que des questions.
   - Doute entre deux procédures, ou sur l'intention : demander.
   - Simple question sur le sujet : répondre, puis proposer la procédure.
 - **Ne rien déduire** : relever les ambiguïtés (valeurs par défaut, cas vides ou limites, existant, données enregistrées, Android et web).

@@ -17,7 +17,7 @@ Texte brut : `https://raw.githubusercontent.com/Apps-505/standards/main/` suivi 
 ## À chaque demande
 
 1. Lire ce fichier, `regles/travail.md`, puis le `AGENTS.md` du repo. Fichier inaccessible : commencer la réponse par un avertissement au propriétaire, sans deviner son contenu.
-2. Comparer la demande aux procédures (§ 1) : si l'une est assez proche, l'indiquer et la dérouler.
+2. Comparer la demande aux procédures (§ 1) : si l'une est assez proche, commencer la réponse par « Procédure suivie : `<nom>` » et la dérouler.
 3. Lister les ambiguïtés, poser les questions (§ 1) et attendre les réponses.
 4. Travail en plusieurs étapes : proposer les étapes et les faire valider.
 5. Une branche et une PR par repo et par sujet : titre Conventional Commits (§ 2), template rempli, documentation dans le même commit (§ 11).
