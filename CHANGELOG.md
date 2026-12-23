@@ -17,13 +17,15 @@
 - Règles issues d'une session papayo-reloaded, décisions du propriétaire du 2026-12-23 : compiler et tester avant d'envoyer le code ; n'accepter que les licences expressément autorisées ; machines GitHub Actions standard uniquement.
 - Proposition : test de fumée web aussi dans WebKit.
 - Règles déjà suivies par les deux applis, rendues communes : identifiants en anglais, textes en français et en anglais, avertissements du lint Android bloquants, câblage Koin testé, données lues par les ViewModels à travers des interfaces de dépôts. Nouvelle règle : dispatchers de coroutines injectés. Décisions du propriétaire du 2026-12-23.
-- Question ouverte : avertissements du compilateur Kotlin bloquants.
+- Règle : tout avertissement du compilateur Kotlin bloque la CI, pas la compilation locale. Décision du propriétaire du 2026-12-23.
 - Types de commit `style` et `perf` dans les titres de PR (`titre-pr.yml`).
 - Version du moteur ktlint figée dans le catalogue de versions ; piège « moteur ktlint non figé ».
 - Hook de démarrage des sessions Claude Code dans les repos d'applis : charge `RULES.md`, avertit s'il est inaccessible.
 
 ### Modifié
 
+- Règles relues : quand lire chaque fichier précisé dans `RULES.md` ; répétitions supprimées (PR dépendantes, Dependabot, captures) ; « jamais de secret » et règle des ADR déplacés dans `regles/travail.md`, lu à chaque demande ; compte rendu qui cite les règles lues.
+- ViewModels : interfaces aussi pour l'audio et les services Android, pas seulement pour les données. Décision du propriétaire du 2026-12-23.
 - `RULES.md` réduit à un sommaire (8 800 → 2 000 octets environ) ; règles réparties par sujet dans `regles/`, lues selon le travail. Numéros de sections inchangés, « Pièges connus » (§ 12) répartis dans les fichiers concernés, aucune règle retirée. Décision du propriétaire du 2026-12-23.
 - ktlint 2.0.0 au lieu de 1.8.0 dans les applis. Décision du propriétaire du 2026-12-23.
 - Clé de publication à créer avant la première version publiée, et non plus avant Google Play ; sauvegarde à deux endroits sûrs. Décision du propriétaire du 2026-12-23.

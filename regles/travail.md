@@ -17,6 +17,7 @@
 - Vérifier que l'étape précédente a réussi (CI, secrets, réglages) avant la suivante.
 - N'accepter que les licences expressément autorisées par le propriétaire.
 - Une session par sujet, avec un périmètre de fichiers annoncé au départ.
+- Jamais de secret dans le dépôt ni dans les échanges.
 - Travail terminé = CI verte et PR fusionnée.
 
 ### Procédures
@@ -39,6 +40,7 @@ Fichiers `.claude/skills/<nom>/SKILL.md` de chaque appli (référence : [`copies
 
 ## 11. Documentation (même commit que le code)
 
-- Documentation technique maintenue à jour en même temps que les évolutions : chercher dans toute la documentation les passages concernés, les corriger, retirer ce qui est devenu faux. Un ADR ne se réécrit pas (§ 4).
+- Documentation technique maintenue à jour en même temps que les évolutions : chercher dans toute la documentation les passages concernés, les corriger, retirer ce qui est devenu faux.
+- Décision structurante : un **ADR** dans `docs/adr/`. Modèle : `docs/adr/template.md`. Jamais réécrit : un nouvel ADR le remplace ou le complète.
 - Chaque repo a un `AGENTS.md` (renvoi aux règles communes et règles propres au projet) et un `CLAUDE.md` qui l'importe.
 - `README.md`, `CHANGELOG.md` (Keep a Changelog, section « Non publié »), `docs/ARCHITECTURE.md`, `docs/GUIDE.md`, `docs/adr/`.

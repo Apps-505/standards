@@ -12,7 +12,7 @@
 ## 9. Dépendances
 
 - Dependabot chaque semaine : une PR pour tout Gradle (les mises à jour dépendent les unes des autres), une pour les actions, une par dossier npm ; titres `build(deps):` / `ci(deps):`.
-- Fusion automatique sans version majeure ; en `0.x`, 0.5 → 0.6 compte comme majeure.
+- Fusion automatique sans version majeure ; avec une majeure, la PR reste au propriétaire. En `0.x`, 0.5 → 0.6 compte comme majeure.
 
 ## Pièges
 
