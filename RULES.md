@@ -94,6 +94,7 @@ Règles **en vigueur** pour tous les repos d'Apps-505 et tous les agents. Le pro
 
 ## 11. Documentation (même commit que le code)
 
+- Documentation technique maintenue à jour en même temps que les évolutions : chercher dans toute la documentation les passages concernés, les corriger, retirer ce qui est devenu faux. Un ADR ne se réécrit pas (§ 4).
 - `README.md`, `CHANGELOG.md` (Keep a Changelog, section « Non publié »), `docs/ARCHITECTURE.md`, `docs/GUIDE.md`, `docs/adr/`.
 
 ## 12. Pièges connus
