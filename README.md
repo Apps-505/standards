@@ -13,7 +13,7 @@ Règles et outils partagés par les projets de l'organisation Apps-505 (`click2p
 | [Actions de CI partagées](#actions-de-ci-partagées) | Étapes communes des CI des applis : préparation, version, clé de test, émulateur, Dependabot | Prêt |
 | [`release-android.yml`](#release-commune) | Workflow réutilisable : compile les APK et les joint à la Release GitHub | Prêt |
 | [`captures-reference.yml`](#captures-de-référence) | Workflow réutilisable : enregistre et committe les captures des tests d'écran et les schémas Room | Prêt |
-| Configs partagées | `.editorconfig`, detekt, ktlint | À venir |
+| [`configs/`](#configurations-communes) | `.editorconfig` (ktlint) et `detekt.yml` communs aux applis | Prêt |
 | [`generer-cle-debug.yml`](.github/workflows/generer-cle-debug.yml) | Génère la clé de signature de test Android et l'enregistre dans les secrets de l'organisation (à lancer une fois) | Prêt |
 | Hook de démarrage | Charge `RULES.md` dans chaque session Claude Code des repos, avertit s'il est inaccessible | Prêt |
 | Plugin Claude Code | Règles et procédures pour les agents | À venir |
@@ -62,6 +62,7 @@ Hors d'un événement `pull_request` (relance par `workflow_dispatch`, par exemp
 | [`cle-signature-test`](.github/actions/cle-signature-test/action.yml) | Décode la clé de test et exporte `DEBUG_KEYSTORE_PATH` et `DEBUG_KEYSTORE_PASSWORD` | secrets `DEBUG_KEYSTORE_*` en entrée |
 | [`tests-emulateur`](.github/actions/tests-emulateur/action.yml) | Tests instrumentés sur émulateur API 31, avec cache de l'émulateur | après `preparer-gradle` |
 | [`verifier-schema-room`](.github/actions/verifier-schema-room/action.yml) | Échoue si le schéma Room n'est pas enregistré, ou si un schéma déjà sur `main` est modifié | après une compilation ; `fetch-depth: 0` |
+| [`verifier-configs`](.github/actions/verifier-configs/action.yml) | Échoue si `.editorconfig` ou `detekt.yml` diffère de la référence ([`configs/`](configs/)) | après `actions/checkout` |
 | [`dependabot-fusion-auto`](.github/actions/dependabot-fusion-auto/action.yml) | Fusion automatique des PR de Dependabot sans version majeure | job limité à `dependabot[bot]` ; `contents: write`, `pull-requests: write` |
 | [`dependabot-relancer-ci`](.github/actions/dependabot-relancer-ci/action.yml) | Relance la CI sur `main` après une fusion automatique | workflow `workflow_run` ; `actions: write` |
 
@@ -138,6 +139,19 @@ Avant la première version d'une appli : créer la clé de publication et la sau
 4. **Generate release notes**, relire le titre et les notes.
 5. Pour une version d'essai, cocher **Set as a pre-release** (papayo-reloaded : pas de mise en production web).
 6. **Publish release**. Les APK apparaissent dans la Release quelques minutes plus tard ; en cas d'échec, la description commence par « ⚠️ APK non joints ».
+
+## Configurations communes
+
+Les fichiers de [`configs/`](configs/) font référence ; chaque appli en garde une copie exacte, que l'éditeur et Gradle lisent directement :
+
+| Référence | Copie dans l'appli |
+|---|---|
+| [`configs/.editorconfig`](configs/.editorconfig) | `.editorconfig` |
+| [`configs/detekt.yml`](configs/detekt.yml) | `config/detekt/detekt.yml` |
+
+La CI des applis appelle l'action [`verifier-configs`](.github/actions/verifier-configs/action.yml), qui échoue si une copie diffère.
+
+Changer un réglage : mesurer d'abord son effet sur chaque appli et corriger le code concerné, fusionner la PR de ce repo, puis aussitôt une PR par appli avec la copie à jour. Entre les deux, les PR des applis sont rouges.
 
 ## Captures de référence
 

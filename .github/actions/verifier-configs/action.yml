@@ -1,0 +1,22 @@
+name: Vérifier les configurations communes
+description: >
+  Échoue si .editorconfig ou config/detekt/detekt.yml de l'appli diffère de la référence du repo
+  standards (dossier configs/). À appeler après actions/checkout.
+
+runs:
+  using: composite
+  steps:
+    - name: Configurations communes
+      shell: bash
+      run: |
+        REFERENCE="$GITHUB_ACTION_PATH/../../../configs"
+        ECART=0
+        comparer() {
+          if ! diff -u "$2" "$REFERENCE/$1"; then
+            echo "::error file=$2::$2 diffère de la référence : le remplacer par https://github.com/Apps-505/standards/blob/main/configs/$1"
+            ECART=1
+          fi
+        }
+        comparer .editorconfig .editorconfig
+        comparer detekt.yml config/detekt/detekt.yml
+        exit "$ECART"
