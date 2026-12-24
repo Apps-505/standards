@@ -21,3 +21,4 @@
 - Un job déplacé dans un workflow réutilisable change de nom de check (`appelant / appelé`) : rulesets à modifier. Préférer les actions composites.
 - Un check jamais lancé n'est pas proposé dans le ruleset : le faire tourner une fois avant de l'exiger.
 - Hook `.claude/hooks/regles-communes.sh` : il injecte `RULES.md` et `regles/travail.md` (9 000 octets au plus à eux deux) et copie en local les autres fichiers cités dans `RULES.md`. `rappel-regles.sh` les donne au moment utile : fichier de règles ajouté ou « Quoi lire » modifié, revoir ses cas.
+- Compilation dans une session cloud : Maven Central y répond par moments 404 ou 429 (« Could not find… », jamais sur le même module). Ne pas toucher au projet : remplacer l'adresse par le miroir de Google, `https://maven-central.storage-download.googleapis.com/maven2/`, dans un script d'initialisation Gradle local (`-I`), et par la propriété `robolectric.dependency.repo.url` pour les tests.
