@@ -18,6 +18,7 @@ Règles et outils partagés par les projets de l'organisation Apps-505 (`click2p
 | [`generer-cle-debug.yml`](.github/workflows/generer-cle-debug.yml) | Génère la clé de signature de test Android et l'enregistre dans les secrets de l'organisation (à lancer une fois) | Prêt |
 | [Hook de démarrage](#hook-de-démarrage-des-sessions-claude-code) | Charge `RULES.md` et `regles/travail.md` dans chaque session Claude Code des repos, avertit s'il est inaccessible | Prêt |
 | [Hook de rappel](#hook-de-rappel-des-règles) | Donne à l'agent le fichier de règles qui concerne son action, au moment où il s'y met | Prêt |
+| [Hook Maven Central](#hook-de-téléchargement-maven-central) | Évite les refus de Maven Central dans les sessions cloud | Prêt |
 | [`copies/`](#fichiers-communs) | Fichiers identiques dans toutes les applis : hook de démarrage, procédures pour les agents, modèles de PR, d'évolution et d'ADR | Prêt |
 
 ## Modifier une règle
@@ -190,7 +191,7 @@ Chaque appli garde une copie exacte des fichiers de référence, là où l'édit
 | [`configs/detekt.yml`](configs/detekt.yml) | `config/detekt/detekt.yml` |
 | Tout fichier de [`copies/`](copies/) | Même chemin, sans `copies/` |
 
-`copies/` contient les hooks (démarrage et rappel) et les réglages Claude Code, les [procédures](#procédures-pour-les-agents), le modèle de PR, le formulaire d'évolution et le modèle d'ADR. Le formulaire de bug reste propre à chaque appli, avec les mêmes premières questions : ce qui se passe, étapes, comportement attendu, version, appareil.
+`copies/` contient les hooks (démarrage, rappel, Maven Central) et les réglages Claude Code, les [procédures](#procédures-pour-les-agents), le modèle de PR, le formulaire d'évolution et le modèle d'ADR. Le formulaire de bug reste propre à chaque appli, avec les mêmes premières questions : ce qui se passe, étapes, comportement attendu, version, appareil.
 
 La CI des applis appelle l'action [`verifier-copies`](.github/actions/verifier-copies/action.yml), qui échoue si une copie manque, diffère, ou a perdu son droit d'exécution. Son script sert aussi à mettre les copies à jour, depuis la racine de l'appli :
 
@@ -268,6 +269,14 @@ Le script de référence est dans [`copies/`](copies/.claude/hooks/regles-commun
 - Il n'agit que dans Claude Code, pour une session ouverte dans un repo d'Apps-505.
 
 Dans ce repo, `.claude/settings.json`, `.claude/hooks` et la procédure `synchroniser-standards` sont des liens vers [`copies/.claude/`](copies/.claude/) : une seule version à tenir à jour. Les règles fournies sont celles de `main`, pas celles de la branche en cours.
+
+## Hook de téléchargement Maven Central
+
+Dans les sessions cloud, Maven Central limite les requêtes et répond parfois 404 à tort : Gradle conclut que le module n'existe pas et la compilation échoue. `.claude/hooks/maven-central.sh` (événement `SessionStart`) copie [`maven-central.gradle`](copies/.claude/gradle/maven-central.gradle) dans le dossier `init.d` de Gradle :
+
+- le [miroir hébergé sur Google Cloud](https://storage-download.googleapis.com/maven-central/index.html) remplace Maven Central, interrogé ensuite pour les modules que le miroir n'a pas ;
+- Robolectric, qui télécharge lui-même les images d'Android, passe aussi par le miroir ;
+- sans effet hors d'une session cloud, ni en CI : ce miroir n'est pas un produit pris en charge par Google, il ne doit pas entrer dans les APK publiés.
 
 ## Détails techniques
 
