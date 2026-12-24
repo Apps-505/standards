@@ -37,6 +37,10 @@
 - Modèle ou DAO modifié : les tests d'émulateur (`androidTest`) ne sont compilés ni par les tests locaux ni par lint. Lancer aussi `compileDebugAndroidTestKotlin`, sinon l'erreur n'apparaît que dans la CI.
 - Choix clair ou sombre propre à l'appli : `enableEdgeToEdge()` suit le téléphone, et les icônes des barres du système deviennent illisibles si le choix diffère. Lui passer un `SystemBarStyle.auto` qui renvoie le choix de l'appli.
 - Icône adaptative rendue par Robolectric : contour carré arrondi, alors que le lanceur choisit le sien. La découper en rond avant de montrer l'image au propriétaire.
+- Version release : R8 peut retirer un constructeur appelé par réflexion, même si la classe est gardée (`-keep class X` ne garde pas `<init>`). Les tests sur l'APK debug n'en voient rien. Tester l'APK release sur l'émulateur : module `releasetest` de click2play.
+- Widgets Glance avec WorkManager 2.7 (click2play) : bloqués sur l'image de chargement en release, faute du constructeur d'`InputMerger`. Garder la règle de `proguard-rules.pro` tant que WorkManager n'est pas plus récent et vérifié.
+- `Long.MAX_VALUE` comme « pas de limite » : l'ajouter ou le multiplier déborde sans erreur. Calculer en `Double`, ou soustraire de l'autre côté.
+- Bouton vérifié seulement en anglais : le texte français, plus long, peut être coupé. Ajouter une capture en français des écrans à boutons côte à côte.
 - Scripts `.kts` : `java.` s'y résout en extension Gradle. Importer la classe (`import java.security.MessageDigest`).
 - kotlinx-datetime : `TimeZone.currentSystemDefault()` est obsolète. Utiliser `TimeZoneContext.System.currentTimeZone()`.
 - Focus audio gardé pendant une pause (click2play) : une interruption passagère, comme un appel, n'est pas signalée comme une perte. La retenir et redemander le focus avant de relancer, sinon le son repart par-dessus l'appel.
