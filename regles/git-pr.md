@@ -16,6 +16,7 @@
   - CI rouge : corriger ;
   - PR dépendantes : n'activer la fusion qu'une fois les précédentes fusionnées, puis mettre la suivante à jour avec `main` en gardant les deux entrées (CHANGELOG, sommaire des ADR) ;
   - le propriétaire peut la désactiver pour relire.
+- Branche d'essai ou PR fermée sans fusion : GitHub ne supprime la branche qu'après une fusion. L'agent supprime celle qu'il a créée, une fois l'essai terminé ; dans une session cloud de Claude Code, la suppression est refusée : il donne alors son nom et le lien `https://github.com/Apps-505/<repo>/branches/all` au propriétaire dans le compte rendu.
 - PR de Dependabot : § 9 ([`ci.md`](ci.md)).
 
 ## Pièges

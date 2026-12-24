@@ -6,6 +6,7 @@
 
 ### Ajouté
 
+- Règle : une branche d'essai ou d'une PR fermée sans fusion est supprimée par l'agent qui l'a créée, ou signalée au propriétaire (§ 8). Décision du propriétaire du 2026-12-24.
 - Règle : licence du SDK Android autorisée pour toutes les applis, afin que les agents compilent et testent avant d'envoyer (§ 1). Décision du propriétaire du 2026-12-24.
 - Pièges : Maven Central irrégulier dans les sessions cloud ; focus audio et service d'arrière-plan de click2play.
 - Règle : documentation fonctionnelle (`docs/REGLES.md`, `docs/GUIDE.md`) mise à jour avec chaque modification, comme la documentation technique (§ 11) ; cases du modèle de PR adaptées. Décision du propriétaire du 2026-12-24.
