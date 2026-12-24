@@ -9,6 +9,7 @@
 
 ## 4. Architecture
 
+- **Nouvelle appli** : s'appuyer sur l'architecture des applis existantes (couches, modules, Koin, Room, tests, CI, documentation), décrite dans le `docs/ARCHITECTURE.md` et les ADR de [click2play](https://github.com/Apps-505/click2play/blob/main/docs/ARCHITECTURE.md) (Android) et de [papayo-reloaded](https://github.com/Apps-505/papayo-reloaded/blob/main/docs/ARCHITECTURE.md) (Android et web). Là où elles diffèrent, ou pour s'en écarter : demander au propriétaire, puis noter le choix dans un ADR.
 - Architecture en couches ; logique métier hors des écrans. Un ViewModel ne dépend que d'interfaces pour les données, l'audio et les services Android : il se teste avec des doublures.
 - Dispatchers de coroutines injectés par Koin ; `Dispatchers.*` seulement dans les modules Koin et les tests.
 
