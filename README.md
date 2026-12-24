@@ -243,7 +243,7 @@ Les images du commentaire viennent de `raw.githubusercontent.com` : le repo doit
 
 ## Hook de démarrage des sessions Claude Code
 
-Chaque repo d'appli contient `.claude/hooks/regles-communes.sh`, déclaré dans `.claude/settings.json` (événement `SessionStart`, synchrone). À chaque session, il télécharge les règles depuis la branche `main` de ce repo :
+Chaque repo contient `.claude/hooks/regles-communes.sh`, déclaré dans `.claude/settings.json` (événement `SessionStart`, synchrone). À chaque session, il télécharge les règles depuis la branche `main` de ce repo :
 
 - `RULES.md` et `regles/travail.md` sont ajoutés au contexte de l'agent. Au-delà de 9 000 octets à eux deux (Claude Code tronque les sorties de hook vers 10 000 caractères), seul `RULES.md` est ajouté ;
 - tous les fichiers `regles/*.md` cités dans `RULES.md` sont copiés dans un dossier local, indiqué à l'agent, qui lit ceux dont il a besoin ;
@@ -265,7 +265,9 @@ Le script de référence est dans [`copies/`](copies/.claude/hooks/regles-commun
 - Le rappel est refait dans une nouvelle session, après un résumé du contexte, et une fois pour chaque sous-agent.
 - Il lit les copies téléchargées au démarrage. Règles indisponibles, `jq` absent ou cas non reconnu : l'action passe.
 - Les écritures faites depuis le terminal (`sed`, redirection, script) sont repérées d'après le texte de la commande, donc sans garantie complète. Un script qui ne cite pas le fichier modifié échappe au rappel.
-- Il n'agit que dans Claude Code, pour une session ouverte dans le repo d'une appli.
+- Il n'agit que dans Claude Code, pour une session ouverte dans un repo d'Apps-505.
+
+Dans ce repo, `.claude/settings.json` et `.claude/hooks` sont des liens vers [`copies/.claude/`](copies/.claude/) : une seule version à tenir à jour. Les règles fournies sont celles de `main`, pas celles de la branche en cours.
 
 ## Détails techniques
 
