@@ -16,14 +16,15 @@ Règles et outils partagés par les projets de l'organisation Apps-505 (`click2p
 | [`captures-reference.yml`](#captures-de-référence) | Workflow réutilisable : enregistre et committe les captures des tests d'écran et les schémas Room | Prêt |
 | [`configs/`](#fichiers-communs) | `.editorconfig` (ktlint) et `detekt.yml` communs aux applis | Prêt |
 | [`generer-cle-debug.yml`](.github/workflows/generer-cle-debug.yml) | Génère la clé de signature de test Android et l'enregistre dans les secrets de l'organisation (à lancer une fois) | Prêt |
-| Hook de démarrage | Charge `RULES.md` et `regles/travail.md` dans chaque session Claude Code des repos, avertit s'il est inaccessible | Prêt |
+| [Hook de démarrage](#hook-de-démarrage-des-sessions-claude-code) | Charge `RULES.md` et `regles/travail.md` dans chaque session Claude Code des repos, avertit s'il est inaccessible | Prêt |
+| [Hook de rappel](#hook-de-rappel-des-règles) | Donne à l'agent le fichier de règles qui concerne son action, au moment où il s'y met | Prêt |
 | [`copies/`](#fichiers-communs) | Fichiers identiques dans toutes les applis : hook de démarrage, procédures pour les agents, modèles de PR, d'évolution et d'ADR | Prêt |
 
 ## Modifier une règle
 
 Toute modification passe par une pull request dans ce repo. Une règle propre à un seul projet reste dans le repo de ce projet.
 
-`RULES.md` reste un sommaire court : une règle va dans le fichier de `regles/` qui traite son sujet. Nouveau sujet : créer le fichier et l'ajouter au tableau de `RULES.md` ; le hook le trouve là, sans modification. Les numéros de sections (§) ne changent pas : des workflows, des configurations et des ADR les citent.
+`RULES.md` reste un sommaire court : une règle va dans le fichier de `regles/` qui traite son sujet. Nouveau sujet : créer le fichier et l'ajouter au tableau de `RULES.md` ; le hook de démarrage le trouve là, sans modification ; pour qu'il soit aussi rappelé au bon moment, ajouter ses cas dans [`rappel-regles.sh`](copies/.claude/hooks/rappel-regles.sh). Les numéros de sections (§) ne changent pas : des workflows, des configurations et des ADR les citent.
 
 ## Vérifier le titre des PR
 
@@ -189,7 +190,7 @@ Chaque appli garde une copie exacte des fichiers de référence, là où l'édit
 | [`configs/detekt.yml`](configs/detekt.yml) | `config/detekt/detekt.yml` |
 | Tout fichier de [`copies/`](copies/) | Même chemin, sans `copies/` |
 
-`copies/` contient le hook de démarrage et les réglages Claude Code, les [procédures](#procédures-pour-les-agents), le modèle de PR, le formulaire d'évolution et le modèle d'ADR. Le formulaire de bug reste propre à chaque appli, avec les mêmes premières questions : ce qui se passe, étapes, comportement attendu, version, appareil.
+`copies/` contient les hooks (démarrage et rappel) et les réglages Claude Code, les [procédures](#procédures-pour-les-agents), le modèle de PR, le formulaire d'évolution et le modèle d'ADR. Le formulaire de bug reste propre à chaque appli, avec les mêmes premières questions : ce qui se passe, étapes, comportement attendu, version, appareil.
 
 La CI des applis appelle l'action [`verifier-copies`](.github/actions/verifier-copies/action.yml), qui échoue si une copie manque, diffère, ou a perdu son droit d'exécution. Son script sert aussi à mettre les copies à jour, depuis la racine de l'appli :
 
@@ -249,6 +250,22 @@ Chaque repo d'appli contient `.claude/hooks/regles-communes.sh`, déclaré dans 
 - `RULES.md` ou `regles/travail.md` inaccessible (délai de 8 secondes par téléchargement) : un message « ⚠️ Règles communes inaccessibles » s'affiche dans la session, et l'agent doit commencer sa réponse par cet avertissement. Un autre fichier manquant est signalé à l'agent.
 
 Le script de référence est dans [`copies/`](copies/.claude/hooks/regles-communes.sh) (voir [Fichiers communs](#fichiers-communs)). Les autres assistants de code ne lisent pas ce hook : ils suivent la consigne du `AGENTS.md`.
+
+## Hook de rappel des règles
+
+`.claude/hooks/rappel-regles.sh` (événement `PreToolUse`) évite qu'un agent oublie de lire un fichier de règles. La première fois qu'une action concerne un fichier, elle est suspendue, l'agent reçoit le texte des règles, puis relance son action ; les suivantes passent sans arrêt.
+
+| Action de l'agent | Règles fournies |
+|---|---|
+| Modifier du Kotlin, un script Gradle, une ressource ou un schéma Room | `code.md` |
+| Modifier `.github/`, `.claude/`, `libs.versions.toml`, `.editorconfig` ou `detekt.yml` | `ci.md` |
+| Créer une branche, pousser, ouvrir ou fusionner une PR | `git-pr.md` |
+| Modifier `gradle.properties` ou un workflow de release, créer une étiquette ou une Release, toucher à une clé de signature | `publication.md` |
+
+- Le rappel est refait dans une nouvelle session, après un résumé du contexte, et une fois pour chaque sous-agent.
+- Il lit les copies téléchargées au démarrage. Règles indisponibles, `jq` absent ou cas non reconnu : l'action passe.
+- Les écritures faites depuis le terminal (`sed`, redirection, script) sont repérées d'après le texte de la commande, donc sans garantie complète. Un script qui ne cite pas le fichier modifié échappe au rappel.
+- Il n'agit que dans Claude Code, pour une session ouverte dans le repo d'une appli.
 
 ## Détails techniques
 

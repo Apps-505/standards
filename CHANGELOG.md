@@ -6,6 +6,7 @@
 
 ### Ajouté
 
+- Hook de rappel `rappel-regles.sh`, commun aux applis : la première fois qu'une action concerne un fichier de règles, l'agent le reçoit avant de la relancer. Décision du propriétaire du 2026-12-24.
 - Règle : une nouvelle appli s'appuie sur l'architecture des applis existantes (§ 4). Décision du propriétaire du 2026-12-24.
 - Action partagée `portee-ci` : sur une PR, rien à compiler pour de la documentation seule, pas d'émulateur si rien ne touche la base. Reprise de papayo-reloaded, étendue à click2play. Décision du propriétaire du 2026-12-24.
 - Fichiers communs aux applis dans `copies/` (hook de démarrage, réglages et procédures Claude Code, modèle de PR, formulaire d'évolution, modèle d'ADR), comparés par la CI (action `verifier-copies`, qui remplace `verifier-configs` et dont le script met aussi les copies à jour). Décisions du propriétaire du 2026-12-23.
