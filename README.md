@@ -314,3 +314,7 @@ Les repos appellent la branche `main` de ce repo (`@main`), sans étiquette de v
 
 - Une modification fusionnée ici s'applique aussitôt à tous les repos : elle doit rester compatible avec les appels existants (entrée facultative plutôt qu'obligatoire, par exemple).
 - Un changement qui casse l'existant se fait en deux temps : d'abord rendre les repos compatibles, puis changer le workflow ici.
+
+## Licence
+
+Tous droits réservés : voir [`LICENSE`](LICENSE). Les éléments de tiers gardent leur licence.
