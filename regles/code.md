@@ -36,6 +36,8 @@
 - Schéma Room modifié : le test de migration échoue tant que le nouveau schéma n'est pas enregistré. Lancer d'abord le workflow « Captures de référence ».
 - Scripts `.kts` : `java.` s'y résout en extension Gradle. Importer la classe (`import java.security.MessageDigest`).
 - kotlinx-datetime : `TimeZone.currentSystemDefault()` est obsolète. Utiliser `TimeZoneContext.System.currentTimeZone()`.
+- Focus audio gardé pendant une pause (click2play) : une interruption passagère, comme un appel, n'est pas signalée comme une perte. La retenir et redemander le focus avant de relancer, sinon le son repart par-dessus l'appel.
+- Service arrêté pendant une pause (click2play) : Android interdit de le relancer en arrière-plan, par exemple quand un widget est retiré. Agir depuis un singleton, sans passer par le service.
 - Fin de partie (papayo-reloaded) : signalée pendant la transaction, la sauvegarde lirait des données périmées. Émettre `finishedGames` après la validation de la transaction.
 
 ### Version web (papayo-reloaded)

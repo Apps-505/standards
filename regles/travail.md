@@ -15,7 +15,7 @@
 - **Proposer** les bonnes pratiques utiles, sans les imposer.
 - Action manuelle demandée au propriétaire : pas-à-pas faisable sur navigateur mobile, avec lien direct.
 - Vérifier que l'étape précédente a réussi (CI, secrets, réglages) avant la suivante.
-- N'accepter que les licences expressément autorisées par le propriétaire.
+- N'accepter que les licences expressément autorisées par le propriétaire. Autorisée pour toutes les applis : celle du SDK Android (« Android Software Development Kit License Agreement »), pour les composants nécessaires à la compilation et aux tests.
 - Une session par sujet, avec un périmètre de fichiers annoncé au départ.
 - Jamais de secret dans le dépôt ni dans les échanges.
 - Travail terminé = CI verte et PR fusionnée.

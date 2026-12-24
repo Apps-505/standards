@@ -6,6 +6,8 @@
 
 ### Ajouté
 
+- Règle : licence du SDK Android autorisée pour toutes les applis, afin que les agents compilent et testent avant d'envoyer (§ 1). Décision du propriétaire du 2026-12-24.
+- Pièges : Maven Central irrégulier dans les sessions cloud ; focus audio et service d'arrière-plan de click2play.
 - Règle : documentation fonctionnelle (`docs/REGLES.md`, `docs/GUIDE.md`) mise à jour avec chaque modification, comme la documentation technique (§ 11) ; cases du modèle de PR adaptées. Décision du propriétaire du 2026-12-24.
 - Règle : `docs/REGLES.md` dans chaque appli, qui fait foi en cas d'écart avec le code (§ 11) ; proposition acceptée, reprise de papayo-reloaded. Décision du propriétaire du 2026-12-24.
 - Règle : pièges et astuces trouvés en travaillant ajoutés aux sections « Pièges » de `regles/`, même s'ils viennent d'une seule appli (§ 11) ; ceux de papayo-reloaded déplacés dans `regles/code.md`. Décision du propriétaire du 2026-12-24.
