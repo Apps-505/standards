@@ -29,3 +29,4 @@
 - Un check jamais lancé n'est pas proposé dans le ruleset : le faire tourner une fois avant de l'exiger.
 - Hook `.claude/hooks/regles-communes.sh` : il injecte `RULES.md` et `regles/travail.md` (9 000 octets au plus à eux deux) et copie en local les autres fichiers cités dans `RULES.md`. `rappel-regles.sh` les donne au moment utile : fichier de règles ajouté ou « Quoi lire » modifié, revoir ses cas.
 - Maven Central refuse par moments des requêtes dans une session cloud (« Could not find… », erreur 404 ou 429, sur un module différent à chaque essai) : voir § 9, ne pas toucher au projet.
+- Compilation locale figée sur `kspKotlinWasmJs` et `kspAndroidMain` (papayo-reloaded, un cas vu) : les deux générations de Room lancées en même temps se bloquent, sans erreur. Arrêter, puis relancer avec `--no-parallel --max-workers=2`.
