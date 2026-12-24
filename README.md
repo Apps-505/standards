@@ -267,7 +267,7 @@ Le script de référence est dans [`copies/`](copies/.claude/hooks/regles-commun
 - Les écritures faites depuis le terminal (`sed`, redirection, script) sont repérées d'après le texte de la commande, donc sans garantie complète. Un script qui ne cite pas le fichier modifié échappe au rappel.
 - Il n'agit que dans Claude Code, pour une session ouverte dans un repo d'Apps-505.
 
-Dans ce repo, `.claude/settings.json` et `.claude/hooks` sont des liens vers [`copies/.claude/`](copies/.claude/) : une seule version à tenir à jour. Les règles fournies sont celles de `main`, pas celles de la branche en cours.
+Dans ce repo, `.claude/settings.json`, `.claude/hooks` et la procédure `synchroniser-standards` sont des liens vers [`copies/.claude/`](copies/.claude/) : une seule version à tenir à jour. Les règles fournies sont celles de `main`, pas celles de la branche en cours.
 
 ## Détails techniques
 
