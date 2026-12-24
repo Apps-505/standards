@@ -34,6 +34,9 @@
 - Sans `version.set`, le plugin ktlint utilise son propre moteur : verdicts différents de la ligne de commande.
 - Captures (Robolectric) : qualificatifs refusés si la langue n'est pas en premier. Écrire `fr-w411dp-h891dp-xxhdpi`.
 - Schéma Room modifié : le test de migration échoue tant que le nouveau schéma n'est pas enregistré. Lancer d'abord le workflow « Captures de référence ».
+- Modèle ou DAO modifié : les tests d'émulateur (`androidTest`) ne sont compilés ni par les tests locaux ni par lint. Lancer aussi `compileDebugAndroidTestKotlin`, sinon l'erreur n'apparaît que dans la CI.
+- Choix clair ou sombre propre à l'appli : `enableEdgeToEdge()` suit le téléphone, et les icônes des barres du système deviennent illisibles si le choix diffère. Lui passer un `SystemBarStyle.auto` qui renvoie le choix de l'appli.
+- Icône adaptative rendue par Robolectric : contour carré arrondi, alors que le lanceur choisit le sien. La découper en rond avant de montrer l'image au propriétaire.
 - Scripts `.kts` : `java.` s'y résout en extension Gradle. Importer la classe (`import java.security.MessageDigest`).
 - kotlinx-datetime : `TimeZone.currentSystemDefault()` est obsolète. Utiliser `TimeZoneContext.System.currentTimeZone()`.
 - Focus audio gardé pendant une pause (click2play) : une interruption passagère, comme un appel, n'est pas signalée comme une perte. La retenir et redemander le focus avant de relancer, sinon le son repart par-dessus l'appel.
