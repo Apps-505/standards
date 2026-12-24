@@ -20,8 +20,9 @@ Texte brut : `https://raw.githubusercontent.com/Apps-505/standards/main/` suivi 
 2. Comparer la demande aux procédures (§ 1) : si l'une est assez proche, commencer la réponse par « Procédure suivie : `<nom>` » et la dérouler.
 3. Lister les ambiguïtés, poser les questions (§ 1) et attendre les réponses.
 4. Travail en plusieurs étapes : proposer les étapes et les faire valider.
-5. Une branche et une PR par repo et par sujet : titre Conventional Commits (§ 2), template rempli, documentation dans le même commit (§ 11).
+5. Une branche et une PR par repo et par sujet : titre Conventional Commits (§ 2), template rempli, documentation fonctionnelle et technique dans le même commit (§ 11).
 6. Activer la fusion automatique (§ 8), vérifier la CI, corriger si elle est rouge.
-7. Compte rendu : signaler les décisions techniques prises seul, citer les fichiers de règles lus, finir par les actions attendues du propriétaire, dans l'ordre.
+7. Piège ou astuce trouvé en travaillant : l'ajouter à la section « Pièges » du fichier de `regles/` concerné, dans le repo standards (§ 11).
+8. Compte rendu : signaler les décisions techniques prises seul, citer les fichiers de règles lus, finir par les actions attendues du propriétaire, dans l'ordre.
 
 Ce fichier reste un sommaire : une nouvelle règle va dans `regles/`, jamais ici. Propositions non tranchées, qui ne s'appliquent pas : [`PROPOSITIONS.md`](PROPOSITIONS.md). Historique : [`CHANGELOG.md`](CHANGELOG.md). Détails techniques : [`README.md`](README.md).

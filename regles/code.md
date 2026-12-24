@@ -32,3 +32,16 @@
 ## Pièges
 
 - Sans `version.set`, le plugin ktlint utilise son propre moteur : verdicts différents de la ligne de commande.
+- Captures (Robolectric) : qualificatifs refusés si la langue n'est pas en premier. Écrire `fr-w411dp-h891dp-xxhdpi`.
+- Schéma Room modifié : le test de migration échoue tant que le nouveau schéma n'est pas enregistré. Lancer d'abord le workflow « Captures de référence ».
+- Scripts `.kts` : `java.` s'y résout en extension Gradle. Importer la classe (`import java.security.MessageDigest`).
+- kotlinx-datetime : `TimeZone.currentSystemDefault()` est obsolète. Utiliser `TimeZoneContext.System.currentTimeZone()`.
+- Fin de partie (papayo-reloaded) : signalée pendant la transaction, la sauvegarde lirait des données périmées. Émettre `finishedGames` après la validation de la transaction.
+
+### Version web (papayo-reloaded)
+
+- Ressources du module `web` : classe `Res` non générée d'office (bibliothèque absente de `commonMain`). Les placer dans `web/src/commonMain/composeResources`, avec `generateResClass = always`.
+- Ressources chargées en différé : `stringResource` renvoie d'abord un texte vide, `stringArrayResource` une liste vide, et les captures (JVM) ne le montrent pas. Ne jamais indexer directement la liste : `getOrNull`.
+- SQLite : abandonne l'OPFS si son fichier auxiliaire n'a pas répondu en 4 s (`OpfsDb is not a constructor`, appli sans base). `worker.js` allonge le délai ; le test de fumée simule un réseau lent.
+- Service worker : les workers SQLite lisent `?vfs=opfs` dans leur adresse, que le cache ignore. Recopier la réponse du cache avec `new Response(...)`.
+- Test de fumée : un rechargement interrompt des requêtes (`net::ERR_ABORTED`). Ne pas les compter comme des erreurs.

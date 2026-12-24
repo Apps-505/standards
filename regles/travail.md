@@ -11,7 +11,7 @@
 - **Ne rien déduire** : relever les ambiguïtés (valeurs par défaut, cas vides ou limites, existant, données enregistrées, Android et web).
 - **Questions avant d'implémenter**, groupées et numérotées, avec options et une recommandée, pour que le propriétaire puisse répondre « j'accepte toutes les recommandations ». Ne jamais choisir une règle fonctionnelle à sa place.
 - Point apparu en cours de route : s'arrêter et demander.
-- Réponse du propriétaire qui précise une règle : la reporter aussitôt (doc fonctionnelle du projet, ou règles communes).
+- Réponse du propriétaire qui précise une règle : la reporter aussitôt (`docs/REGLES.md` du projet, ou règles communes).
 - **Proposer** les bonnes pratiques utiles, sans les imposer.
 - Action manuelle demandée au propriétaire : pas-à-pas faisable sur navigateur mobile, avec lien direct.
 - Vérifier que l'étape précédente a réussi (CI, secrets, réglages) avant la suivante.
@@ -40,7 +40,17 @@ Fichiers `.claude/skills/<nom>/SKILL.md` de chaque appli (référence : [`copies
 
 ## 11. Documentation (même commit que le code)
 
-- Documentation technique maintenue à jour en même temps que les évolutions : chercher dans toute la documentation les passages concernés, les corriger, retirer ce qui est devenu faux.
+- **Documentation fonctionnelle et technique mise à jour avec chaque modification**, jamais dans une PR suivante : chercher dans toute la documentation les passages concernés, les corriger, retirer ce qui est devenu faux.
+  - Fonctionnelle, si le comportement change : `docs/REGLES.md` (ce que l'appli doit faire : règles, calculs, cas limites) et `docs/GUIDE.md` (comment l'utilisateur s'en sert).
+  - Technique, si la structure, les outils ou les commandes changent : `README.md`, `docs/ARCHITECTURE.md`, `AGENTS.md`, ADR.
+- `docs/REGLES.md` fait foi : en cas d'écart, c'est le code qui est faux. Seul le propriétaire décide d'une règle.
 - Décision structurante : un **ADR** dans `docs/adr/`. Modèle : `docs/adr/template.md`. Jamais réécrit : un nouvel ADR le remplace ou le complète.
 - Chaque repo a un `AGENTS.md` (renvoi aux règles communes et règles propres au projet) et un `CLAUDE.md` qui l'importe.
-- `README.md`, `CHANGELOG.md` (Keep a Changelog, section « Non publié »), `docs/ARCHITECTURE.md`, `docs/GUIDE.md`, `docs/adr/`.
+- Présents dans chaque appli : `README.md`, `CHANGELOG.md` (Keep a Changelog, section « Non publié »), `docs/REGLES.md`, `docs/GUIDE.md`, `docs/ARCHITECTURE.md`, `docs/adr/`.
+
+### Pièges et astuces
+
+- **Quand** : un problème a demandé plusieurs essais, un outil se comporte autrement que prévu, ou une astuce évite une erreur. Noter ce qui a été vérifié et peut resservir, pas une simple faute de frappe ni une supposition.
+- **Où** : toujours dans le repo `Apps-505/standards`, même trouvé dans une appli (il peut servir à l'autre) : section « Pièges » du fichier de `regles/` qui traite le sujet, à créer en fin de fichier si elle manque. Un piège déjà noté est complété, pas répété.
+- **Comment** : une puce courte, « situation : conséquence, puis quoi faire ». Nom de l'appli s'il n'en concerne qu'une. Piège devenu faux : le retirer.
+- Travail en cours dans une appli : ouvrir une PR à part dans `standards` avant de terminer, et la citer dans le compte rendu. Accès impossible : donner le texte de la puce au propriétaire.
