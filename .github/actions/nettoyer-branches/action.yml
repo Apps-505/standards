@@ -17,8 +17,8 @@ runs:
         GH_TOKEN: ${{ github.token }}
         SUPPRIMER: ${{ inputs.supprimer }}
         # Interrupteur commun à tous les repos : « false » impose le passage à blanc.
-        # À mettre à « true » quand le propriétaire a validé la liste du premier passage.
-        ACTIF: "false"
+        # Activé après validation de la première liste par le propriétaire (2026-12-24).
+        ACTIF: "true"
       # Les règles sont testées avant chaque passage : ce repo n'a pas d'autre CI pour ce script.
       run: |
         cd "$GITHUB_ACTION_PATH"

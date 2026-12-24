@@ -7,7 +7,7 @@
 ### Ajouté
 
 - `LICENSE` : tous droits réservés, le repo restant public pour être consulté. Décision du propriétaire du 2026-12-24.
-- Nettoyage hebdomadaire des branches terminées, commun à tous les repos (action `nettoyer-branches`), à blanc jusqu'à la validation de la première liste. Règle : les branches d'essai s'appellent `essai/<sujet>` (§ 8). Décisions du propriétaire du 2026-12-24.
+- Nettoyage hebdomadaire des branches terminées, commun à tous les repos (action `nettoyer-branches`), activé après validation de la première liste. Règle : les branches d'essai s'appellent `essai/<sujet>` (§ 8). Décisions du propriétaire du 2026-12-24.
 - Règle : licence du SDK Android autorisée pour toutes les applis, afin que les agents compilent et testent avant d'envoyer (§ 1). Décision du propriétaire du 2026-12-24.
 - Hook `maven-central.sh` et script Gradle `maven-central.gradle`, communs aux applis : dans une session cloud, les bibliothèques viennent d'un miroir de Maven Central, qui reste en secours. Règle ajoutée au § 9. Demande du propriétaire du 2026-12-24.
 - Pièges : Maven Central irrégulier dans les sessions cloud ; focus audio et service d'arrière-plan de click2play.
