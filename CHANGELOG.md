@@ -7,6 +7,7 @@
 ### Ajouté
 
 - Hook de rappel `rappel-regles.sh`, commun aux applis : la première fois qu'une action concerne un fichier de règles, l'agent le reçoit avant de la relancer. Décision du propriétaire du 2026-12-24.
+- Hooks de démarrage et de rappel actifs aussi dans ce repo, par des liens vers `copies/`. Décision du propriétaire du 2026-12-24.
 - Règle : macOS autorisé, en machine standard, pour les essais sur simulateur d'iPhone (§ 8). Décision du propriétaire du 2026-12-24.
 - Règle : une nouvelle appli s'appuie sur l'architecture des applis existantes (§ 4). Décision du propriétaire du 2026-12-24.
 - Action partagée `portee-ci` : sur une PR, rien à compiler pour de la documentation seule, pas d'émulateur si rien ne touche la base. Reprise de papayo-reloaded, étendue à click2play. Décision du propriétaire du 2026-12-24.
