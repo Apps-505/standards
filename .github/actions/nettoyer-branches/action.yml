@@ -1,0 +1,26 @@
+name: Nettoyer les branches
+description: >
+  Supprime les branches terminées du repo et signale les autres (règles dans nettoyer.py et le README).
+  Prérequis : permissions contents write et pull-requests read. Le résultat est dans le résumé de l'exécution.
+
+inputs:
+  supprimer:
+    description: "« true » pour supprimer ; sinon passage à blanc, qui affiche seulement la liste"
+    default: "false"
+
+runs:
+  using: composite
+  steps:
+    - name: Nettoyer les branches
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        SUPPRIMER: ${{ inputs.supprimer }}
+        # Interrupteur commun à tous les repos : « false » impose le passage à blanc.
+        # À mettre à « true » quand le propriétaire a validé la liste du premier passage.
+        ACTIF: "false"
+      # Les règles sont testées avant chaque passage : ce repo n'a pas d'autre CI pour ce script.
+      run: |
+        cd "$GITHUB_ACTION_PATH"
+        python3 -m unittest -q test_nettoyer
+        python3 nettoyer.py

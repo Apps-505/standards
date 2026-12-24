@@ -71,6 +71,7 @@ Hors d'un événement `pull_request` (relance par `workflow_dispatch`, par exemp
 | [`portee-ci`](#ci-allégée-sur-les-pr) | Dit ce qu'une PR oblige à vérifier : `code` (compilation et tests), `base` (émulateur) | `fetch-depth: 2` ; `.github/portee-ci.txt` dans l'appli |
 | [`dependabot-fusion-auto`](.github/actions/dependabot-fusion-auto/action.yml) | Fusion automatique des PR de Dependabot sans version majeure | job limité à `dependabot[bot]` ; `contents: write`, `pull-requests: write` |
 | [`dependabot-relancer-ci`](.github/actions/dependabot-relancer-ci/action.yml) | Relance la CI sur `main` après une fusion automatique | workflow `workflow_run` ; `actions: write` |
+| [`nettoyer-branches`](#nettoyage-des-branches) | Supprime les branches terminées et signale les autres | `contents: write`, `pull-requests: read` |
 
 Exemple de job de build :
 
@@ -191,7 +192,7 @@ Chaque appli garde une copie exacte des fichiers de référence, là où l'édit
 | [`configs/detekt.yml`](configs/detekt.yml) | `config/detekt/detekt.yml` |
 | Tout fichier de [`copies/`](copies/) | Même chemin, sans `copies/` |
 
-`copies/` contient les hooks (démarrage, rappel, Maven Central) et les réglages Claude Code, les [procédures](#procédures-pour-les-agents), le modèle de PR, le formulaire d'évolution et le modèle d'ADR. Le formulaire de bug reste propre à chaque appli, avec les mêmes premières questions : ce qui se passe, étapes, comportement attendu, version, appareil.
+`copies/` contient les hooks (démarrage, rappel, Maven Central) et les réglages Claude Code, les [procédures](#procédures-pour-les-agents), le modèle de PR, le formulaire d'évolution, le modèle d'ADR et le workflow de [nettoyage des branches](#nettoyage-des-branches) (ce repo en a la même copie dans `.github/workflows/`). Le formulaire de bug reste propre à chaque appli, avec les mêmes premières questions : ce qui se passe, étapes, comportement attendu, version, appareil.
 
 La CI des applis appelle l'action [`verifier-copies`](.github/actions/verifier-copies/action.yml), qui échoue si une copie manque, diffère, ou a perdu son droit d'exécution. Son script sert aussi à mettre les copies à jour, depuis la racine de l'appli :
 
@@ -206,6 +207,24 @@ Changer un fichier commun : procédure [`synchroniser-standards`](copies/.claude
 Fichiers [`copies/.claude/skills/<nom>/SKILL.md`](copies/.claude/skills/), au format des *skills* de Claude Code : préparer une version, mettre à jour les captures, migrer la base, synchroniser les fichiers communs. Claude Code les charge dans les repos d'applis ; l'agent compare chaque demande à ces procédures, annonce celle qu'il suit et la déroule ([`regles/travail.md`](regles/travail.md), § 1). Le propriétaire peut aussi taper leur nom, par exemple `/preparer-version`.
 
 Nouvelle procédure : créer son dossier dans `copies/.claude/skills/`, l'ajouter au tableau de `regles/travail.md`, puis synchroniser les applis. Ce sont des copies et non un plugin, car les sessions cloud de Claude Code n'ajoutent pas les catalogues de plugins déclarés par un repo.
+
+## Nettoyage des branches
+
+Le réglage GitHub *Automatically delete head branches* n'agit qu'à la fusion d'une PR, et les sessions cloud de Claude Code ne peuvent pas supprimer une branche. Le workflow « Nettoyage des branches » (`nettoyer-branches.yml`, commun à tous les repos) passe donc chaque lundi :
+
+| Branche | Action |
+|---|---|
+| PR fusionnée | Supprimée |
+| PR fermée sans fusion depuis plus de 10 jours | Supprimée |
+| `essai/…` sans PR, sans modification depuis plus de 10 jours | Supprimée |
+| Sans PR, entièrement contenue dans `main`, dernier commit de plus de 10 jours | Supprimée |
+| Branche principale, protégée, ou liée à une PR ouverte | Gardée |
+| Modifiée après la fin de sa PR, ou autre cas | Gardée et signalée |
+
+- Le résumé de l'exécution (onglet Actions) donne la position (commit) de chaque branche supprimée : elle permet de la recréer. GitHub ne garde ni ce résumé ni les commits indéfiniment.
+- Lancé à la main, c'est un passage à blanc, sauf si *Supprimer* est coché.
+- Interrupteur commun : `ACTIF` dans [`action.yml`](.github/actions/nettoyer-branches/action.yml). À `false`, aucun repo ne supprime rien.
+- GitHub suspend les passages automatiques d'un repo public sans activité depuis 60 jours : les réactiver dans l'onglet Actions.
 
 ## Captures de référence
 
