@@ -9,7 +9,7 @@
 - Règle : documentation fonctionnelle (`docs/REGLES.md`, `docs/GUIDE.md`) mise à jour avec chaque modification, comme la documentation technique (§ 11) ; cases du modèle de PR adaptées. Décision du propriétaire du 2026-12-24.
 - Règle : `docs/REGLES.md` dans chaque appli, qui fait foi en cas d'écart avec le code (§ 11) ; proposition acceptée, reprise de papayo-reloaded. Décision du propriétaire du 2026-12-24.
 - Règle : pièges et astuces trouvés en travaillant ajoutés aux sections « Pièges » de `regles/`, même s'ils viennent d'une seule appli (§ 11) ; ceux de papayo-reloaded déplacés dans `regles/code.md`. Décision du propriétaire du 2026-12-24.
-- Règle : une clé de publication par appli, dans les secrets de son repo (§ 10). Décision du propriétaire du 2026-12-24.
+- Règle : une clé de publication par appli, dans les secrets de son repo (§ 10). Décision du propriétaire du 2026-12-24. Création depuis un téléphone par le repo privé `cles`.
 - Hook de rappel `rappel-regles.sh`, commun aux applis : la première fois qu'une action concerne un fichier de règles, l'agent le reçoit avant de la relancer. Décision du propriétaire du 2026-12-24.
 - Hooks de démarrage et de rappel actifs aussi dans ce repo, par des liens vers `copies/`. Décision du propriétaire du 2026-12-24.
 - `AGENTS.md` et `CLAUDE.md` de ce repo, et procédure `synchroniser-standards` disponible ici aussi. Décision du propriétaire du 2026-12-24.
