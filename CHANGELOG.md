@@ -6,6 +6,8 @@
 
 ### Ajouté
 
+- Règle : design commun des applis, d'après click2play 1.5.0 (§ 12, `regles/design.md`) : couleurs, titres, icônes, emojis, écrans, textes et widgets. Décision du propriétaire du 2026-12-25.
+- Piège : saut de position de `MediaPlayer` entre deux fichiers.
 - `LICENSE` : tous droits réservés, le repo restant public pour être consulté. Décision du propriétaire du 2026-12-24.
 - Nettoyage hebdomadaire des branches terminées, commun à tous les repos (action `nettoyer-branches`), activé après validation de la première liste. Règle : les branches d'essai s'appellent `essai/<sujet>` (§ 8). Décisions du propriétaire du 2026-12-24.
 - Règle : licence du SDK Android autorisée pour toutes les applis, afin que les agents compilent et testent avant d'envoyer (§ 1). Décision du propriétaire du 2026-12-24.
