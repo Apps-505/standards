@@ -6,8 +6,8 @@
 
 ### Ambiance et couleurs
 
-- Fond crème (`#FFF9F3`), brun très foncé en affichage sombre (`#1B1718`) ; jamais de gris froid. Cartes arrondies, posées sur ce fond.
-- Une couleur principale par appli, accordée à son logo, pour les commandes (click2play : bleu-violet `#3949AB`). Une seconde couleur, vive, réservée à l'action principale de l'écran (click2play : orange `#C4420E`).
+- Fond : la couleur principale de l'appli, très pâle (click2play : `#F2F4FE` ; papayo-reloaded : `#F0F8F3`) ; brun très foncé en affichage sombre (`#1B1718`) ; jamais de gris. Cartes blanches et arrondies, posées sur ce fond.
+- Une couleur principale par appli, accordée à son logo, pour les commandes (click2play : bleu-violet `#3949AB` ; papayo-reloaded : vert `#1F5C4A`). Une seconde couleur, vive, réservée à l'action principale de l'écran : orange `#C4420E`.
 - Couleurs fixes : l'appli ne suit pas les couleurs du fond d'écran.
 - Affichage clair ou sombre : suit le téléphone, avec un choix manuel.
 - Contraste d'au moins 4,5 entre un texte et son fond, dans les deux affichages, vérifié par un test.
@@ -32,6 +32,15 @@
 - Forme ronde, comme le logo.
 - Progression : cercle blanc et fin (4 % de la largeur du widget), sur un anneau sombre à peine plus large (6,5 %) qui le garde visible sur un fond clair.
 - Mouvement continu : ni à-coup ni saut, même quand le contenu change (passage d'un fichier au suivant).
+
+## Proposer plusieurs designs
+
+À la création d'une appli ou d'un écran, et à chaque évolution qui change nettement l'apparence (fond, couleurs, disposition, icône, logo) :
+
+- Avant de coder, proposer au propriétaire **au moins trois fonds ou designs**, plus l'existant s'il y en a un, avec une recommandation. Attendre son choix.
+- Les montrer côte à côte, en images numérotées lisibles sur un téléphone, de préférence sur les vrais écrans de l'appli (thème modifié dans une copie de travail, rendu par les tests d'écran).
+- Un fond ou une couleur qui touche la règle commune : le montrer sur toutes les applis concernées, et demander s'il vaut pour toutes.
+- Correction ou retouche qui ne change pas l'apparence générale : les images avant et après suffisent.
 
 ## Vérifier
 
