@@ -6,6 +6,8 @@
 
 ### Ajouté
 
+- Règle : proposer au moins trois fonds ou designs, en images, à chaque création ou évolution de l'apparence (§ 12). Décision du propriétaire du 2026-12-25.
+- Règle : le fond des applis prend la teinte très pâle de leur couleur principale, à la place du crème ; papayo-reloaded s'aligne sur le design commun (§ 12). Décision du propriétaire du 2026-12-25.
 - Règle : design commun des applis, d'après click2play 1.5.0 (§ 12, `regles/design.md`) : couleurs, titres, icônes, emojis, écrans, textes et widgets. Décision du propriétaire du 2026-12-25.
 - Piège : saut de position de `MediaPlayer` entre deux fichiers.
 - `LICENSE` : tous droits réservés, le repo restant public pour être consulté. Décision du propriétaire du 2026-12-24.
