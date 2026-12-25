@@ -8,6 +8,7 @@ Règles **en vigueur** pour tous les repos d'Apps-505 et tous les agents. Le pro
 |---|---|---|
 | [`regles/travail.md`](regles/travail.md) | **À chaque demande** | 1, 2, 11 |
 | [`regles/code.md`](regles/code.md) | Avant de modifier du Kotlin, des ressources, des tests, un schéma Room ou un fichier Gradle | 3 à 7 |
+| [`regles/design.md`](regles/design.md) | Avant de modifier ce qui se voit : écran, widget, icône, couleur, texte | 12 |
 | [`regles/git-pr.md`](regles/git-pr.md) | Avant de créer une branche, d'ouvrir ou de fusionner une PR | 8 |
 | [`regles/ci.md`](regles/ci.md) | Avant de toucher à `.github/`, `.claude/`, aux fichiers communs ou aux versions des dépendances ; CI rouge ; PR de Dependabot | 8, 9 |
 | [`regles/publication.md`](regles/publication.md) | Avant de préparer ou de publier une version, ou de toucher à la signature | 10 |

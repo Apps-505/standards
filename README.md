@@ -7,7 +7,7 @@ Règles et outils partagés par les projets de l'organisation Apps-505 (`click2p
 | Élément | Rôle | État |
 |---|---|---|
 | [`RULES.md`](RULES.md) | Sommaire des règles communes : quoi lire selon le travail, étapes de chaque demande | En vigueur |
-| [`regles/`](regles/) | Règles communes en vigueur, un fichier par sujet : façon de travailler, code, Git et PR, CI, publication | En vigueur |
+| [`regles/`](regles/) | Règles communes en vigueur, un fichier par sujet : façon de travailler, code, design, Git et PR, CI, publication | En vigueur |
 | [`PROPOSITIONS.md`](PROPOSITIONS.md) | Propositions et questions en attente de décision du propriétaire | En cours |
 | [`CHANGELOG.md`](CHANGELOG.md) | Historique des règles | À jour |
 | [`titre-pr.yml`](.github/workflows/titre-pr.yml) | Workflow réutilisable : vérifie le titre des PR (Conventional Commits) | Prêt |

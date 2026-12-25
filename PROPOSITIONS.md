@@ -14,6 +14,7 @@ Elles s'appliquent dans le projet cité (voir son `AGENTS.md`), pas encore dans 
 
 ## Questions ouvertes
 
+- papayo-reloaded s'écarte du design commun (§ 12) : couleurs du fond d'écran suivies, fond `#F6F4EF`, textes avec « vous ». L'aligner, ou garder ces différences ?
 - Remplacer les copies de `configs/` par un plugin Gradle de conventions publié et versionné (style, analyse, versions) ? Utile à partir de trois ou quatre applis ; demande un dépôt de paquets.
 - Passer à detekt 2.0 quand il sera stable (encore en alpha au 2026-12-23) ?
 - Figer les versions des outils d'analyse, pour qu'un même code donne toujours le même verdict ?
