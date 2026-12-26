@@ -1,0 +1,22 @@
+name: Vérifier le découpage
+description: >
+  Échoue si deux fichiers Kotlin portent le même nom, ou si du code propre à un jeu n'en porte pas le nom ;
+  avertit pour un fichier de plus de 300 lignes (regles/code.md, § 4). À appeler après actions/checkout.
+
+inputs:
+  jeux:
+    description: Noms des jeux (dossiers), séparés par des espaces, pour une appli à plusieurs jeux
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - name: Découpage et noms
+      shell: bash
+      env:
+        JEUX: ${{ inputs.jeux }}
+      # Le script est testé avant chaque passage : ce repo n'a pas d'autre CI pour lui.
+      run: |
+        (cd "$GITHUB_ACTION_PATH" && python3 -m unittest -q test_decoupage)
+        read -ra jeux <<< "$JEUX"
+        python3 "$GITHUB_ACTION_PATH/decoupage.py" "${jeux[@]}"
