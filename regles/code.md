@@ -19,7 +19,7 @@
 - **Un écran, plusieurs fichiers** : `<Nom>Screen.kt` (`<Nom>Route`, liée au ViewModel, et `<Nom>Screen`, sans état métier), `<Nom>ViewModel.kt`, `<Nom>UiState.kt` si l'état a plusieurs classes, et un fichier par section ou fenêtre importante.
 - **Fichier** : viser 300 lignes au plus, sauf catalogues (emojis, icônes). Consigne non bloquante : au-delà, découper dès qu'on y ajoute du code.
 - **Fonction** : moins de 60 lignes, ou moins de 100 si elle est `@Composable`. Bloquant (detekt, § 5).
-- **Appli à plusieurs jeux** (tableur-plus) : le nom du jeu figure dans le nom de tout fichier propre à un jeu, et de sa classe principale (`PapayooGameScreen`, `SkyjoGameScreen`). Deux fichiers Kotlin ne portent jamais le même nom.
+- **Appli à plusieurs jeux** (tableur-plus) : le nom du jeu figure dans le nom de tout fichier propre à un jeu, et de chacune de ses classes publiques, même secondaires (`PapayooGameScreen`, `SkyjoGameSetup`). Deux fichiers Kotlin ne portent jamais le même nom.
 
 ## 5. Qualité du code
 
