@@ -6,6 +6,7 @@
 
 ### Ajouté
 
+- Règles de découpage du code (§ 4) : un sujet par fichier, 300 lignes visées, moins de 60 lignes par fonction et de 100 par fonction `@Composable`, nom du jeu dans les fichiers propres à un jeu. Limite des fonctions `@Composable` vérifiée par une seconde passe de detekt (`configs/detekt-compose.yml`), dans click2play et tableur-plus. Décisions du propriétaire du 2026-12-26.
 - Règles de design : pas d'ombre, boutons communs, suppression en rouge et confirmée, stylo pour modifier, barre du bas arrondie, dates en toutes lettres pour les souvenirs et non pour les informations techniques (§ 12) ; couleurs de skyjobar et de tableur-plus. Décision du propriétaire du 2026-12-26.
 - Piège : `NOCASE` de SQLite et lettres accentuées.
 - Règle : proposer au moins trois fonds ou designs, en images, à chaque création ou évolution de l'apparence (§ 12). Décision du propriétaire du 2026-12-25.

@@ -6,7 +6,7 @@ Ce repo contient les règles communes des projets Apps-505 et s'y conforme : lir
 
 ## Propre à standards
 
-- Tout changement touche les deux applis (click2play, papayo-reloaded) : workflows et actions sont appelés sur `@main`, donc actifs dès la fusion.
+- Tout changement touche toutes les applis (click2play, tableur-plus, papayo-reloaded, skyjobar) : workflows et actions sont appelés sur `@main`, donc actifs dès la fusion.
 - Fichier commun (`copies/`, `configs/`) : ce repo d'abord, puis aussitôt une PR par appli, dont la CI est rouge entre-temps. Procédure `synchroniser-standards`. Les autres procédures ne concernent que les applis.
 - `.claude/` ne contient que des liens vers `copies/.claude/` : modifier la référence, jamais remplacer un lien par une copie.
 - Modifier une règle : [README](README.md#modifier-une-règle). Une règle ne figure qu'à un seul endroit.
