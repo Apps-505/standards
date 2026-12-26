@@ -12,6 +12,7 @@ Règles et outils partagés par les projets de l'organisation Apps-505 (`click2p
 | [`CHANGELOG.md`](CHANGELOG.md) | Historique des règles | À jour |
 | [`titre-pr.yml`](.github/workflows/titre-pr.yml) | Workflow réutilisable : vérifie le titre des PR (Conventional Commits) | Prêt |
 | [Actions de CI partagées](#actions-de-ci-partagées) | Étapes communes des CI des applis : préparation, version, clé de test, émulateur, Dependabot | Prêt |
+| [`verifier-decoupage`](#contrôle-du-découpage) | Action de CI, utilisable aussi en local : noms des fichiers et du code, taille des fichiers | Prêt |
 | [`release-android.yml`](#release-commune) | Workflow réutilisable : compile les APK et les joint à la Release GitHub | Prêt |
 | [`captures-reference.yml`](#captures-de-référence) | Workflow réutilisable : enregistre et committe les captures des tests d'écran et les schémas Room | Prêt |
 | [`configs/`](#fichiers-communs) | `.editorconfig` (ktlint) et `detekt.yml`, `detekt-compose.yml` communs aux applis | Prêt |
@@ -132,6 +133,18 @@ Un premier job appelle l'action [`portee-ci`](.github/actions/portee-ci/action.y
 - Chaque appli liste ses chemins dans `.github/portee-ci.txt` (`documentation`, `sans-base`), avec des lignes `exemple` vérifiées à chaque passage. Format : en-tête de [`portee.sh`](.github/actions/portee-ci/portee.sh). Essai, depuis la racine de l'appli : `../standards/.github/actions/portee-ci/portee.sh --essai`.
 - Hors PR (`main`, publication, à la demande), tout est vérifié.
 - Un job sauté par une condition compte comme réussi pour le ruleset, contrairement à un workflow filtré par `paths`, qui bloque la PR. Garder `!= 'false'` : si le tri échoue, les jobs tournent.
+
+## Contrôle du découpage
+
+L'action [`verifier-decoupage`](.github/actions/verifier-decoupage/action.yml) applique [`regles/code.md`](regles/code.md#découpage-et-noms), § 4 : fichiers Kotlin homonymes et nom du jeu absent bloquent la CI, un fichier de plus de 300 lignes donne un avertissement. Chaque message indique le nom attendu, pour qu'un agent corrige sans chercher la règle.
+
+```yaml
+      - uses: Apps-505/standards/.github/actions/verifier-decoupage@main
+        with:
+          jeux: papayoo skyjo   # seulement pour une appli à plusieurs jeux
+```
+
+Appelée par click2play et tableur-plus, pas par papayo-reloaded ni skyjobar, en stand-by. Ses tests ([`test_decoupage.py`](.github/actions/verifier-decoupage/test_decoupage.py)) tournent avant chaque passage.
 
 ## Release commune
 

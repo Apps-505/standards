@@ -13,13 +13,38 @@
 - Architecture en couches ; logique métier hors des écrans. Un ViewModel ne dépend que d'interfaces pour les données, l'audio et les services Android : il se teste avec des doublures.
 - Dispatchers de coroutines injectés par Koin ; `Dispatchers.*` seulement dans les modules Koin et les tests.
 
-### Découpage
+### Découpage et noms
 
-- **Un fichier, un sujet** : une classe publique principale, qui lui donne son nom ; les petites classes très liées (entités Room, états d'un écran) restent ensemble.
-- **Un écran, plusieurs fichiers** : `<Nom>Screen.kt` (`<Nom>Route`, liée au ViewModel, et `<Nom>Screen`, sans état métier), `<Nom>ViewModel.kt`, `<Nom>UiState.kt` si l'état a plusieurs classes, et un fichier par section ou fenêtre importante.
-- **Fichier** : viser 300 lignes au plus, sauf catalogues (emojis, icônes). Consigne non bloquante : au-delà, découper dès qu'on y ajoute du code.
-- **Fonction** : moins de 60 lignes, ou moins de 100 si elle est `@Composable`. Bloquant (detekt, § 5).
-- **Appli à plusieurs jeux** (tableur-plus) : le nom du jeu figure dans le nom de tout fichier propre à un jeu, et de chacune de ses classes publiques, même secondaires (`PapayooGameScreen`, `SkyjoGameSetup`). Deux fichiers Kotlin ne portent jamais le même nom.
+**Avant d'écrire** : choisir le fichier et le nom d'après ces tableaux, sans imiter un voisin qui s'en écarte. **Avant d'envoyer** : lancer le [contrôle](#contrôle-du-découpage) et corriger ce qu'il signale.
+
+| Quoi | Règle | Si non respecté |
+|---|---|---|
+| Fonction | Moins de 60 lignes ; moins de 100 si `@Composable` | CI rouge (detekt) |
+| Fichier | 300 lignes visées, sauf catalogues (`*Catalog.kt`). Au-delà : découper dès qu'on y ajoute du code | Avertissement |
+| Nom de fichier | Unique dans l'appli | CI rouge (contrôle) |
+| Contenu d'un fichier | Une classe publique principale, qui lui donne son nom ; les petites classes très liées restent avec elle | À vérifier soi-même |
+| Écran `<Nom>` | `<Nom>Screen.kt` (`<Nom>Route`, liée au ViewModel, et `<Nom>Screen`, sans état métier), `<Nom>ViewModel.kt`, `<Nom>UiState.kt` si l'état a plusieurs classes, un fichier par section ou fenêtre importante | À vérifier soi-même |
+
+**Appli à plusieurs jeux** (tableur-plus) : tout ce qui est dans un dossier au nom d'un jeu porte ce nom, au début si possible. Bloquant (contrôle).
+
+| Déclaration | Non | Oui |
+|---|---|---|
+| Fichier | `GameScreen.kt` | `PapayooGameScreen.kt` |
+| Classe, interface, objet, même secondaire | `GameSetup` | `SkyjoGameSetup` |
+| Fonction `@Composable` | `TargetCard` | `PapayooTargetCard` |
+| Autre fonction, propriété | `changeText` | `skyjoChangeText` |
+| Constante | `MAX_POINT_DIGITS` | `PAPAYOO_MAX_POINT_DIGITS` |
+
+- Pas de nom de jeu : déclarations privées, membres d'une classe, fonctions et données d'exemple des tests (leurs classes et fichiers, si).
+- Code utile à plusieurs jeux : dans un dossier commun (`feature/game`, `feature/setup`), sans nom de jeu. Jamais d'`import … as …` pour distinguer deux jeux.
+
+#### Contrôle du découpage
+
+À la racine de l'appli, avec ses jeux s'il y en a plusieurs ; le message donne le nom attendu :
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Apps-505/standards/main/.github/actions/verifier-decoupage/decoupage.py | python3 - papayoo skyjo
+```
 
 ## 5. Qualité du code
 
