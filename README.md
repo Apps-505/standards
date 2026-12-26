@@ -14,7 +14,7 @@ Règles et outils partagés par les projets de l'organisation Apps-505 (`click2p
 | [Actions de CI partagées](#actions-de-ci-partagées) | Étapes communes des CI des applis : préparation, version, clé de test, émulateur, Dependabot | Prêt |
 | [`release-android.yml`](#release-commune) | Workflow réutilisable : compile les APK et les joint à la Release GitHub | Prêt |
 | [`captures-reference.yml`](#captures-de-référence) | Workflow réutilisable : enregistre et committe les captures des tests d'écran et les schémas Room | Prêt |
-| [`configs/`](#fichiers-communs) | `.editorconfig` (ktlint) et `detekt.yml` communs aux applis | Prêt |
+| [`configs/`](#fichiers-communs) | `.editorconfig` (ktlint) et `detekt.yml`, `detekt-compose.yml` communs aux applis | Prêt |
 | [`generer-cle-debug.yml`](.github/workflows/generer-cle-debug.yml) | Génère la clé de signature de test Android et l'enregistre dans les secrets de l'organisation (à lancer une fois) | Prêt |
 | [Hook de démarrage](#hook-de-démarrage-des-sessions-claude-code) | Charge `RULES.md` et `regles/travail.md` dans chaque session Claude Code des repos, avertit s'il est inaccessible | Prêt |
 | [Hook de rappel](#hook-de-rappel-des-règles) | Donne à l'agent le fichier de règles qui concerne son action, au moment où il s'y met | Prêt |
@@ -190,6 +190,7 @@ Chaque appli garde une copie exacte des fichiers de référence, là où l'édit
 |---|---|
 | [`configs/.editorconfig`](configs/.editorconfig) | `.editorconfig` |
 | [`configs/detekt.yml`](configs/detekt.yml) | `config/detekt/detekt.yml` |
+| [`configs/detekt-compose.yml`](configs/detekt-compose.yml) | `config/detekt/detekt-compose.yml`, vérifié seulement s'il est présent : papayo-reloaded et skyjobar, en stand-by, ne l'ont pas |
 | Tout fichier de [`copies/`](copies/) | Même chemin, sans `copies/` |
 
 `copies/` contient les hooks (démarrage, rappel, Maven Central) et les réglages Claude Code, les [procédures](#procédures-pour-les-agents), le modèle de PR, le formulaire d'évolution, le modèle d'ADR et le workflow de [nettoyage des branches](#nettoyage-des-branches) (ce repo en a la même copie dans `.github/workflows/`). Le formulaire de bug reste propre à chaque appli, avec les mêmes premières questions : ce qui se passe, étapes, comportement attendu, version, appareil.

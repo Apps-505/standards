@@ -13,9 +13,17 @@
 - Architecture en couches ; logique métier hors des écrans. Un ViewModel ne dépend que d'interfaces pour les données, l'audio et les services Android : il se teste avec des doublures.
 - Dispatchers de coroutines injectés par Koin ; `Dispatchers.*` seulement dans les modules Koin et les tests.
 
+### Découpage
+
+- **Un fichier, un sujet** : une classe publique principale, qui lui donne son nom ; les petites classes très liées (entités Room, états d'un écran) restent ensemble.
+- **Un écran, plusieurs fichiers** : `<Nom>Screen.kt` (`<Nom>Route`, liée au ViewModel, et `<Nom>Screen`, sans état métier), `<Nom>ViewModel.kt`, `<Nom>UiState.kt` si l'état a plusieurs classes, et un fichier par section ou fenêtre importante.
+- **Fichier** : viser 300 lignes au plus, sauf catalogues (emojis, icônes). Consigne non bloquante : au-delà, découper dès qu'on y ajoute du code.
+- **Fonction** : moins de 60 lignes, ou moins de 100 si elle est `@Composable`. Bloquant (detekt, § 5).
+- **Appli à plusieurs jeux** (tableur-plus) : le nom du jeu figure dans le nom de tout fichier propre à un jeu, et de sa classe principale (`PapayooGameScreen`, `SkyjoGameScreen`). Deux fichiers Kotlin ne portent jamais le même nom.
+
 ## 5. Qualité du code
 
-- ktlint (style `android_studio`, moteur figé dans le catalogue) et detekt bloquent la CI. `.editorconfig` et `config/detekt/detekt.yml` sont des copies exactes de [`configs/`](../configs/), vérifiées par la CI ; besoin propre à une appli : `@Suppress` au plus près, avec sa raison.
+- ktlint (style `android_studio`, moteur figé dans le catalogue) et detekt bloquent la CI. `.editorconfig`, `config/detekt/detekt.yml` et `config/detekt/detekt-compose.yml` (longueur des fonctions `@Composable`, tâche `detektCompose`) sont des copies exactes de [`configs/`](../configs/), vérifiées par la CI ; besoin propre à une appli : `@Suppress` au plus près, avec sa raison.
 - Lint Android et compilateur Kotlin : tout avertissement bloque la CI. Pour le compilateur, `allWarningsAsErrors` est actif si `CI=true`, pas en compilation locale : compiler avec `CI=true` avant d'envoyer.
 
 ## 6. Tests

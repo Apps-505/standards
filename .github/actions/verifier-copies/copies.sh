@@ -40,20 +40,26 @@ traiter() { # <référence, depuis la racine de standards> <copie, depuis la rac
 
 traiter configs/.editorconfig .editorconfig
 traiter configs/detekt.yml config/detekt/detekt.yml
-nombre=0
+nombre=2
+# Absent des applis en stand-by (papayo-reloaded, skyjobar) : comparé seulement s'il est présent.
+if [ -f config/detekt/detekt-compose.yml ]; then
+  traiter configs/detekt-compose.yml config/detekt/detekt-compose.yml
+  nombre=$((nombre + 1))
+fi
+communs=$nombre
 while IFS= read -r -d '' fichier; do
   traiter "copies/$fichier" "$fichier"
   nombre=$((nombre + 1))
 done < <(cd "$RACINE/copies" && find . -type f -printf '%P\0' | sort -z)
-if [ "$nombre" = 0 ]; then
+if [ "$nombre" = "$communs" ]; then
   echo "::error::Aucune référence trouvée dans $RACINE/copies"
   exit 1
 fi
 
 if [ "$MODE" = --copier ]; then
-  echo "Fichiers communs copiés : $((nombre + 2))."
+  echo "Fichiers communs copiés : $nombre."
 elif [ "$ecarts" -gt 0 ]; then
   exit 1
 else
-  echo "Fichiers communs : OK ($((nombre + 2)))"
+  echo "Fichiers communs : OK ($nombre)"
 fi
