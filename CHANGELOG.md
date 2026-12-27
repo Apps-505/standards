@@ -6,6 +6,7 @@
 
 ### Ajouté
 
+- Pièges de la version web : mélange de deux versions, « Recharger » sans effet, fausse mise à jour dans Safari, symboles absents, boutons en mouvement dans les essais simulés.
 - Piège : widgets réinitialisés par Android peu après l'installation, dans les tests sur émulateur.
 - Règles de robustesse (§ 5) : pas d'échec silencieux, un test par ViewModel, couches étanches, un test par bug corrigé, couverture minimale qui ne baisse pas. Contrôle automatique `verifier-robustesse`, en CI et en local, dans click2play et tableur-plus ; case « bug corrigé » dans le modèle de PR. Décision du propriétaire du 2026-12-27.
 - Pièges du code dans leur propre fichier, `regles/pieges-code.md`. Le hook de rappel le donne aux agents juste après `code.md`, et répartit les règles trop longues sur plusieurs relances au lieu de n'en citer que les chemins. Décision du propriétaire du 2026-12-27.
