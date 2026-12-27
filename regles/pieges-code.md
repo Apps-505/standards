@@ -35,5 +35,5 @@
 - Service worker, « Recharger » sans effet (tableur-plus) : une requête sans réponse retient l'ancienne version. Après 2 s, retirer l'inscription (`unregister`) puis recharger.
 - Service worker, faux « Nouvelle version disponible » dans Safari (tableur-plus) : la première installation est annoncée `installed` alors qu'elle a déjà pris la main. Ne suivre une installation que si `registration.active` existe au moment d'`updatefound`.
 - Symboles absents des polices de l'appli, comme ✓ ou → (tableur-plus) : un carré dans le navigateur, sans police de secours du système. Fournir une petite police de symboles ; les captures (JVM) ne le montrent pas.
-- Essais sur téléphones simulés (tableur-plus) : une feuille qui s'ouvre déplace ses boutons entre la lecture de l'écran et l'appui. Relire la position jusqu'à ce qu'elle ne change plus.
+- Essais sur téléphones simulés (tableur-plus) : une feuille qui s'ouvre déplace ses boutons entre la lecture de l'écran et l'appui, et ignore les appuis pendant les 100 ms environ qui suivent son ouverture, même au bon endroit (mesuré dans Chromium). Relire la position jusqu'à ce qu'elle ne change plus, puis appuyer.
 - Test de fumée : un rechargement interrompt des requêtes (`net::ERR_ABORTED`). Ne pas les compter comme des erreurs.
