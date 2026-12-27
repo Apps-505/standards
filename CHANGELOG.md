@@ -7,6 +7,7 @@
 ### Ajouté
 
 - Règle : erreur volontaire pour vérifier qu'un test échoue, à chaque règle ou donnée nouvelle (§ 6). Au premier essai dans tableur-plus, 21 erreurs sur 70 passaient inaperçues. Décision du propriétaire du 2026-12-27.
+- Piège : touche Entrée entre deux cases de saisie.
 - Pièges : tests d'écran avec la vraie base, Koin gardé d'une classe de tests à l'autre.
 - Pièges de la version web : mélange de deux versions, « Recharger » sans effet, fausse mise à jour dans Safari, symboles absents, boutons en mouvement et appuis ignorés à l'ouverture d'une feuille dans les essais simulés.
 - Piège : widgets réinitialisés par Android peu après l'installation, dans les tests sur émulateur.
