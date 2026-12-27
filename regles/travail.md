@@ -51,6 +51,6 @@ Fichiers `.claude/skills/<nom>/SKILL.md` de chaque appli (référence : [`copies
 ### Pièges et astuces
 
 - **Quand** : un problème a demandé plusieurs essais, un outil se comporte autrement que prévu, ou une astuce évite une erreur. Noter ce qui a été vérifié et peut resservir, pas une simple faute de frappe ni une supposition.
-- **Où** : toujours dans le repo `Apps-505/standards`, même trouvé dans une appli (il peut servir à l'autre) : section « Pièges » du fichier de `regles/` qui traite le sujet, à créer en fin de fichier si elle manque. Un piège déjà noté est complété, pas répété.
+- **Où** : toujours dans le repo `Apps-505/standards`, même trouvé dans une appli (il peut servir à l'autre) : [`pieges-code.md`](pieges-code.md) pour le code, les tests et les données ; sinon section « Pièges » du fichier de `regles/` qui traite le sujet, à créer en fin de fichier si elle manque. Un piège déjà noté est complété, pas répété.
 - **Comment** : une puce courte, « situation : conséquence, puis quoi faire ». Nom de l'appli s'il n'en concerne qu'une. Piège devenu faux : le retirer.
 - Travail en cours dans une appli : ouvrir une PR à part dans `standards` avant de terminer, et la citer dans le compte rendu. Accès impossible : donner le texte de la puce au propriétaire.

@@ -1,0 +1,31 @@
+# Pièges du code des applis
+
+À lire avec [`code.md`](code.md), avant de toucher au code, aux tests ou aux données d'une appli : problèmes déjà rencontrés, à ne pas refaire. En ajouter un : [`travail.md`](travail.md#pièges-et-astuces). Sommaire : [`RULES.md`](../RULES.md).
+
+## Toutes les applis Android
+
+- Sans `version.set`, le plugin ktlint utilise son propre moteur : verdicts différents de la ligne de commande.
+- Captures (Robolectric) : qualificatifs refusés si la langue n'est pas en premier. Écrire `fr-w411dp-h891dp-xxhdpi`.
+- Schéma Room modifié : le test de migration échoue tant que le nouveau schéma n'est pas enregistré. Lancer d'abord le workflow « Captures de référence ».
+- Modèle ou DAO modifié : les tests d'émulateur (`androidTest`) ne sont compilés ni par les tests locaux ni par lint. Lancer aussi `compileDebugAndroidTestKotlin`, sinon l'erreur n'apparaît que dans la CI.
+- Choix clair ou sombre propre à l'appli : `enableEdgeToEdge()` suit le téléphone, et les icônes des barres du système deviennent illisibles si le choix diffère. Lui passer un `SystemBarStyle.auto` qui renvoie le choix de l'appli.
+- Icône adaptative rendue par Robolectric : contour carré arrondi, alors que le lanceur choisit le sien. La découper en rond avant de montrer l'image au propriétaire.
+- Version release : R8 peut retirer un constructeur appelé par réflexion, même si la classe est gardée (`-keep class X` ne garde pas `<init>`). Les tests sur l'APK debug n'en voient rien. Tester l'APK release sur l'émulateur : module `releasetest` de click2play.
+- Widgets Glance avec WorkManager 2.7 (click2play) : bloqués sur l'image de chargement en release, faute du constructeur d'`InputMerger`. Garder la règle de `proguard-rules.pro` tant que WorkManager n'est pas plus récent et vérifié.
+- `Long.MAX_VALUE` comme « pas de limite » : l'ajouter ou le multiplier déborde sans erreur. Calculer en `Double`, ou soustraire de l'autre côté.
+- Bouton vérifié seulement en anglais : le texte français, plus long, peut être coupé. Ajouter une capture en français des écrans à boutons côte à côte.
+- Scripts `.kts` : `java.` s'y résout en extension Gradle. Importer la classe (`import java.security.MessageDigest`).
+- kotlinx-datetime : `TimeZone.currentSystemDefault()` est obsolète. Utiliser `TimeZoneContext.System.currentTimeZone()`.
+- Focus audio gardé pendant une pause (click2play) : une interruption passagère, comme un appel, n'est pas signalée comme une perte. La retenir et redemander le focus avant de relancer, sinon le son repart par-dessus l'appel.
+- Service arrêté pendant une pause (click2play) : Android interdit de le relancer en arrière-plan, par exemple quand un widget est retiré. Agir depuis un singleton, sans passer par le service.
+- Fichiers audio lus à la suite (click2play) : même avec `setNextMediaPlayer`, `MediaPlayer` fait sauter la position d'environ une demi-seconde à chaque fichier. Utiliser ExoPlayer avec toute la liste, et ramener les fichiers au même format pour garder une seule sortie audio.
+- Noms uniques dans SQLite (tableur-plus) : `NOCASE` ignore les majuscules des lettres sans accent seulement, donc « Élodie » et « élodie » passent pour deux noms. Enregistrer une clé en minuscules calculée en Kotlin, et mettre l'unicité dessus.
+- Fin de partie (papayo-reloaded) : signalée pendant la transaction, la sauvegarde lirait des données périmées. Émettre `finishedGames` après la validation de la transaction.
+
+## Version web (papayo-reloaded)
+
+- Ressources du module `web` : classe `Res` non générée d'office (bibliothèque absente de `commonMain`). Les placer dans `web/src/commonMain/composeResources`, avec `generateResClass = always`.
+- Ressources chargées en différé : `stringResource` renvoie d'abord un texte vide, `stringArrayResource` une liste vide, et les captures (JVM) ne le montrent pas. Ne jamais indexer directement la liste : `getOrNull`.
+- SQLite : abandonne l'OPFS si son fichier auxiliaire n'a pas répondu en 4 s (`OpfsDb is not a constructor`, appli sans base). `worker.js` allonge le délai ; le test de fumée simule un réseau lent.
+- Service worker : les workers SQLite lisent `?vfs=opfs` dans leur adresse, que le cache ignore. Recopier la réponse du cache avec `new Response(...)`.
+- Test de fumée : un rechargement interrompt des requêtes (`net::ERR_ABORTED`). Ne pas les compter comme des erreurs.

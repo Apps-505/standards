@@ -6,6 +6,7 @@
 
 ### Ajouté
 
+- Pièges du code dans leur propre fichier, `regles/pieges-code.md`. Le hook de rappel le donne aux agents juste après `code.md`, et répartit les règles trop longues sur plusieurs relances au lieu de n'en citer que les chemins. Décision du propriétaire du 2026-12-27.
 - Règles de découpage et de noms explicites, en tableaux avec exemples (§ 4) ; nom du jeu étendu aux fonctions, propriétés et constantes publiques. Contrôle automatique `verifier-decoupage`, en CI et en local, qui donne le nom attendu. Demande du propriétaire du 2026-12-26.
 - Règles de découpage du code (§ 4) : un sujet par fichier, 300 lignes visées, moins de 60 lignes par fonction et de 100 par fonction `@Composable`, nom du jeu dans les fichiers propres à un jeu et toutes leurs classes publiques. Limite des fonctions `@Composable` vérifiée par une seconde passe de detekt (`configs/detekt-compose.yml`), dans click2play et tableur-plus. Décisions du propriétaire du 2026-12-26.
 - Règles de design : pas d'ombre, boutons communs, suppression en rouge et confirmée, stylo pour modifier, barre du bas arrondie, dates en toutes lettres pour les souvenirs et non pour les informations techniques (§ 12) ; couleurs de skyjobar et de tableur-plus. Décision du propriétaire du 2026-12-26.
