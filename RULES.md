@@ -8,6 +8,7 @@ Règles **en vigueur** pour tous les repos d'Apps-505 et tous les agents. Le pro
 |---|---|---|
 | [`regles/travail.md`](regles/travail.md) | **À chaque demande** | 1, 2, 11 |
 | [`regles/code.md`](regles/code.md) | Avant de modifier du Kotlin, des ressources, des tests, un schéma Room ou un fichier Gradle | 3 à 7 |
+| [`regles/pieges-code.md`](regles/pieges-code.md) | Avec `code.md`, à chaque fois : pièges déjà rencontrés dans le code | – |
 | [`regles/design.md`](regles/design.md) | Avant de modifier ce qui se voit : écran, widget, icône, couleur, texte | 12 |
 | [`regles/git-pr.md`](regles/git-pr.md) | Avant de créer une branche, d'ouvrir ou de fusionner une PR | 8 |
 | [`regles/ci.md`](regles/ci.md) | Avant de toucher à `.github/`, `.claude/`, aux fichiers communs ou aux versions des dépendances ; CI rouge ; PR de Dependabot | 8, 9 |
@@ -23,7 +24,7 @@ Texte brut : `https://raw.githubusercontent.com/Apps-505/standards/main/` suivi 
 4. Travail en plusieurs étapes : proposer les étapes et les faire valider.
 5. Une branche et une PR par repo et par sujet : titre Conventional Commits (§ 2), template rempli, documentation fonctionnelle et technique dans le même commit (§ 11).
 6. Activer la fusion automatique (§ 8), vérifier la CI, corriger si elle est rouge.
-7. Piège ou astuce trouvé en travaillant : l'ajouter à la section « Pièges » du fichier de `regles/` concerné, dans le repo standards (§ 11).
+7. Piège ou astuce trouvé en travaillant : l'ajouter dans le repo standards : `regles/pieges-code.md` pour le code, sinon section « Pièges » du fichier de `regles/` concerné (§ 11).
 8. Compte rendu : signaler les décisions techniques prises seul, citer les fichiers de règles lus, finir par les actions attendues du propriétaire, dans l'ordre.
 
 Ce fichier reste un sommaire : une nouvelle règle va dans `regles/`, jamais ici. Propositions non tranchées, qui ne s'appliquent pas : [`PROPOSITIONS.md`](PROPOSITIONS.md). Historique : [`CHANGELOG.md`](CHANGELOG.md). Détails techniques : [`README.md`](README.md).
