@@ -68,6 +68,7 @@ curl -fsSL https://raw.githubusercontent.com/Apps-505/standards/main/.github/act
 ## 6. Tests
 
 - Tests unitaires pour toute règle nouvelle ou modifiée. Câblage Koin vérifié par un test (`verify()`).
+- **Erreur volontaire** : pour chaque règle ou donnée enregistrée nouvelle ou modifiée, introduire une erreur dans une copie locale et vérifier qu'un test échoue ; sinon, ajouter le test manquant. Ne jamais envoyer l'erreur ; donner les essais dans la PR.
 - Captures **Roborazzi** pour tout écran nouveau ou modifié ; références mises à jour volontairement, chaque image vérifiée : procédure `captures-reference`.
 - Tests instrumentés (émulateur au `minSdk`) pour la base. Couverture : Kover.
 - Compiler et tester avant d'envoyer le code ; ce qui ne peut pas tourner localement (émulateur) reste à la CI.
