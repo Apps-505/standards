@@ -51,6 +51,20 @@ curl -fsSL https://raw.githubusercontent.com/Apps-505/standards/main/.github/act
 - ktlint (style `android_studio`, moteur figé dans le catalogue) et detekt bloquent la CI. `.editorconfig`, `config/detekt/detekt.yml` et `config/detekt/detekt-compose.yml` (longueur des fonctions `@Composable`, tâche `detektCompose`) sont des copies exactes de [`configs/`](../configs/), vérifiées par la CI ; besoin propre à une appli : `@Suppress` au plus près, avec sa raison.
 - Lint Android et compilateur Kotlin : tout avertissement bloque la CI. Pour le compilateur, `allWarningsAsErrors` est actif si `CI=true`, pas en compilation locale : compiler avec `CI=true` avant d'envoyer.
 
+### Robustesse
+
+- Une action de l'utilisateur qui échoue affiche un message et garde sa saisie ; l'erreur est journalisée. Pas de `runCatching` dans un ViewModel : il masque aussi l'annulation des coroutines.
+- Un test par ViewModel, échec de l'enregistrement compris.
+- `domain` contient les interfaces des dépôts et n'importe ni Android ni une autre couche ; `feature` n'importe jamais `data`, sauf dans les modules Koin.
+- Un bug corrigé commence par un test qui échoue sans la correction.
+- La couverture minimale (`minBound` de Kover) ne baisse jamais.
+
+Les trois premiers points et la raison des `@Suppress` sont bloquants en CI. En local, à la racine de l'appli :
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Apps-505/standards/main/.github/actions/verifier-robustesse/robustesse.py | python3 -
+```
+
 ## 6. Tests
 
 - Tests unitaires pour toute règle nouvelle ou modifiée. Câblage Koin vérifié par un test (`verify()`).

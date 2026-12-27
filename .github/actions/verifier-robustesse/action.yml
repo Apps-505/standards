@@ -1,0 +1,14 @@
+name: Vérifier la robustesse
+description: >
+  Échoue si un ViewModel avale un échec ou n'a pas de test, si un import traverse les couches, ou si un @Suppress
+  n'a pas de raison (regles/code.md, § 5). À appeler après actions/checkout.
+
+runs:
+  using: composite
+  steps:
+    - name: Robustesse
+      shell: bash
+      # Le script est testé avant chaque passage : ce repo n'a pas d'autre CI pour lui.
+      run: |
+        (cd "$GITHUB_ACTION_PATH" && python3 -m unittest -q test_robustesse)
+        python3 "$GITHUB_ACTION_PATH/robustesse.py"
