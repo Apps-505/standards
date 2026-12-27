@@ -13,6 +13,7 @@ Règles et outils partagés par les projets de l'organisation Apps-505 (`click2p
 | [`titre-pr.yml`](.github/workflows/titre-pr.yml) | Workflow réutilisable : vérifie le titre des PR (Conventional Commits) | Prêt |
 | [Actions de CI partagées](#actions-de-ci-partagées) | Étapes communes des CI des applis : préparation, version, clé de test, émulateur, Dependabot | Prêt |
 | [`verifier-decoupage`](#contrôle-du-découpage) | Action de CI, utilisable aussi en local : noms des fichiers et du code, taille des fichiers | Prêt |
+| [`verifier-robustesse`](#contrôle-de-la-robustesse) | Action de CI, utilisable aussi en local : échecs silencieux, ViewModels sans test, imports entre couches, `@Suppress` sans raison | Prêt |
 | [`release-android.yml`](#release-commune) | Workflow réutilisable : compile les APK et les joint à la Release GitHub | Prêt |
 | [`captures-reference.yml`](#captures-de-référence) | Workflow réutilisable : enregistre et committe les captures des tests d'écran et les schémas Room | Prêt |
 | [`configs/`](#fichiers-communs) | `.editorconfig` (ktlint) et `detekt.yml`, `detekt-compose.yml` communs aux applis | Prêt |
@@ -145,6 +146,16 @@ L'action [`verifier-decoupage`](.github/actions/verifier-decoupage/action.yml) a
 ```
 
 Appelée par click2play et tableur-plus, pas par papayo-reloaded ni skyjobar, en stand-by. Ses tests ([`test_decoupage.py`](.github/actions/verifier-decoupage/test_decoupage.py)) tournent avant chaque passage.
+
+## Contrôle de la robustesse
+
+L'action [`verifier-robustesse`](.github/actions/verifier-robustesse/action.yml) applique [`regles/code.md`](regles/code.md#robustesse), § 5 : échec avalé ou annulation masquée dans un ViewModel, ViewModel sans test, import interdit entre couches et `@Suppress` sans raison bloquent la CI. Chaque message dit comment corriger.
+
+```yaml
+      - uses: Apps-505/standards/.github/actions/verifier-robustesse@main
+```
+
+Appelée par les mêmes applis que le contrôle du découpage, et testée de la même façon ([`test_robustesse.py`](.github/actions/verifier-robustesse/test_robustesse.py)).
 
 ## Release commune
 
