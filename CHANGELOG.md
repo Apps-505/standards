@@ -6,6 +6,7 @@
 
 ### Ajouté
 
+- Piège : widgets réinitialisés par Android peu après l'installation, dans les tests sur émulateur.
 - Règles de robustesse (§ 5) : pas d'échec silencieux, un test par ViewModel, couches étanches, un test par bug corrigé, couverture minimale qui ne baisse pas. Contrôle automatique `verifier-robustesse`, en CI et en local, dans click2play et tableur-plus ; case « bug corrigé » dans le modèle de PR. Décision du propriétaire du 2026-12-27.
 - Pièges du code dans leur propre fichier, `regles/pieges-code.md`. Le hook de rappel le donne aux agents juste après `code.md`, et répartit les règles trop longues sur plusieurs relances au lieu de n'en citer que les chemins. Décision du propriétaire du 2026-12-27.
 - Règles de découpage et de noms explicites, en tableaux avec exemples (§ 4) ; nom du jeu étendu aux fonctions, propriétés et constantes publiques. Contrôle automatique `verifier-decoupage`, en CI et en local, qui donne le nom attendu. Demande du propriétaire du 2026-12-26.
