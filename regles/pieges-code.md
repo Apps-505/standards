@@ -29,4 +29,9 @@
 - Ressources chargées en différé : `stringResource` renvoie d'abord un texte vide, `stringArrayResource` une liste vide, et les captures (JVM) ne le montrent pas. Ne jamais indexer directement la liste : `getOrNull`.
 - SQLite : abandonne l'OPFS si son fichier auxiliaire n'a pas répondu en 4 s (`OpfsDb is not a constructor`, appli sans base). `worker.js` allonge le délai ; le test de fumée simule un réseau lent.
 - Service worker : les workers SQLite lisent `?vfs=opfs` dans leur adresse, que le cache ignore. Recopier la réponse du cache avec `new Response(...)`.
+- Service worker, une page = une version (tableur-plus) : pendant une mise à jour, une page ouverte lit les fichiers de la nouvelle version, et Compose, qui lit les textes par position, les affiche dans le désordre. Demander chaque ressource avec l'empreinte de la page (`?v=`) et garder le cache de la version précédente.
+- Service worker, « Recharger » sans effet (tableur-plus) : une requête sans réponse retient l'ancienne version. Après 2 s, retirer l'inscription (`unregister`) puis recharger.
+- Service worker, faux « Nouvelle version disponible » dans Safari (tableur-plus) : la première installation est annoncée `installed` alors qu'elle a déjà pris la main. Ne suivre une installation que si `registration.active` existe au moment d'`updatefound`.
+- Symboles absents des polices de l'appli, comme ✓ ou → (tableur-plus) : un carré dans le navigateur, sans police de secours du système. Fournir une petite police de symboles ; les captures (JVM) ne le montrent pas.
+- Essais sur téléphones simulés (tableur-plus) : une feuille qui s'ouvre déplace ses boutons entre la lecture de l'écran et l'appui. Relire la position jusqu'à ce qu'elle ne change plus.
 - Test de fumée : un rechargement interrompt des requêtes (`net::ERR_ABORTED`). Ne pas les compter comme des erreurs.
