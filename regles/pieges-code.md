@@ -16,6 +16,7 @@
 - Widgets Glance avec WorkManager 2.7 (click2play) : bloqués sur l'image de chargement en release, faute du constructeur d'`InputMerger`. Garder la règle de `proguard-rules.pro` tant que WorkManager n'est pas plus récent et vérifié.
 - Tests de widgets Glance sur émulateur (click2play) : peu après l'installation, WorkManager active un de ses composants, et Android réinitialise les widgets posés. Leur contenu disparaît environ 30 ms, puis revient. Ne pas relire une vue déjà trouvée : vérifier la valeur de la première lecture.
 - `Long.MAX_VALUE` comme « pas de limite » : l'ajouter ou le multiplier déborde sans erreur. Calculer en `Double`, ou soustraire de l'autre côté.
+- `total in 25..max step 25` : Kotlin parcourt toute la suite à chaque appel, et le test semble bloqué si `max` est `Int.MAX_VALUE`. Écrire `total > 0 && total % 25 == 0`.
 - Bouton vérifié seulement en anglais : le texte français, plus long, peut être coupé. Ajouter une capture en français des écrans à boutons côte à côte.
 - Scripts `.kts` : `java.` s'y résout en extension Gradle. Importer la classe (`import java.security.MessageDigest`).
 - kotlinx-datetime : `TimeZone.currentSystemDefault()` est obsolète. Utiliser `TimeZoneContext.System.currentTimeZone()`.
