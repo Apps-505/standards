@@ -12,6 +12,7 @@ Règles **en vigueur** pour tous les repos d'Apps-505 et tous les agents. Le pro
 | [`regles/variantes.md`](regles/variantes.md) | Appli de jeux : avant d'ajouter, de modifier ou de retirer une variante, ou de toucher au calcul d'un score | 13 |
 | [`regles/pieges-code.md`](regles/pieges-code.md) | Avec `code.md`, à chaque fois : pièges déjà rencontrés dans le code | – |
 | [`regles/design.md`](regles/design.md) | Avant de modifier ce qui se voit : écran, widget, icône, couleur, texte | 12 |
+| [`regles/pages.md`](regles/pages.md) | Avec `design.md`, pour un écran : éléments communs, questions pour le relire | 12 |
 | [`regles/git-pr.md`](regles/git-pr.md) | Avant de créer une branche, d'ouvrir ou de fusionner une PR | 8 |
 | [`regles/ci.md`](regles/ci.md) | Avant de toucher à `.github/`, `.claude/`, aux fichiers communs ou aux versions des dépendances ; CI rouge ; PR de Dependabot | 8, 9 |
 | [`regles/publication.md`](regles/publication.md) | Avant de préparer ou de publier une version, ou de toucher à la signature | 10 |
