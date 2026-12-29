@@ -6,6 +6,7 @@
 
 ### Ajouté
 
+- Pièges : champ de texte dans une fenêtre sous Robolectric, curseur d'une case ouverte par le code, hauteur d'appui dans un test.
 - Hook de rappel : `design.md` et `pages.md` donnés aux agents quand ils touchent à un écran, un widget, un texte ou une image. « Pages homogènes » et « Relire un écran » passent dans leur propre fichier, `regles/pages.md` : `design.md` était devenu trop long pour un rappel. Demande du propriétaire du 2026-12-29.
 - Règles de design : pages homogènes (en-tête, choix, choix d'une personne, bouton bloqué, fenêtre à une seule case, zones d'appui, cartes, correction et suppression), « app » dans les textes français, et liste « Relire un écran » tirée de guides reconnus (§ 12). Issues de l'étape « Homogénéité des pages » de tableur-plus. Décision du propriétaire du 2026-12-29.
 - Variantes d'un jeu, `regles/variantes.md` (§ 13) : quoi vérifier avant d'ajouter une variante (doublons, effets avec chaque autre, ordre de comptage, vie d'une partie), tests écrits avant le code, où mettre quoi, contrôle de toutes les combinaisons. Le hook de rappel le donne aux agents quand ils touchent à une variante ou aux règles d'un jeu. Demande du propriétaire du 2026-12-29.

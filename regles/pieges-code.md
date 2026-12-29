@@ -23,6 +23,9 @@
 - Service arrêté pendant une pause (click2play) : Android interdit de le relancer en arrière-plan, par exemple quand un widget est retiré. Agir depuis un singleton, sans passer par le service.
 - Fichiers audio lus à la suite (click2play) : même avec `setNextMediaPlayer`, `MediaPlayer` fait sauter la position d'environ une demi-seconde à chaque fichier. Utiliser ExoPlayer avec toute la liste, et ramener les fichiers au même format pour garder une seule sortie audio.
 - Touche Entrée entre deux cases (Compose, tableur-plus) : `ImeAction.Next` seul va, avec un vrai clavier, à l'élément suivant, donc à un bouton placé entre les cases. Et une case atteinte par le code garde son curseur au début : taper « 15 » devant « 0 » donne « 150 ». Désigner la case suivante avec un `FocusRequester` et sélectionner son contenu.
+- Champ de texte dans une fenêtre (`Dialog`, `AlertDialog`) : le test Robolectric se bloque (« Compose did not get idle »). Tester et capturer le contenu hors de la fenêtre, dans une fonction à part.
+- Case remplie qui prend le focus par le code (Compose, tableur-plus) : le curseur se place avant le texte. Garder un `TextFieldValue` avec sa sélection : tout le nombre, ou la fin du nom.
+- Zone d'appui dans un test : la hauteur touchée (`assertTouchHeightIsEqualTo`) vaut 48 dp même pour un élément plus petit, que Compose agrandit. Vérifier la hauteur dessinée (`assertHeightIsAtLeast`).
 - Noms uniques dans SQLite (tableur-plus) : `NOCASE` ignore les majuscules des lettres sans accent seulement, donc « Élodie » et « élodie » passent pour deux noms. Enregistrer une clé en minuscules calculée en Kotlin, et mettre l'unicité dessus.
 - Fin de partie (papayo-reloaded) : signalée pendant la transaction, la sauvegarde lirait des données périmées. Émettre `finishedGames` après la validation de la transaction.
 
