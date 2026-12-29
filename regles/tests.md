@@ -96,7 +96,7 @@ Action qui écrit plusieurs lignes : la faire échouer à la 1re, puis à la 2e,
 | Base sur émulateur (`instrumented`) | oui | oui | oui |
 | Couverture | 72 % des lignes, toute l'appli | 90 % des lignes de `domain` | 90 % des lignes et des branches de `domain` |
 | Un test par ViewModel ([`code.md`](code.md#robustesse), § 5) | oui | non | oui |
-| Site dans Chrome | – | non : dans le job de mise en ligne, non exigé | job `web` ; à exiger par le propriétaire |
+| Site dans Chrome | – | non : dans le job de mise en ligne, non exigé | oui (job `web`) |
 
 Jamais bloquants, donc à vérifier soi-même et à écrire dans la PR : test écrit d'abord, erreurs volontaires, pannes simulées, téléphones simulés.
 
