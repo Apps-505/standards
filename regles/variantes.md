@@ -10,7 +10,7 @@ La liste des endroits à modifier dans tableur-plus est dans son `docs/AJOUTER.m
 
 ### Avant de coder
 
-Dérouler les étapes 1 à 5, puis poser toutes les questions au propriétaire **en une fois**, chacune avec un exemple chiffré par réponse possible. Ne pas coder avant ses réponses, reportées dans `docs/REGLES.md`.
+Dérouler les étapes 1 à 5, puis poser toutes les questions au propriétaire **en une fois**, chacune avec un exemple chiffré par réponse possible. Reporter ses réponses dans `docs/REGLES.md`, écrire les tests (étape 6), et seulement ensuite coder.
 
 #### 1. Décrire la variante
 
@@ -93,6 +93,18 @@ Pour chaque ligne : que devient la variante, et ce qui a déjà été saisi pour
 | Partie reprise ou copiée | Rien n'est perdu ni appliqué deux fois |
 | Ancienne partie ou sauvegarde | Variante désactivée ; donnée absente acceptée |
 
+#### 6. Écrire les tests, avant le code
+
+1. Variante seule : un test par exemple chiffré de `docs/REGLES.md` ; juste avant, pile et juste après chaque limite.
+2. Variante désactivée : aucun score ne change.
+3. Un test par paire liée, avec son exemple chiffré.
+4. Un test par ligne de l'étape 5 où la variante joue un rôle.
+5. Variante ajoutée au calcul de référence, quand il existe.
+
+Les lancer : ceux qui décrivent un effet de la variante échouent, sur la valeur attendue. Coder ensuite.
+
+**Vérifiable** : la PR dit quels tests ont été vus en échec avant le code.
+
 ### Où mettre quoi
 
 | Situation | Quoi faire |
@@ -113,12 +125,11 @@ Pour chaque ligne : que devient la variante, et ce qui a déjà été saisi pour
 
 En plus de [`tests.md`](tests.md) :
 
-1. Un exemple chiffré par paire liée, dans `docs/REGLES.md`, avec son test.
-2. Calcul de référence : les règles réécrites dans le test d'après `docs/REGLES.md`, sans appeler le moteur ; mêmes scores pour **toutes les combinaisons** de variantes, sur des parties tirées avec une graine fixe. Y ajouter la variante **avant** de la coder dans le moteur.
-3. Paires liées déclarées dans le test : une autre paire dont l'effet commun diffère de la somme des deux effets le fait échouer.
-4. Aucune partie bloquée après l'étape 5 : la manche suivante se saisit et s'enregistre.
-5. L'aperçu de la saisie donne le score enregistré.
-6. Erreurs volontaires, au moins : la variante jugée une place trop tôt, une place trop tard, ignorée quand une variante liée est active.
+1. Calcul de référence : les règles réécrites dans le test d'après `docs/REGLES.md`, sans appeler le moteur ; mêmes scores pour **toutes les combinaisons** de variantes, sur des parties tirées avec une graine fixe.
+2. Paires liées déclarées dans le test : une autre paire dont l'effet commun diffère de la somme des deux effets le fait échouer.
+3. Aucune partie bloquée dans les cas de l'étape 5 : la manche suivante se saisit et s'enregistre.
+4. L'aperçu de la saisie donne le score enregistré.
+5. Erreurs volontaires, au moins : la variante jugée une place trop tôt, une place trop tard, ignorée quand une variante liée est active.
 
 Écart entre moteur et calcul de référence : relire `docs/REGLES.md` pour savoir lequel est faux ; ne jamais aligner l'un sur l'autre sans cela.
 
@@ -131,7 +142,7 @@ En plus de [`tests.md`](tests.md) :
 
 ### Pas encore en place
 
-Catalogues, calcul de référence et paires déclarées : prévus dans tableur-plus (étape « Code des variantes »), absents de papayo-reloaded et skyjobar. En attendant, faire les étapes 1 à 5 et un test par paire liée.
+Catalogues, calcul de référence et paires déclarées : prévus dans tableur-plus (étape « Code des variantes »), absents de papayo-reloaded et skyjobar. En attendant, faire les étapes 1 à 6, sans le calcul de référence.
 
 ### Pièges
 
