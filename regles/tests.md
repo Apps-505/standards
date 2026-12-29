@@ -62,6 +62,7 @@ Vérifiable : la PR dit que chaque nouveau test a été vu en échec avant le co
 ### Cas limites et refus
 
 - **Bornes** : pour chaque comparaison, tester la valeur exacte, celle juste avant et celle juste après. Aussi : minimum et maximum de joueurs, égalité, zéro, liste vide.
+- **Combinaisons** : deux variantes qui touchent au même score sont testées ensemble, avec une valeur calculée à la main ([`variantes.md`](variantes.md)).
 - **Refus** : plusieurs vérifications peuvent refuser le même appel → vérifier laquelle.
 
 | Non | Oui |
@@ -100,7 +101,7 @@ Contrôles exigés sur `main`, relevés le 2026-12-29 :
 | Base sur émulateur (`instrumented`) | oui | oui | oui |
 | Couverture | 72 % des lignes, toute l'appli | 90 % des lignes et des branches de `domain` | 90 % des lignes et des branches de `domain` |
 | Un test par ViewModel ([`code.md`](code.md#robustesse), § 5) | oui | non | oui |
-| Site dans Chrome | – | papayo-reloaded : oui, dans le job `deploy`, donc bloqué aussi par une panne de Cloudflare ; skyjobar : non exigé | oui (job `web`) |
+| Site dans Chrome (`web`) | – | oui | oui |
 
 Jamais bloquants, donc à vérifier soi-même et à écrire dans la PR : test écrit d'abord, erreurs volontaires, pannes simulées, téléphones simulés.
 
