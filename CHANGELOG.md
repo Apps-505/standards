@@ -6,6 +6,7 @@
 
 ### Ajouté
 
+- Règles de design : pages homogènes (en-tête, choix, choix d'une personne, bouton bloqué, fenêtre à une seule case, zones d'appui, cartes, correction et suppression), « app » dans les textes français, et liste « Relire un écran » tirée de guides reconnus (§ 12). Issues de l'étape « Homogénéité des pages » de tableur-plus. Décision du propriétaire du 2026-12-29.
 - Variantes d'un jeu, `regles/variantes.md` (§ 13) : quoi vérifier avant d'ajouter une variante (doublons, effets avec chaque autre, ordre de comptage, vie d'une partie), tests écrits avant le code, où mettre quoi, contrôle de toutes les combinaisons. Le hook de rappel le donne aux agents quand ils touchent à une variante ou aux règles d'un jeu. Demande du propriétaire du 2026-12-29.
 - Stratégie de test dans son propre fichier, `regles/tests.md` (§ 6) : quel test pour quel changement, commandes, niveaux, ce qui bloque une fusion et dans quelle appli. Règles nouvelles : test écrit d'abord pour les règles de jeu, raison du refus vérifiée, pannes simulées. Le hook de rappel le donne aux agents avec `code.md`. Demande du propriétaire du 2026-12-29.
 - Règle : erreur volontaire pour vérifier qu'un test échoue, à chaque règle ou donnée nouvelle (§ 6). Au premier essai dans tableur-plus, 21 erreurs sur 70 passaient inaperçues. Décision du propriétaire du 2026-12-27.
