@@ -56,8 +56,6 @@ curl -fsSL https://raw.githubusercontent.com/Apps-505/standards/main/.github/act
 - Une action de l'utilisateur qui échoue affiche un message et garde sa saisie ; l'erreur est journalisée. Pas de `runCatching` dans un ViewModel : il masque aussi l'annulation des coroutines.
 - Un test par ViewModel, échec de l'enregistrement compris.
 - `domain` contient les interfaces des dépôts et n'importe ni Android ni une autre couche ; `feature` n'importe jamais `data`, sauf dans les modules Koin.
-- Un bug corrigé commence par un test qui échoue sans la correction.
-- La couverture minimale (`minBound` de Kover) ne baisse jamais.
 
 Les trois premiers points et la raison des `@Suppress` sont bloquants en CI. En local, à la racine de l'appli :
 
@@ -67,11 +65,7 @@ curl -fsSL https://raw.githubusercontent.com/Apps-505/standards/main/.github/act
 
 ## 6. Tests
 
-- Tests unitaires pour toute règle nouvelle ou modifiée. Câblage Koin vérifié par un test (`verify()`).
-- **Erreur volontaire** : pour chaque règle ou donnée enregistrée nouvelle ou modifiée, introduire une erreur dans une copie locale et vérifier qu'un test échoue ; sinon, ajouter le test manquant. Ne jamais envoyer l'erreur ; donner les essais dans la PR.
-- Captures **Roborazzi** pour tout écran nouveau ou modifié ; références mises à jour volontairement, chaque image vérifiée : procédure `captures-reference`.
-- Tests instrumentés (émulateur au `minSdk`) pour la base. Couverture : Kover.
-- Compiler et tester avant d'envoyer le code ; ce qui ne peut pas tourner localement (émulateur) reste à la CI.
+Dans [`tests.md`](tests.md), à lire aussi avant de modifier le code.
 
 ## 7. Données
 
