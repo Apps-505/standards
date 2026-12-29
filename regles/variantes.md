@@ -140,9 +140,10 @@ En plus de [`tests.md`](tests.md) :
 | Score exact | Oui, total | Vérifié après la Vengeance | 270 + 60 + 20 = 350 → 175 | `…` |
 | Écart tournant | Non | – | – | Calcul de référence |
 
-### Pas encore en place
+### Où c'est en place
 
-Catalogues, calcul de référence et paires déclarées : prévus dans tableur-plus (étape « Code des variantes »), absents de papayo-reloaded et skyjobar. En attendant, faire les étapes 1 à 6, sans le calcul de référence.
+- **tableur-plus** : catalogues `<Jeu>Variant`, calcul de référence `<Jeu>ReferenceScores`, combinaisons et paires `<Jeu>VariantImpactTest`, aperçu `<Jeu>PreviewAllVariantsTest`. Modèle à suivre.
+- **papayo-reloaded, skyjobar** : rien de cela. Faire les étapes 1 à 6, sans le calcul de référence.
 
 ### Pièges
 
