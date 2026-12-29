@@ -77,6 +77,8 @@ Vérifiable : la PR dit que chaque nouveau test a été vu en échec avant le co
 2. lancer les tests. Aucun n'échoue : ajouter le test manquant, ou montrer que l'erreur ne change rien ;
 3. retirer l'erreur. Ne jamais en envoyer une, même sur une branche d'essai.
 
+Tableur-plus : `./gradlew :domain:pitest` en essaie des centaines sur les règles. Utile après un gros changement ; ne remplace pas celles choisies à la main, surtout l'ordre des règles et les variantes actives ensemble.
+
 Vérifiable : tableau « erreur → test qui échoue » dans la PR.
 
 ### Pannes simulées
@@ -96,7 +98,7 @@ Contrôles exigés sur `main`, relevés le 2026-12-29 :
 |---|---|---|---|
 | Tests unitaires et captures (`build`) | oui | oui | oui |
 | Base sur émulateur (`instrumented`) | oui | oui | oui |
-| Couverture | 72 % des lignes, toute l'appli | 90 % des lignes de `domain` | 90 % des lignes et des branches de `domain` |
+| Couverture | 72 % des lignes, toute l'appli | 90 % des lignes et des branches de `domain` | 90 % des lignes et des branches de `domain` |
 | Un test par ViewModel ([`code.md`](code.md#robustesse), § 5) | oui | non | oui |
 | Site dans Chrome | – | papayo-reloaded : oui, dans le job `deploy`, donc bloqué aussi par une panne de Cloudflare ; skyjobar : non exigé | oui (job `web`) |
 
@@ -108,7 +110,7 @@ Ne pas les supposer présents ; les ajouter quand on touche au sujet, dans une P
 
 | Quoi | Où |
 |---|---|
-| Pannes simulées, `assertRefused`, partie entière jouée à l'écran | tableur-plus |
+| Pannes simulées, `assertRefused`, partie entière jouée à l'écran, `:domain:pitest` | tableur-plus |
 | Sauvegardes d'exemple figées | papayo-reloaded, skyjobar, tableur-plus |
 | Contrôle « un test par ViewModel » | click2play, tableur-plus |
 

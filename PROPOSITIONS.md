@@ -7,7 +7,6 @@ Ces points **ne s'appliquent pas** tant que le propriétaire ne les a pas tranch
 Elles s'appliquent dans le projet cité (voir son `AGENTS.md`), pas encore dans les autres.
 
 - Règles métier dans un module `domain` en Kotlin pur (fonctions pures, testées) : papayo-reloaded.
-- Seuil de couverture Kover de 90 % sur `domain` : papayo-reloaded. Quel seuil commun ?
 - Test de fumée (Playwright) pour la version web : papayo-reloaded.
 - Lancer aussi ce test dans WebKit (moteur de Safari), en plus de Chrome : pas encore en place. À décider une fois corrigée l'ouverture de la base de papayo-reloaded, constatée peu fiable dans WebKit sous Linux (non confirmé sur iPhone).
 - Une sauvegarde faite par une version publiée doit toujours rester importable (fichiers de référence testés) : papayo-reloaded.
