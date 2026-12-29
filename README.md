@@ -303,6 +303,7 @@ Le script de référence est dans [`copies/`](copies/.claude/hooks/regles-commun
 | Action de l'agent | Règles fournies |
 |---|---|
 | Modifier du Kotlin, un script Gradle, une ressource ou un schéma Room | `code.md`, `pieges-code.md`, puis `tests.md` |
+| Modifier un écran, un widget, un texte ou une image (`feature/`, `ui/`, `widget/`, `res/`, `composeResources/`), hors tests, ViewModels et modules Koin | `design.md` et `pages.md`, en plus des précédentes pour du Kotlin ou `res/` |
 | Appli de jeux : modifier un fichier `*Variant*.kt` ou les règles d'un jeu (`domain/…/rules/`) | Les mêmes, puis `variantes.md` |
 | Modifier le test du site, un fichier d'exemple ou une capture | `tests.md` |
 | Modifier `.github/`, `.claude/`, `libs.versions.toml`, `.editorconfig` ou `detekt.yml` | `ci.md` |
