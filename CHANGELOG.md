@@ -6,6 +6,7 @@
 
 ### Ajouté
 
+- Pièges : signe moins perdu dans une case de saisie ; appui pendant un défilement et case remplie dans les essais de l'app Android simulée.
 - Piège : cache incrémental de Kotlin.
 - Hook de rappel : `variantes.md` donné aussi pour les réglages d'une partie, la liste des jeux et les succès, et liste `docs/AJOUTER.md` de l'appli citée en même temps. Un essai dans tableur-plus a montré qu'un agent pouvait ajouter un jeu, une variante ou un succès sans jamais voir cette liste. Décision du propriétaire du 2026-12-30.
 - Variantes d'un jeu (§ 13) : catalogues, calcul de référence et paires déclarées sont en place dans tableur-plus, avec les noms des fichiers à prendre pour modèle. Piège : `in` sur une suite avec `step`.
