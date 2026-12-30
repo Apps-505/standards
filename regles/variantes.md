@@ -6,7 +6,7 @@
 
 **But** : une variante nouvelle ne change rien à celles qui existent, sauf effet voulu, écrit et testé.
 
-La liste des endroits à modifier dans tableur-plus est dans son `docs/AJOUTER.md`. Ici : quoi vérifier, et dans quel ordre.
+Endroits à modifier (jeu, variante, succès) : `docs/AJOUTER.md` de l'appli, s'il existe. Ici : quoi vérifier, et dans quel ordre.
 
 ### Avant de coder
 

@@ -10,6 +10,7 @@
 - Modèle ou DAO modifié : les tests d'émulateur (`androidTest`) ne sont compilés ni par les tests locaux ni par lint. Lancer aussi `compileDebugAndroidTestKotlin`, sinon l'erreur n'apparaît que dans la CI.
 - Test d'écran avec la vraie base (Robolectric) : l'écran suivant ne s'ouvre qu'après l'enregistrement ; chercher aussitôt un bouton échoue par moments, surtout sur une machine chargée. Refaire le défilement et la recherche dans un `waitUntil`.
 - Koin démarré par l'appli dans un test Robolectric : il garde sa base d'une classe de tests à l'autre. Appeler `stopKoin()` après chaque test (tableur-plus : `FreshAppRule`).
+- Compilation locale en échec avec « Incremental compilation failed: The following FqNames can't be derived » : cache de Kotlin, pas le code. `./gradlew :domain:clean` (ou le module cité), puis relancer.
 - Choix clair ou sombre propre à l'appli : `enableEdgeToEdge()` suit le téléphone, et les icônes des barres du système deviennent illisibles si le choix diffère. Lui passer un `SystemBarStyle.auto` qui renvoie le choix de l'appli.
 - Icône adaptative rendue par Robolectric : contour carré arrondi, alors que le lanceur choisit le sien. La découper en rond avant de montrer l'image au propriétaire.
 - Version release : R8 peut retirer un constructeur appelé par réflexion, même si la classe est gardée (`-keep class X` ne garde pas `<init>`). Les tests sur l'APK debug n'en voient rien. Tester l'APK release sur l'émulateur : module `releasetest` de click2play.
