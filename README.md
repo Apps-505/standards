@@ -298,7 +298,7 @@ Le script de référence est dans [`copies/`](copies/.claude/hooks/regles-commun
 
 ## Hook de rappel des règles
 
-`.claude/hooks/rappel-regles.sh` (événement `PreToolUse`) évite qu'un agent oublie de lire un fichier de règles. La première fois qu'une action concerne un fichier, elle est suspendue, l'agent reçoit le texte des règles, puis relance son action ; les suivantes passent sans arrêt. Fichiers trop longs pour un seul message (9 000 octets) : ils sont donnés l'un après l'autre, à chaque relance.
+`.claude/hooks/rappel-regles.sh` (événement `PreToolUse`) évite qu'un agent oublie de lire un fichier de règles. La première fois qu'une action concerne un fichier, elle est suspendue, l'agent reçoit le texte des règles, puis relance son action ; les suivantes passent sans arrêt. Fichiers trop longs pour un seul message (9 000 octets) : ils sont donnés l'un après l'autre, à chaque relance. Avec `variantes.md`, il cite aussi la liste `docs/AJOUTER.md` de l'appli, si elle existe.
 
 | Action de l'agent | Règles fournies |
 |---|---|
